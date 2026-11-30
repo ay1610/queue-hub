@@ -74,7 +74,7 @@ export function useWatchLaterMutation() {
 
       return response.json();
     },
-    onSuccess: () => {
+    onSettled: () => {
       // Invalidate and refetch watch later list using the new query key factory
       queryClient.invalidateQueries({ queryKey: watchLaterKeys.lists() });
     },

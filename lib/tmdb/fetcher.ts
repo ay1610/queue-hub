@@ -9,25 +9,11 @@
  * @throws If the API key is missing or the response is not OK.
  */
 export async function tmdbFetcher<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  // Use server-side or client-side environment variable for the API key
-  const apiKey =
-    typeof window === "undefined" ? process.env.TMDB_API_KEY : process.env.NEXT_PUBLIC_TMDB_API_KEY;
-  const baseUrl = process.env.TMDB_URL || "https://api.themoviedb.org/3";
-
-  if (!apiKey) {
-    throw new Error(
-      "TMDB API key is missing. Ensure TMDB_API_KEY or NEXT_PUBLIC_TMDB_API_KEY is set."
-    );
-  }
-
-  const res = await fetch(`${baseUrl}${endpoint}`, {
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      ...(options?.headers || {}),
-    },
-    ...options,
-  });
+  // The browser goes through /api/tmdb, which adds the server-only key.
+  const res =
+    typeof window === "undefined"
+      ? await fetchFromTMDB(endpoint, options)
+      : await fetch(`/api/tmdb${endpoint}`, options);
 
   if (!res.ok) {
     const error = await res.text();
@@ -35,4 +21,21 @@ export async function tmdbFetcher<T>(endpoint: string, options?: RequestInit): P
   }
 
   return res.json();
+}
+
+async function fetchFromTMDB(endpoint: string, options?: RequestInit): Promise<Response> {
+  const apiKey = process.env.TMDB_API_KEY;
+  if (!apiKey) {
+    throw new Error("TMDB API key is missing. Ensure TMDB_API_KEY is set.");
+  }
+
+  const baseUrl = process.env.TMDB_URL || "https://api.themoviedb.org/3";
+  return fetch(`${baseUrl}${endpoint}`, {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      ...(options?.headers || {}),
+    },
+    ...options,
+  });
 }

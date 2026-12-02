@@ -2,13 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 
 // Read-only TMDB proxy so the browser never holds the TMDB credential.
 const ALLOWED_ROOTS = new Set(["movie", "tv", "search", "trending", "genre", "watch", "person"]);
+// TMDB decodes %2F in paths, so a segment like "../configuration" would escape the allowlist.
+const SEGMENT = /^[A-Za-z0-9_-]+$/;
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   const { path } = await params;
-  if (!ALLOWED_ROOTS.has(path[0])) {
+  if (!ALLOWED_ROOTS.has(path[0]) || !path.every((s) => SEGMENT.test(s))) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 

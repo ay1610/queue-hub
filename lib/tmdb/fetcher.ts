@@ -13,7 +13,7 @@ export async function tmdbFetcher<T>(endpoint: string, options?: RequestInit): P
   const res =
     typeof window === "undefined"
       ? await fetchFromTMDB(endpoint, options)
-      : await fetch(`/api/tmdb${endpoint}`, options);
+      : await fetch(`${window.location.origin}/api/tmdb${endpoint}`, options);
 
   if (!res.ok) {
     const error = await res.text();

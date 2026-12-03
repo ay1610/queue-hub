@@ -4,7 +4,7 @@ import { captcha } from "better-auth/plugins/captcha";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "@/lib/prisma";
 import { signUpEnabled } from "@/lib/auth-flags";
-import { seedGuest } from "@/lib/guest-demo";
+import { moveGuestLists, seedGuest } from "@/lib/guest-demo";
 import { captchaEndpoints, guardedEndpoints, turnstileSecret } from "@/lib/auth-guard";
 
 const turnstileSecretKey = turnstileSecret();
@@ -42,7 +42,20 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    anonymous({ generateName: () => "Guest" }),
+    anonymous({
+      generateName: () => "Guest",
+      // Runs on every sign-in or sign-up made from a Guest session, before better-auth deletes the Guest.
+      onLinkAccount: async ({ anonymousUser, newUser, ctx }) => {
+        // Signing in to an existing Member discards the Guest's lists; only a fresh sign-up keeps them.
+        if (!ctx.path?.startsWith("/sign-up")) return;
+        // A failed move must not block sign-up: the Member just starts with empty lists.
+        try {
+          await moveGuestLists(prisma, anonymousUser.user.id, newUser.user.id);
+        } catch (error) {
+          console.error("[auth] failed to move Guest lists", anonymousUser.user.id, error);
+        }
+      },
+    }),
     ...(turnstileSecretKey
       ? [
           captcha({

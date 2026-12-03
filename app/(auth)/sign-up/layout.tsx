@@ -8,7 +8,8 @@ export default async function SignUpLayout({ children }: { children: React.React
     redirect("/sign-in");
   }
   const session = await auth.api.getSession({ headers: await headers() });
-  if (session) {
+  // A Guest may open this page: signing in or up from it is how their lists are kept or discarded.
+  if (session && !session.user.isAnonymous) {
     redirect("/");
   }
   return <>{children}</>;

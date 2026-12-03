@@ -30,6 +30,43 @@ export const HOUSE_RECOMMENDATIONS: readonly (Title & { message: string })[] = [
 
 type Db = Pick<PrismaClient, "user" | "watchLater" | "recommendation">;
 
+/**
+ * Copies a Guest's watch list and received Recommendations (House samples included) to the Member
+ * they just signed up as, in one transaction. A row the Member already has (same unique key) is
+ * skipped, not an error. The Guest's own rows are left alone: better-auth deletes the Guest next,
+ * and the cascade removes them.
+ */
+export async function moveGuestLists(
+  db: Pick<PrismaClient, "$transaction">,
+  guestId: string,
+  memberId: string
+): Promise<void> {
+  await db.$transaction(async (tx) => {
+    const watchLater = await tx.watchLater.findMany({ where: { userId: guestId } });
+    await tx.watchLater.createMany({
+      data: watchLater.map(({ mediaId, mediaType, addedAt }) => ({
+        userId: memberId,
+        mediaId,
+        mediaType,
+        addedAt,
+      })),
+      skipDuplicates: true,
+    });
+    const received = await tx.recommendation.findMany({ where: { toUserId: guestId } });
+    await tx.recommendation.createMany({
+      data: received.map(({ fromUserId, mediaId, mediaType, message, createdAt }) => ({
+        fromUserId,
+        toUserId: memberId,
+        mediaId,
+        mediaType,
+        message,
+        createdAt,
+      })),
+      skipDuplicates: true,
+    });
+  });
+}
+
 /** Seeds a new Guest's lists. Safe to run twice: the House upsert and both inserts skip what already exists. */
 export async function seedGuest(db: Db, guestId: string): Promise<void> {
   const now = new Date();

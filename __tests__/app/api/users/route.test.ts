@@ -49,4 +49,30 @@ describe("GET /api/users", () => {
     }
     expect(JSON.stringify(body)).not.toContain("@example.com");
   });
+
+  it("asks only for Members: no Guests, no House account, not the caller", async () => {
+    getSession.mockResolvedValue({ user: { id: "u1" } });
+    const { GET } = await import("@/app/api/users/route");
+    await GET();
+    const { recipientFilter } = await import("@/lib/recommendation-recipients");
+    const { HOUSE_USER_ID } = await import("@/lib/guest-demo");
+
+    expect(findMany.mock.calls[0][0].where).toEqual({
+      AND: [recipientFilter, { id: { not: "u1" } }],
+    });
+    expect(recipientFilter).toEqual({
+      id: { not: HOUSE_USER_ID },
+      OR: [{ isAnonymous: false }, { isAnonymous: null }],
+    });
+  });
+
+  it("lists nobody for a Guest, who cannot send", async () => {
+    getSession.mockResolvedValue({ user: { id: "g1", isAnonymous: true } });
+    const { GET } = await import("@/app/api/users/route");
+    const res = await GET();
+
+    expect(res.status).toBe(200);
+    expect((await res.json()).users).toEqual([]);
+    expect(findMany).not.toHaveBeenCalled();
+  });
 });

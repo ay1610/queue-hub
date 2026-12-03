@@ -62,7 +62,7 @@ export function RecommendDialog({
                     options={
                       userData?.users.map((user) => ({
                         value: user.id,
-                        label: user.name || user.email || "",
+                        label: user.name,
                       })) || []
                     }
                     value={field.value}

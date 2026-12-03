@@ -4,5 +4,5 @@ export async function fetchUsers() {
   if (!res.ok) {
     throw new Error("Failed to fetch users");
   }
-  return res.json(); // { users: Array<{ id, name, email, image }> }
+  return res.json(); // { users: Array<{ id, name, image }> }
 }

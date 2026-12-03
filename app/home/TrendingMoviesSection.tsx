@@ -1,19 +1,25 @@
 import { tmdb } from "@/lib/tmdb/adapter";
 import { TrendingMoviesCarousel } from "@/components/trending-movies/TrendingMoviesCarousel";
-import { fetchEnrichedMovieData } from "@/lib/server/movieDataFetcher";
+import { enrichTitles } from "@/lib/title-enrichment/enrich";
+import { cardEnrichment, titleKey, type EnrichmentByTitle } from "@/lib/title-enrichment/types";
 import type { EnrichedMovieData } from "@/lib/types/tmdb";
 import Link from "next/link";
 
 export default async function TrendingMoviesSection() {
     const moviesData = await tmdb.movie.trending(1);
     const topMovies = moviesData?.results?.slice(0, 20) ?? [];
-    const { movies, movieDataMap } = await fetchEnrichedMovieData(topMovies);
-    const enrichedMovies: EnrichedMovieData[] = movies.map(movie => {
-        const aggregatedData = movieDataMap.get(movie.id);
-        return {
-            ...movie,
-            ...aggregatedData,
-        };
+    // Badges are optional: if enrichment fails, the carousel still renders.
+    const enrichment = await enrichTitles(
+        topMovies.map((movie) => ({ id: movie.id, mediaType: "movie" as const }))
+    ).catch((error): EnrichmentByTitle => {
+        console.error("Trending movies enrichment failed:", error);
+        return {};
+    });
+    const enrichedMovies: EnrichedMovieData[] = topMovies.map((movie) => {
+        const { runtime, rating } = cardEnrichment(
+            enrichment[titleKey({ id: movie.id, mediaType: "movie" })]
+        );
+        return { ...movie, imdbRuntime: runtime, imdbRating: rating };
     });
     return (
         <section className="mt-8" aria-label="Trending Movies">

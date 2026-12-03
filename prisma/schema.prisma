@@ -18,6 +18,8 @@ model User {
   email                   String           @unique
   emailVerified           Boolean
   image                   String?
+  // Set by better-auth's anonymous plugin: true for a Guest.
+  isAnonymous             Boolean?         @default(false)
   createdAt               DateTime
   updatedAt               DateTime
   accounts                Account[]

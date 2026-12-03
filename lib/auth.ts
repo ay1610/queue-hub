@@ -1,8 +1,10 @@
 import { betterAuth } from "better-auth";
+import { anonymous } from "better-auth/plugins/anonymous";
 import { captcha } from "better-auth/plugins/captcha";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "@/lib/prisma";
 import { signUpEnabled } from "@/lib/auth-flags";
+import { seedGuest } from "@/lib/guest-demo";
 import { captchaEndpoints, guardedEndpoints, turnstileSecret } from "@/lib/auth-guard";
 
 const turnstileSecretKey = turnstileSecret();
@@ -24,13 +26,31 @@ export const auth = betterAuth({
     // The navbar checks the session on every page; limiting it would cost a DB read and write per view.
     customRules: { ...guardedEndpoints, "/get-session": false },
   },
-  plugins: turnstileSecretKey
-    ? [
-        captcha({
-          provider: "cloudflare-turnstile",
-          secretKey: turnstileSecretKey,
-          endpoints: captchaEndpoints,
-        }),
-      ]
-    : [],
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          if (!user.isAnonymous) return;
+          // A failed seed must not block the Guest from signing in: they just start with empty lists.
+          try {
+            await seedGuest(prisma, user.id);
+          } catch (error) {
+            console.error("[auth] failed to seed Guest", user.id, error);
+          }
+        },
+      },
+    },
+  },
+  plugins: [
+    anonymous({ generateName: () => "Guest" }),
+    ...(turnstileSecretKey
+      ? [
+          captcha({
+            provider: "cloudflare-turnstile",
+            secretKey: turnstileSecretKey,
+            endpoints: captchaEndpoints,
+          }),
+        ]
+      : []),
+  ],
 });

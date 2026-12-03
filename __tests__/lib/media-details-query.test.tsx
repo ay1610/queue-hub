@@ -8,8 +8,9 @@ const { getMovieDetails, getTVShowDetails } = vi.hoisted(() => ({
   getTVShowDetails: vi.fn(),
 }));
 
-vi.mock("@/lib/tmdb/movie/client", () => ({ getMovieDetails }));
-vi.mock("@/lib/tmdb/tv/client", () => ({ getTVShowDetails }));
+vi.mock("@/lib/tmdb/adapter", () => ({
+  tmdb: { movie: { details: getMovieDetails }, tv: { details: getTVShowDetails } },
+}));
 
 import { mediaDetailsKeys, useMediaDetails } from "@/lib/media-details-hooks";
 import { PrefetchMediaDetailsOnHover } from "@/components/media-card/PrefetchMediaDetailsOnHover";

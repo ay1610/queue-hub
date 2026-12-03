@@ -62,7 +62,6 @@ describe("tmdb adapter on the server", () => {
       await tmdb[type].details(7, "videos,watch/providers");
       await tmdb[type].videos(7);
       await tmdb[type].externalIds(7);
-      await tmdb[type].watchProviders(7);
       await tmdb[type].genres();
 
       const urls = fetchMock.mock.calls.map((call) => String(call[0]));
@@ -71,7 +70,6 @@ describe("tmdb adapter on the server", () => {
         `https://tmdb.test/3/${type}/7?append_to_response=videos,watch/providers`,
         `https://tmdb.test/3/${type}/7/videos`,
         `https://tmdb.test/3/${type}/7/external_ids`,
-        `https://tmdb.test/3/${type}/7/watch/providers`,
         `https://tmdb.test/3/genre/${type}/list`,
       ]);
     });
@@ -108,7 +106,6 @@ describe("tmdb adapter on the server", () => {
       await expect(tmdb.movie.details(id)).rejects.toBeInstanceOf(TMDBValidationError);
       await expect(tmdb.movie.videos(id)).rejects.toBeInstanceOf(TMDBValidationError);
       await expect(tmdb.movie.externalIds(id)).rejects.toBeInstanceOf(TMDBValidationError);
-      await expect(tmdb.movie.watchProviders(id)).rejects.toBeInstanceOf(TMDBValidationError);
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
@@ -196,11 +193,5 @@ describe("tmdbKeys", () => {
 
   it("gives the same key to server prefetch and client hook", () => {
     expect(tmdbKeys.trendingInfinite("movie")).toEqual(tmdbKeys.trendingInfinite("movie"));
-  });
-
-  it("separates watch provider results by region", () => {
-    expect(tmdbKeys.watchProviders("tv", 1, "US")).not.toEqual(
-      tmdbKeys.watchProviders("tv", 1, "IN")
-    );
   });
 });

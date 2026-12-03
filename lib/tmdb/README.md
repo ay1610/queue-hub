@@ -16,7 +16,7 @@ await tmdb.search("fight club");
 | `adapter.ts`        | `tmdb` (endpoints per media type, search, regions) and `tmdbKeys` (query keys) |
 | `transport.ts`      | Auth and HTTP. Server calls TMDB directly, the browser calls `/api/tmdb`       |
 | `error-handling.ts` | ID and page validation, and mapping HTTP status to typed errors                |
-| `hooks.ts`          | Client React Query hooks (`useGenres`, `useVideos`, `useWatchProviders`, ...)  |
+| `hooks.ts`          | Client React Query hooks (`useGenres`, `useVideos`, ...)                       |
 | `trending.ts`       | `trendingInfiniteOptions`: the trending feed's key and paging, server-safe     |
 
 Response types live in `@/lib/types/tmdb`. There is one set.

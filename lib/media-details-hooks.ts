@@ -1,6 +1,5 @@
 import { queryOptions, useQueries, useQuery, type UseQueryOptions } from "@tanstack/react-query";
-import { getMovieDetails } from "./tmdb/movie/client";
-import { getTVShowDetails } from "./tmdb/tv/client";
+import { tmdb } from "./tmdb/adapter";
 import { WatchLaterItem, WatchLaterMediaType } from "./types/watch-later";
 import { MediaDetails } from "./types/tmdb";
 import { MEDIA_DETAILS_CACHE } from "./cache-config";
@@ -29,10 +28,10 @@ export function mediaDetailsQuery(mediaId: number, mediaType: WatchLaterMediaTyp
       }
 
       if (mediaType === "movie") {
-        const movieDetails = await getMovieDetails(mediaId, "watch/providers");
+        const movieDetails = await tmdb.movie.details(mediaId, "watch/providers");
         return { ...movieDetails, type: "movie" };
       }
-      const tvDetails = await getTVShowDetails(mediaId, "watch/providers");
+      const tvDetails = await tmdb.tv.details(mediaId, "watch/providers");
       return { ...tvDetails, type: "tv" };
     },
     enabled: mediaId !== -1,

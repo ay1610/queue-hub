@@ -2,33 +2,14 @@ import { MediaRatingBadge } from "../media-rating-badge";
 import { MediaTrailerDialog } from "../media-trailer-dialog";
 import { RecommendFeature } from "../recommend/RecommendFeature";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
-import type { TMDBVideo } from "@/lib/types/tmdb/videos";
+import type { TitleDetail } from "@/lib/title-detail/types";
 
 interface MediaContentProps {
-    title: string;
-    tagline?: string;
-    overview?: string;
-    genres?: Array<{ id: number; name: string }>;
-    trailer?: TMDBVideo;
-    runtimeMins?: string;
-    mediaId?: number;
-    mediaType?: "movie" | "tv";
-    imdbRating?: number;
-    imdbVotes?: number;
+    detail: TitleDetail;
 }
 
-export function MediaContent({
-    title,
-    tagline,
-    overview,
-    genres,
-    trailer,
-    runtimeMins,
-    mediaId,
-    mediaType,
-    imdbRating,
-    imdbVotes,
-}: MediaContentProps) {
+export function MediaContent({ detail }: MediaContentProps) {
+    const { id, mediaType, title, tagline, overview, genres, trailer, runtime, rating } = detail;
     return (
         <div className="flex-grow">
             <div className="bg-black/60 dark:bg-zinc-900/70 rounded-lg shadow-lg p-4 md:p-6">
@@ -37,13 +18,15 @@ export function MediaContent({
                     <h1 className="text-3xl sm:text-4xl font-bold text-white drop-shadow">{title}</h1>
                     {tagline && <p className="mt-1 italic text-base sm:text-lg text-gray-200">{tagline}</p>}
                     <div className="mt-2 flex items-center gap-2 flex-wrap">
-                        {imdbRating && <MediaRatingBadge voteAverage={imdbRating} votes={imdbVotes} />}
-                        {runtimeMins && <span className="text-sm text-gray-300">Runtime: {runtimeMins}</span>}
+                        {rating && (
+                            <MediaRatingBadge voteAverage={rating.averageRating} votes={rating.numVotes ?? undefined} />
+                        )}
+                        <span className="text-sm text-gray-300">Runtime: {runtime}</span>
                     </div>
                 </div>
 
                 {/* Genres */}
-                {genres && genres.length > 0 && (
+                {genres.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
                         {genres.map((genre) => (
                             <span
@@ -59,23 +42,19 @@ export function MediaContent({
                 {/* Action Buttons with full text for better UX */}
                 <div className="flex items-center gap-2 mb-4 flex-wrap" role="group" aria-label="Media actions">
                     <MediaTrailerDialog trailer={trailer} />
-                    {mediaId && mediaType && (
-                        <WatchLaterButton
-                            mediaId={mediaId}
-                            mediaType={mediaType}
-                            title={title}
-                            className="w-auto h-9 px-3" /* w-auto triggers text rendering in WatchLaterButton */
-                        />
-                    )}
-                    {mediaId && mediaType && (
-                        <RecommendFeature
-                            mediaId={mediaId}
-                            mediaType={mediaType}
-                            mediaTitle={title}
-                            showText={true}
-                            className="h-9 px-3"
-                        />
-                    )}
+                    <WatchLaterButton
+                        mediaId={id}
+                        mediaType={mediaType}
+                        title={title}
+                        className="w-auto h-9 px-3" /* w-auto triggers text rendering in WatchLaterButton */
+                    />
+                    <RecommendFeature
+                        mediaId={id}
+                        mediaType={mediaType}
+                        mediaTitle={title}
+                        showText={true}
+                        className="h-9 px-3"
+                    />
                 </div>
 
                 {/* Overview */}

@@ -1,0 +1,37 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /Users/abhinavyata/Workspace/queue-hub/.claude/worktrees/agent-acb607712786b74c6
+
+ ❯ __tests__/app/api/users/route.test.ts (2 tests | 1 failed) 62ms
+   ❯ GET /api/users (2)
+     × lists recipients as id, name and image only, never email 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/app/api/users/route.test.ts > GET /api/users > lists recipients as id, name and image only, never email
+AssertionError: expected { id: 'u2', name: 'Bea', …(2) } to not have property "email"
+
+- Expected:
+undefined
+
++ Received:
+"bea@example.com"
+
+ ❯ __tests__/app/api/users/route.test.ts:47:24
+     45|     expect(body.users).toHaveLength(2);
+     46|     for (const user of body.users) {
+     47|       expect(user).not.toHaveProperty("email");
+       |                        ^
+     48|       expect(Object.keys(user).sort()).toEqual(["id", "image", "name"]…
+     49|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  20:22:15
+   Duration  1.23s (environment 75%, setup 14%, tests 7%, transform 1%, worker 1%, import 1%)
+

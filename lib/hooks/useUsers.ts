@@ -4,8 +4,7 @@ import { USER_DATA_CACHE } from "@/lib/cache-config";
 
 export type User = {
   id: string;
-  name: string | null;
-  email: string | null;
+  name: string;
   image: string | null;
 };
 

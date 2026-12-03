@@ -1,0 +1,28 @@
+[calls] home: 0
+[calls] trending movies (initial): 7
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/run-time/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/title-rating/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/run-time/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/title-rating/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+[calls] trending movies (after scroll, next page): 7
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/run-time/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/title-rating/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/media/external-ids/batch {"tmdbIds":[1003596,1137888,1255833,1170608,1153576,969681,1300968,136
+CALL POST /api/run-time/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+CALL POST /api/title-rating/batch {"imdbIds":["tt21357150","tt16995302","tt28535715","tt31378509","tt274
+[calls] trending tv: 5
+CALL POST /api/media/external-ids/batch {"tmdbIds":[171802,294607,84773,288672,326247,291507,130853,259909,244
+CALL POST /api/media/external-ids/batch {"tmdbIds":[171802,294607,84773,288672,326247,291507,130853,259909,244
+CALL POST /api/media/external-ids/batch {"tmdbIds":[171802,294607,84773,288672,326247,291507,130853,259909,244
+CALL POST /api/run-time/batch {"imdbIds":["tt18224594","tt37433759","tt7631058","tt36475261","tt4361
+CALL POST /api/title-rating/batch {"imdbIds":["tt18224594","tt37433759","tt7631058","tt36475261","tt4361
+[calls] movie 550: 1
+CALL GET /api/run-time?imdbId=tt0137523 
+[calls] tv 1396: 2
+CALL GET /api/run-time?imdbId=tt0903747 
+CALL GET /api/title-rating?imdbId=tt0903747 

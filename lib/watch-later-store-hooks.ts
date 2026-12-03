@@ -24,7 +24,9 @@ export function useWatchLaterActions() {
 
 // Hydrate the store from React Query source of truth
 export function useHydrateWatchLaterStore() {
-  const { data, isLoading, isError, error } = useWatchLaterList();
+  // dataUpdatedAt changes on every fetch, even when structural sharing keeps the same `data`
+  // reference, so a refetch can undo an optimistic change the server never applied.
+  const { data, dataUpdatedAt, isLoading, isError, error } = useWatchLaterList();
   const hydrate = useWatchLaterStore((s) => s.hydrateFromList);
   const setStatus = useWatchLaterStore((s) => s.setStatus);
 
@@ -40,7 +42,7 @@ export function useHydrateWatchLaterStore() {
     if (data?.data) {
       hydrate(data.data);
     }
-  }, [isLoading, isError, error, data, hydrate, setStatus]);
+  }, [isLoading, isError, error, data, dataUpdatedAt, hydrate, setStatus]);
 }
 
 // Small component to mount in Providers to ensure global hydration

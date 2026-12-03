@@ -1,0 +1,19 @@
+guest: X0ihao9vKuYSM72zzE5lvyuHnUgPfLnl
+seeded rows: 24
+trending start: movie 1137888 button=Watch Later db_rows=0 MATCH
+trending 1 click: movie 1137888 button=In Watch List db_rows=1 MATCH
+trending double-click: movie 1137888 button=In Watch List db_rows=1 MATCH
+trending burst of 3: movie 1137888 button=Watch Later db_rows=0 MATCH
+trending 5 quick clicks: movie 1137888 button=In Watch List db_rows=1 MATCH
+trending burst of 2: movie 1137888 button=In Watch List db_rows=1 MATCH
+trending leave saved: movie 1137888 button=In Watch List db_rows=1 MATCH
+detail loads saved: movie 1137888 button=In Watch List db_rows=1 MATCH
+detail remove: movie 1137888 button=Watch Later db_rows=0 MATCH
+detail double-click: movie 1137888 button=Watch Later db_rows=0 MATCH
+detail burst of 5: movie 1137888 button=In Watch List db_rows=1 MATCH
+detail leave saved: movie 1137888 button=In Watch List db_rows=1 MATCH
+watch-list burst of 2 (row stays): movie 1137888 button=In Watch List db_rows=1 MATCH
+watch-list burst of 3: movie 1137888 row_shown=false db_rows=0 MATCH
+network /api/watch-later: {"GET 200":18,"POST 200":13,"DELETE 200":13}
+PASS: every burst ended with the button matching the database, no DELETE 404
+[drive] PASS watch-list-membership.mjs as demo2

@@ -1,0 +1,5 @@
+[formal] facts from source: {"CancelsFetch":"TRUE","SerializesPerTitle":"TRUE","Treats404AsDone":"TRUE","DiscardsDuringClicks":"TRUE","RollbackGuard":"\"latest\"","InvalidateWhen":"\"last\"","MaxClicks":4,"ServerErrors":"FALSE"}
+Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:38.
+874 states generated, 350 distinct states found, 0 states left on queue.
+[formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=4). Output: .formal/watch-later/20261204-021637-16424/tlc.out
+exit 0

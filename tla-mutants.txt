@@ -1,0 +1,12 @@
+== baseline -> exit 0: Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:39. 874 states generated, 350 distinct states found, 0 states left on queue. [formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=4). Output: .formal/watch-later/20261204-021638-16450/tlc.out 
+== baseline + server errors -> exit 0: Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:40. 6140 states generated, 2732 distinct states found, 0 states left on queue. [formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=4). Output: .formal/watch-later/20261204-021640-16478/tlc.out 
+== baseline + server errors, 6 clicks -> exit 0: Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:41. 61710 states generated, 26992 distinct states found, 0 states left on queue. [formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=6). Output: .formal/watch-later/20261204-021641-16506/tlc.out 
+== no cancel, no discard -> exit 1: Error: Invariant ClickSurvivesRefetch is violated. 
+== no discard (focus refetch lands mid-flight) -> exit 1: Error: Invariant ClickSurvivesRefetch is violated. 
+== no cancel only (discard still guards) -> exit 0: Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:45. 874 states generated, 350 distinct states found, 0 states left on queue. [formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=4). Output: .formal/watch-later/20261204-021645-16591/tlc.out 
+== no per-title queue -> exit 1: Error: Invariant NoDoubleDelete is violated. 
+== refetch after each request -> exit 1: Error: Invariant ClickSurvivesRefetch is violated. 
+== 404 is an error (with 500s) -> exit 1: Error: Invariant NoFalseError is violated. 
+== no refetch at all (with 500s) -> exit 1: Error: Invariant ShownMatchesDb is violated. 
+== no rollback (with 500s) -> exit 0: Finished computing initial states: 2 distinct states generated at 2026-12-04 02:16:50. 5452 states generated, 2416 distinct states found, 0 states left on queue. [formal] PASS: ShownMatchesDb, NoDoubleDelete, NoFalseError and ClickSurvivesRefetch hold (bound: MaxClicks=4). Output: .formal/watch-later/20261204-021650-16726/tlc.out 
+== no refetch and no rollback (with 500s) -> exit 1: Error: Invariant ShownMatchesDb is violated. 

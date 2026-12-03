@@ -1,0 +1,1 @@
+requests: [DELETE 200, DELETE 404]; row shown as saved = false; db_rows = 0; MATCH; DELETE 404 = true

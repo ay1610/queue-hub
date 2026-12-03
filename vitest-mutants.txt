@@ -1,0 +1,16 @@
+MUTANT no cancelQueries: exit 0; failing tests: 0
+MUTANT no discard of reads during a click: exit 1; failing tests: 1
+    × a refetch that starts while a click is in flight cannot wipe the click, even if it reads older rows 19ms
+MUTANT no per-title queue: exit 1; failing tests: 2
+    × holds the second request back until the first has been answered 13ms
+    × every order of clicks, server steps and refetch answers ends with the screen matching the database 37ms
+MUTANT 404 on DELETE is an error: exit 1; failing tests: 2
+    × a failed add followed by a queued remove still ends unsaved, with no error for the remove 14ms
+    × removing a title that another device already removed is not an error 5ms
+MUTANT no rollback on failure: exit 1; failing tests: 2
+    × puts a title back when adding it fails, before any refetch, and matches the database after 14ms
+    × puts a title back when removing it fails, before any refetch 16ms
+MUTANT no final refetch: exit 1; failing tests: 3
+    × a click during the refetch keeps the click, and ends matching the database 11ms
+    × puts a title back when adding it fails, before any refetch, and matches the database after 11ms
+    × puts a title back when removing it fails, before any refetch 9ms

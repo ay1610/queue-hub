@@ -1,0 +1,9 @@
+trending start: movie 1003596 button=Watch Later db_rows=0 MATCH
+trending 1 click: movie 1003596 button=In Watch List db_rows=1 MATCH
+trending double-click: movie 1003596 button=Watch Later db_rows=0 MATCH
+trending burst of 3: movie 1003596 button=In Watch List db_rows=1 MATCH
+trending 5 quick clicks: movie 1003596 button=Watch Later db_rows=0 MATCH
+trending burst of 2: movie 1003596 button=In Watch List db_rows=1 MATCH
+trending leave saved: movie 1003596 button=In Watch List db_rows=1 MATCH
+detail loads saved: movie 1003596 button=In Watch List db_rows=1 MATCH
+detail remove: movie 1003596 button=In Watch List db_rows=0 MISMATCH

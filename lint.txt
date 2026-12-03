@@ -1,0 +1,4 @@
+
+✖ 8 problems (8 errors, 0 warnings)
+  7 errors and 0 warnings potentially fixable with the `--fix` option.
+

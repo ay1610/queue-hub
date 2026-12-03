@@ -65,6 +65,8 @@ export function TrendingMoviesClient(): JSX.Element {
     if (data?.pages?.[0]?.results?.length && !heroMovie) {
       const firstPageMovies = data.pages[0].results;
       const [randomMovie] = getRandomItems(firstPageMovies, 1);
+      // Random, so it must run after hydration or the server and client heroes differ.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHeroMovie(randomMovie);
     }
   }, [data, heroMovie]);

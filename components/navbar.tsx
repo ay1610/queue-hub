@@ -56,6 +56,7 @@ export default function Navbar() {
     await authClient.signOut();
     setSession(null); // Immediately clear session on sign out
     if (typeof window !== "undefined") {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload drops cached client state after sign-out
       window.location.href = "/";
     }
   };

@@ -26,6 +26,7 @@ export default function HomeError({
                     <Button onClick={reset} variant="default">
                         Try again
                     </Button>
+                    {/* eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload recovers from the failed render */}
                     <Button onClick={() => window.location.href = "/"} variant="outline">
                         Go to homepage
                     </Button>

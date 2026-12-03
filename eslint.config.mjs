@@ -1,13 +1,6 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
 
 const eslintConfig = [
   {
@@ -20,9 +13,10 @@ const eslintConfig = [
       "__tests__/.next/**",
     ],
   },
-  //...compat.extends("next/core-web-vitals", "next/typescript","prettier"),
-  ...compat.config({
-    extends: ["next/core-web-vitals", "next/typescript", "prettier"],
+  ...nextVitals,
+  ...nextTypescript,
+  prettier,
+  {
     rules: {
       semi: ["error", "always"],
       "react/no-unescaped-entities": ["error", { forbid: [">", "}"] }],
@@ -30,8 +24,10 @@ const eslintConfig = [
       "prefer-const": "error",
       "prefer-arrow-callback": "error",
       "prefer-template": "error",
+      // Only tells React Compiler to skip a component; this app does not run the compiler.
+      "react-hooks/incompatible-library": "off",
     },
-  }),
+  },
 ];
 
 export default eslintConfig;

@@ -196,6 +196,7 @@ NEXT_PUBLIC_TMDB_IMAGE_BASE_URL=https://image.tmdb.org/t/p
 BETTER_AUTH_SECRET=your_better_auth_secret
 DEV_USE_MOCK=false (use to mock db in dev)
 DATABASE_URL=your_database_url
+AUTH_SIGNUP_ENABLED=true (local dev: enables /sign-up and the sign-up API; leave unset in production)
 
 # Run database migrations
 npx prisma migrate dev

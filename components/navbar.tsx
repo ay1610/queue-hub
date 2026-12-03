@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { BookMarked, Menu, Film, Tv, Bookmark, User, X } from "lucide-react";
 import Link from "next/link";
 import { authClient } from "../lib/auth-client";
@@ -11,50 +11,12 @@ import { Drawer } from "vaul";
 
 
 export default function Navbar() {
-  interface User {
-    name?: string;
-    email?: string;
-    image?: string | null;
-    id?: string;
-    emailVerified?: boolean;
-    createdAt?: string;
-    updatedAt?: string;
-  }
-
-  const [session, setSession] = useState<{ session: unknown; user: User } | null>(null);
+  const { data: session } = authClient.useSession();
   const [drawerOpen, setDrawerOpen] = useState(false);
   // no router hook needed
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const s = await authClient.getSession();
-        type SessionResponse = { data?: { user: Record<string, unknown>; session: unknown } } | null | undefined;
-        const res = s as SessionResponse;
-        if (res && typeof res === "object" && "data" in res && res.data) {
-          const { user: rawUser, session: sessionData } = res.data;
-          const user = rawUser as Partial<User> & { createdAt?: Date | string; updatedAt?: Date | string };
-          setSession({
-            session: sessionData,
-            user: {
-              ...user,
-              createdAt: user?.createdAt ? user.createdAt.toString() : undefined,
-              updatedAt: user?.updatedAt ? user.updatedAt.toString() : undefined,
-            },
-          });
-        } else {
-          setSession(null);
-        }
-      } catch {
-        // Swallow fetch errors to keep navbar resilient
-        setSession(null);
-      }
-    })();
-  }, []);
-
   const handleSignOut = async () => {
     await authClient.signOut();
-    setSession(null); // Immediately clear session on sign out
     if (typeof window !== "undefined") {
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload drops cached client state after sign-out
       window.location.href = "/";

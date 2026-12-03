@@ -31,10 +31,7 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 function Page() {
-  const redirectDelayMs = 1500;
-
   const router = useRouter();
-  const isProd = process.env.NODE_ENV === "production";
   // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,85 +43,37 @@ function Page() {
     },
   });
 
-  // 2. Define a submit handler.
+  // 2. Define a submit handler. The returned `error` is the only place a failure is reported.
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const { name, email, password } = values;
-    if (isProd) {
-      toast.info("Please use the demo account on sign-in page");
+    const avatarSvg = new Avatar(new Style(botttsNeutral), {
+      seed: name,
+      backgroundColor: ["b6e3f4", "00acc1", "d1d4f9", "039be5"],
+      backgroundColorFill: "linear",
+      eyesVariant: ["bulging", "dizzy", "eva", "happy", "hearts", "glow"],
+      size: 120,
+      borderRadius: 20,
+    }).toDataUri();
+
+    toast.loading("Creating your account...", { id: "signup", duration: Infinity });
+    const { error } = await authClient.signUp.email({
+      email,
+      password,
+      name,
+      image: avatarSvg,
+      callbackURL: "/",
+    });
+    toast.dismiss("signup");
+    if (error) {
+      toast.error(error.message || "Failed to create account. Please try again.", {
+        duration: 4000,
+      });
       return;
     }
-
-    try {
-      const avatarSvg = new Avatar(new Style(botttsNeutral), {
-        seed: name,
-        backgroundColor: ["b6e3f4", "00acc1", "d1d4f9", "039be5"],
-        backgroundColorFill: "linear",
-        eyesVariant: ["bulging", "dizzy", "eva", "happy", "hearts", "glow"],
-        size: 120,
-        borderRadius: 20,
-      }).toDataUri();
-      const { error } = await authClient.signUp.email(
-        {
-          email,
-          password,
-          name,
-          image: avatarSvg,
-          callbackURL: "/sign-in",
-        },
-        {
-          onRequest() {
-            toast.loading("Creating your account...", {
-              id: "signup",
-              duration: Infinity,
-            });
-          },
-          onResponse() {
-            toast.dismiss("signup");
-          },
-          onSuccess() {
-            form.reset();
-            toast.success("Account created! Redirecting to login...", {
-              duration: 2000,
-            });
-            setTimeout(() => {
-              router.push("/sign-in");
-            }, redirectDelayMs);
-          },
-          onError(context) {
-            toast.error(
-              typeof context === "string" ? context : "Failed to create account. Please try again.",
-              { duration: 4000 }
-            );
-          },
-        }
-      );
-      if (error) {
-        toast.error(
-          typeof error.message === "string" ? error.message : "Something went wrong during signup",
-          { duration: 4000 }
-        );
-      }
-    } catch (err) {
-      toast.error(typeof err === "string" ? err : "Failed to create account", { duration: 4000 });
-    }
-  }
-
-  if (isProd) {
-    return (
-      <Card className={cn("w-full max-w-md mx-auto")}>
-        <CardHeader>
-          <CardTitle>Sign Ups Disabled</CardTitle>
-          <CardDescription>
-            New user registrations are disabled in production. Please use the demo account on the sign-in page.
-          </CardDescription>
-        </CardHeader>
-        <CardFooter className={cn("flex justify-center")}>
-          <Link href="/sign-in" className={cn("text-primary hover:underline")}>
-            Sign in
-          </Link>
-        </CardFooter>
-      </Card>
-    );
+    form.reset();
+    toast.success("Account created! Welcome to Queue Hub.", { duration: 2000 });
+    router.push("/");
+    router.refresh();
   }
 
   return (
@@ -143,7 +92,7 @@ function Page() {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="john doe" {...field} />
+                    <Input placeholder="john doe" autoComplete="name" {...field} />
                   </FormControl>
 
                   <FormMessage />
@@ -157,7 +106,7 @@ function Page() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="john@mail.com" {...field} />
+                    <Input placeholder="john@mail.com" autoComplete="email" {...field} />
                   </FormControl>
 
                   <FormMessage />
@@ -171,7 +120,7 @@ function Page() {
                 <FormItem>
                   <FormLabel>Password</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="Enter your password" {...field} />
+                    <Input type="password" autoComplete="new-password" placeholder="Enter your password" {...field} />
                   </FormControl>
 
                   <FormMessage />
@@ -185,7 +134,7 @@ function Page() {
                 <FormItem>
                   <FormLabel>Confirm Password</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="Confirm your password" {...field} />
+                    <Input type="password" autoComplete="new-password" placeholder="Confirm your password" {...field} />
                   </FormControl>
 
                   <FormMessage />

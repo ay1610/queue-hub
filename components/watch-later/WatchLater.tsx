@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useWatchLaterList } from "@/lib/watch-later-hooks";
 import type { WatchLaterMediaType } from "@/lib/types/watch-later";
-import { useWatchLaterMediaInfo } from "@/lib/watch-later-details-hooks";
+import { useWatchLaterMediaInfo } from "@/lib/media-details-hooks";
 import { WatchLaterList } from "./WatchLaterList";
 import { RecommendationsList } from "./RecommendationsList";
 

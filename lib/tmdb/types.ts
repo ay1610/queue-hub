@@ -24,12 +24,6 @@ export interface TMDBTVShow {
   overview: string;
   genres: TMDBGenre[];
   trailer?: string;
-  usProviders?: {
-    link?: string;
-    flatrate?: Array<{ provider_id: number; provider_name: string; logo_path: string }>;
-    rent?: Array<{ provider_id: number; provider_name: string; logo_path: string }>;
-    buy?: Array<{ provider_id: number; provider_name: string; logo_path: string }>;
-  };
   title?: string; // Added for compatibility
   original_title?: string; // Added for compatibility
   release_date?: string; // Added for compatibility
@@ -57,12 +51,6 @@ export type MediaDetails = {
   poster_path?: string | null;
   vote_average?: number;
   trailer?: string;
-  usProviders?: {
-    link: string;
-    flatrate?: WatchProvider[];
-    rent?: WatchProvider[];
-    buy?: WatchProvider[];
-  } | null;
   watchProviders?: {
     results: {
       [country: string]: {

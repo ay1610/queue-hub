@@ -1,0 +1,30 @@
+importers outside lib/tmdb of lib/tmdb/client: 0
+importers outside lib/tmdb of lib/tmdb/hooks': 0
+importers outside lib/tmdb of lib/tmdb/hooks": 0
+importers outside lib/tmdb of lib/tmdb/index: 0
+importers outside lib/tmdb of lib/tmdb/utils: 0
+importers outside lib/tmdb of lib/tmdb/search': 0
+importers outside lib/tmdb of lib/tmdb/search": 0
+importers outside lib/tmdb of lib/tmdb/regions-api: 0
+importers outside lib/tmdb of lib/tmdb/person: 0
+importers outside lib/tmdb of lib/tmdb/tmdb-client: 0
+importers outside lib/tmdb of lib/tmdb/movies/: 0
+importers outside lib/tmdb of lib/tmdb/search/client: 0
+importers outside lib/tmdb of lib/tmdb/watch-providers/: 1
+importers outside lib/tmdb of lib/tmdb/hooks/use-watch: 1
+importers outside lib/tmdb of lib/tmdb/movie/watchProviders: 1
+importers outside lib/tmdb of lib/tmdb/movie/watch-providers: 0
+importers outside lib/tmdb of lib/tmdb/tv/watchProviders: 0
+importers outside lib/tmdb of lib/tmdb/tv/watch-providers: 0
+importers outside lib/tmdb of lib/tmdb/movie/externalIds: 0
+importers outside lib/tmdb of lib/tmdb/tv/externalIds: 0
+--- imports among the dead files themselves (inside lib/tmdb):
+origin/main:lib/tmdb/hooks.ts:2:import { tmdbClient } from "./client";
+origin/main:lib/tmdb/index.ts:5:export { tmdbClient, default as TMDBClient } from "./client";
+origin/main:lib/tmdb/index.ts:11:import { tmdbClient } from "./client";
+origin/main:lib/tmdb/movie/hooks.ts:4:import { getTrendingMovies, getMovieGenres, getMovieDetails } from "./client";
+origin/main:lib/tmdb/search/hooks.ts:4:import { searchMedia } from "./client";
+origin/main:lib/tmdb/tv/hooks.ts:4:import { getTrendingTVShows, getTVGenres, getTVShowExternalIds, getTVShowVideos } from "./client";
+origin/main:lib/tmdb/utils.ts:1:import { tmdbClient } from "./client";
+origin/main:lib/tmdb/watch-providers/hooks.ts:6:import { getWatchProviderRegions } from "./client";
+origin/main:lib/tmdb/index.ts:8:export * from "./hooks";

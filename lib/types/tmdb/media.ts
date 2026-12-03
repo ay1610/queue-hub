@@ -7,6 +7,7 @@ import {
   TMDBCreatedBy,
   TMDBNetwork,
 } from "./metadata";
+import type { WatchProvidersResponse } from "./watch-providers";
 
 /**
  * Represents a movie from TMDB API
@@ -28,31 +29,7 @@ export interface TMDBMovie extends TMDBMediaBase {
   production_countries?: TMDBProductionCountry[];
   spoken_languages?: TMDBSpokenLanguage[];
   imdb_id?: string;
-  watchProviders?: {
-    results: {
-      [country: string]: {
-        link: string;
-        flatrate?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-        rent?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-        buy?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-      };
-    };
-  };
+  watchProviders?: Pick<WatchProvidersResponse, "results">;
 }
 
 /**
@@ -77,29 +54,5 @@ export interface TMDBTVShow extends TMDBMediaBase {
   spoken_languages?: TMDBSpokenLanguage[];
   status?: string;
   tagline?: string;
-  watchProviders?: {
-    results: {
-      [country: string]: {
-        link: string;
-        flatrate?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-        rent?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-        buy?: Array<{
-          provider_id: number;
-          provider_name: string;
-          logo_path: string;
-          display_priority: number;
-        }>;
-      };
-    };
-  };
+  watchProviders?: Pick<WatchProvidersResponse, "results">;
 }

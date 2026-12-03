@@ -2,7 +2,7 @@
 
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useMediaSearch } from "@/lib/tmdb/search/hooks";
+import { useMediaSearch } from "@/lib/tmdb/hooks";
 import { useWatchLaterLookup } from "@/lib/watch-later-hooks";
 import { buildKey } from "@/lib/watch-later-utils";
 import { MediaCard } from "@/components/media-card/MediaCard";

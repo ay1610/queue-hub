@@ -9,7 +9,7 @@ import { CARD_ROW_GAP_DESKTOP, CARD_ROW_GAP_MOBILE, estimateCardBlockSize } from
 import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
 import { useBatchRatings } from "@/components/media/useBatchRatings";
 import { useBatchRuntime } from "@/components/media/useBatchRuntime";
-import { useInfiniteTrendingMovies } from "@/lib/tmdb/movie/hooks";
+import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 import type { TMDBMovie } from "@/lib/types/tmdb";
 import { cn, getRandomItems } from "@/lib/utils";
 // Removed inline watch-later hook usage; handled inside WatchLaterAwareCard
@@ -37,7 +37,7 @@ export function TrendingMoviesClient(): JSX.Element {
 
   // Infinite query for trending movies
   const { data, error, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useInfiniteTrendingMovies();
+    useInfiniteTrending("movie");
   // Use shared wrapper instead of inline definition
 
   // Combine all movies from all pages

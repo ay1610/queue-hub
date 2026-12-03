@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { InteractiveMediaCard } from "@/components/media-card/MediaCardWithActionButtons";
 // import { MediaCard } from "../media-card/MediaCard";
-import { MediaDetails } from "@/lib/tmdb/types";
+import { MediaDetails } from "@/lib/types/tmdb";
 import { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
 import { useWatchLaterLookup } from "@/lib/watch-later-hooks";
 import { buildKey } from "@/lib/watch-later-utils";

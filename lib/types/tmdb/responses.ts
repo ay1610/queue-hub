@@ -6,10 +6,3 @@ import { TMDBBaseResponse } from "./base";
 export interface TMDBSearchResponse<T> extends TMDBBaseResponse {
   results: T[];
 }
-
-/**
- * Generic response structure for discover endpoints
- */
-export interface TMDBDiscoverResponse<T> extends TMDBBaseResponse {
-  results: T[];
-}

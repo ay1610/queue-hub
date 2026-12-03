@@ -4,8 +4,7 @@ import { MediaDetailPage } from "@/components/MediaDetailPage";
 import { useMediaDetails } from "@/lib/media-details-hooks";
 import { getFilteredGenres, getFormattedRuntime } from "@/lib/media-utils";
 import { use } from "react";
-import { useTVExternalIds, useTVGenres } from "@/lib/tmdb/tv/hooks";
-import { useTVShowVideos } from "@/lib/tmdb/tv/hooks";
+import { useExternalIds, useGenres, useVideos } from "@/lib/tmdb/hooks";
 import { useRuntimeData } from "@/lib/hooks/useRuntimeData";
 import { useIMDBRating } from "@/lib/hooks/useIMDBRating";
 
@@ -19,7 +18,7 @@ export default function TVDetailPage({ params }: { params: Promise<{ id: string 
   const { id } = use(params);
   const tvId = Number(id);
 
-  const { data: tvGenres, isLoading: genresLoading, error: genresError } = useTVGenres();
+  const { data: tvGenres, isLoading: genresLoading, error: genresError } = useGenres("tv");
   const {
     data: details,
     isLoading: detailsLoading,
@@ -30,13 +29,13 @@ export default function TVDetailPage({ params }: { params: Promise<{ id: string 
     data: tvVideosResp,
     isLoading: videosLoading,
     error: videosError,
-  } = useTVShowVideos(tvId);
+  } = useVideos("tv", tvId);
 
   const {
     data: tvExternalIds,
     isLoading: externalIdsLoading,
     error: externalIdsError,
-  } = useTVExternalIds(tvId);
+  } = useExternalIds("tv", tvId);
 
   const imdbId = tvExternalIds?.imdb_id;
   const {

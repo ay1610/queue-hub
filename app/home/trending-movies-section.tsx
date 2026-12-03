@@ -1,8 +1,8 @@
-import { getTrendingMovies } from "@/lib/tmdb/movie/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 import { TrendingMoviesCarousel } from "@/components/trending-movies/TrendingMoviesCarousel";
 
 export default async function TrendingMoviesSection() {
-    const moviesData = await getTrendingMovies(1);
+    const moviesData = await tmdb.movie.trending(1);
 
     // Limit to top 12 items for performance
     const topMovies = moviesData?.results?.slice(0, 12) ?? [];

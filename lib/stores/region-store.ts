@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { track } from "@vercel/analytics";
-import type { TMDBRegion } from "@/lib/tmdb/types/regions";
+import type { TMDBRegion } from "@/lib/types/tmdb";
 
 interface RegionState {
   regionInfo: TMDBRegion | null;

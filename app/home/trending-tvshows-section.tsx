@@ -1,8 +1,8 @@
-import { getTrendingTVShows } from "@/lib/tmdb/tv/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 import { TrendingTVShowsCarousel } from "@/components/trending-tvshows/TrendingTVShowsCarousel";
 
 export default async function TrendingTVShowsSection() {
-    const tvData = await getTrendingTVShows(1);
+    const tvData = await tmdb.tv.trending(1);
 
     // Limit to top 12 items for performance
     const topTVShows = tvData?.results?.slice(0, 12) ?? [];

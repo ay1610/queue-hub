@@ -21,7 +21,6 @@ import type {
   TMDBGenresResponse,
   TMDBSearchResponse,
   TMDBVideosResponse,
-  WatchProvidersResponse,
   TMDBRegionsResponse,
   DetailedMediaSearchResult,
 } from "@/lib/types/tmdb";
@@ -41,7 +40,6 @@ export interface MediaAdapter<T extends MediaType> {
   details(id: number, appendToResponse?: string): Promise<MediaShapes[T]["item"]>;
   videos(id: number): Promise<TMDBVideosResponse>;
   externalIds(id: number): Promise<MediaShapes[T]["externalIds"]>;
-  watchProviders(id: number): Promise<WatchProvidersResponse>;
   genres(): Promise<TMDBGenresResponse>;
 }
 
@@ -77,7 +75,6 @@ function mediaAdapter<T extends MediaType>(mediaType: T): MediaAdapter<T> {
     },
     videos: async (id) => getById("videos", id, "/videos"),
     externalIds: async (id) => getById("external IDs", id, "/external_ids"),
-    watchProviders: async (id) => getById("watch providers", id, "/watch/providers"),
     genres: () => get(`fetch ${singular} genres`, {}, `/genre/${mediaType}/list`),
   };
 }
@@ -111,8 +108,6 @@ export const tmdbKeys = {
   videos: (mediaType: MediaType, id: number) => [...tmdbKeys.all, mediaType, "videos", id] as const,
   externalIds: (mediaType: MediaType, id: number) =>
     [...tmdbKeys.all, mediaType, "external-ids", id] as const,
-  watchProviders: (mediaType: MediaType, id: number, region: string) =>
-    [...tmdbKeys.all, mediaType, "watch-providers", id, region] as const,
   search: (query: string, page: number) => [...tmdbKeys.all, "search", query, page] as const,
   regions: () => [...tmdbKeys.all, "watch-provider-regions"] as const,
 };

@@ -3,7 +3,6 @@
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { tmdb, tmdbKeys } from "./adapter";
 import type { MediaType } from "./adapter";
-import { useRegionStore } from "@/lib/stores/region-store";
 import { DEFAULT_CACHE, TMDB_CACHE, MEDIA_DETAILS_CACHE } from "@/lib/cache-config";
 import type {
   TMDBGenresResponse,
@@ -13,7 +12,6 @@ import type {
   TMDBSearchResponse,
   TMDBMovie,
   TMDBTVShow,
-  WatchProviderOptions,
   DetailedMediaSearchResult,
   TMDBRegionsResponse,
 } from "@/lib/types/tmdb";
@@ -72,24 +70,6 @@ export function useExternalIds<T extends MediaType>(mediaType: T, id: number) {
     queryFn: async () => (await tmdb[mediaType].externalIds(id)) as ExternalIds<T>,
     enabled: !!id,
     ...TMDB_CACHE.VERY_LONG,
-  });
-}
-
-/**
- * Where to watch a title in the region selected in the region store.
- * Resolves to null when the title has no providers there.
- */
-export function useWatchProviders(mediaType: MediaType, id: number) {
-  const { getRegionCode } = useRegionStore();
-  const regionCode = getRegionCode();
-
-  return useQuery<WatchProviderOptions | null, Error>({
-    queryKey: tmdbKeys.watchProviders(mediaType, id, regionCode),
-    queryFn: async () => {
-      const response = await tmdb[mediaType].watchProviders(id);
-      return response.results[regionCode] || null;
-    },
-    ...TMDB_CACHE.MEDIUM,
   });
 }
 

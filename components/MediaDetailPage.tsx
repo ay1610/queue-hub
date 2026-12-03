@@ -1,88 +1,58 @@
+"use client";
+
 import { MediaBackdrop } from "@/components/MediaBackdrop";
-import React from "react";
-import type { TMDBVideo } from "@/lib/types/tmdb/videos";
+import { useTitleDetail } from "@/lib/title-detail/hooks";
+import type { TitleRef } from "@/lib/title-enrichment/types";
 import { MediaLayout } from "./media-detail/MediaLayout";
 import { MediaPoster } from "./media-detail/MediaPoster";
 import { MediaContent } from "./media-detail/MediaContent";
 import { MediaWhereToWatch } from "./media-where-to-watch/MediaWhereToWatch";
 
-/**
- * Props for MediaDetailPage, generic for both movies and TV shows.
- * @property title - The title of the media.
- * @property tagline - The tagline of the media.
- * @property overview - The overview/description.
- * @property backdropPath - The backdrop image path.
- * @property posterPath - The poster image path.
- * @property genres - Array of genres.
- * @property voteAverage - Average vote rating.
- * @property trailer - The trailer video object (YouTube).
- */
-export interface MediaDetailPageProps {
-  id?: number;
-  title: string;
-  tagline?: string;
-  overview?: string;
-  backdropPath?: string | null;
-  posterPath: string | null;
-  genres?: { id: number; name: string }[];
-  trailer?: TMDBVideo;
-  runtimeMins?: string;
-  type?: "movie" | "tv";
-  imdbRating?: number; // Optional IMDB rating
-  imdbVotes?: number; // Optional IMDB votes
-}
+const NOT_FOUND_TEXT = {
+  movie: "Movie not found.",
+  tv: "TV show not found.",
+} as const;
 
 /**
- * Generic detail page for movies and TV shows.
- * Receives all display data as props.
+ * The detail page for one movie or TV show. It asks the Title detail module for the Title
+ * and renders its one state: loading, not found, error, or the Title.
  */
-export function MediaDetailPage({
-  id,
-  title,
-  tagline,
-  overview,
-  backdropPath,
-  posterPath,
-  genres,
-  trailer,
-  runtimeMins,
-  type,
-  imdbRating,
-  imdbVotes,
-}: MediaDetailPageProps) {
+export function MediaDetailPage({ id, mediaType }: TitleRef) {
+  const state = useTitleDetail({ id, mediaType });
+
+  switch (state.status) {
+    case "loading":
+      return <div className="flex items-center justify-center h-64">Loading...</div>;
+    case "not-found":
+      return <div className="text-gray-500 text-center py-8">{NOT_FOUND_TEXT[mediaType]}</div>;
+    case "error":
+      return <div className="text-red-500 text-center py-8">Error: {state.message}</div>;
+  }
+
+  const { detail } = state;
   return (
     <>
       <MediaLayout
         backdrop={
-          backdropPath && (
-            <MediaBackdrop src={`https://image.tmdb.org/t/p/original${backdropPath}`} alt={title} />
+          detail.backdropPath && (
+            <MediaBackdrop
+              src={`https://image.tmdb.org/t/p/original${detail.backdropPath}`}
+              alt={detail.title}
+            />
           )
         }
       >
-        <MediaPoster path={posterPath} alt={title} />
-        <MediaContent
-          title={title}
-          tagline={tagline}
-          overview={overview}
-          genres={genres}
-          trailer={trailer}
-          runtimeMins={runtimeMins}
-          mediaId={id}
-          mediaType={type}
-          imdbRating={imdbRating}
-          imdbVotes={imdbVotes}
-        />
+        <MediaPoster path={detail.posterPath} alt={detail.title} />
+        <MediaContent detail={detail} />
       </MediaLayout>
 
       {/* Where to Watch Section - Moved below the main content */}
-      {id && type && (
-        <div className="mt-8 sm:mt-12 pb-8 max-w-5xl mx-auto px-4">
-          <h2 className="text-2xl font-semibold mb-4 text-zinc-800 dark:text-gray-100">Where to Watch</h2>
-          <div className="bg-white/90 dark:bg-zinc-900/90 rounded-lg shadow-lg p-4 sm:p-6">
-            <MediaWhereToWatch mediaId={id} mediaType={type} />
-          </div>
+      <div className="mt-8 sm:mt-12 pb-8 max-w-5xl mx-auto px-4">
+        <h2 className="text-2xl font-semibold mb-4 text-zinc-800 dark:text-gray-100">Where to Watch</h2>
+        <div className="bg-white/90 dark:bg-zinc-900/90 rounded-lg shadow-lg p-4 sm:p-6">
+          <MediaWhereToWatch providers={detail.providers} />
         </div>
-      )}
+      </div>
     </>
   );
 }

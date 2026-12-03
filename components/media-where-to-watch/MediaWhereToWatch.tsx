@@ -9,7 +9,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useMediaWatchProviders } from "@/lib/tmdb/hooks/use-watch-providers";
+import { useWatchProviders } from "@/lib/tmdb/hooks";
 import { useRegionStore } from "@/lib/stores/region-store";
 import { ProviderCard } from "./ProviderCard";
 
@@ -29,7 +29,7 @@ const Container = ({ children }: { children: React.ReactNode }) => (
 );
 
 export function MediaWhereToWatch({ mediaId, mediaType }: MediaWhereToWatchProps) {
-  const { data: providers, isLoading, error } = useMediaWatchProviders(mediaId, mediaType);
+  const { data: providers, isLoading, error } = useWatchProviders(mediaType, mediaId);
   const { regionInfo, getRegionCode } = useRegionStore();
 
   if (isLoading) {

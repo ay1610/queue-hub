@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { InteractiveMediaCard } from "@/components/media-card/MediaCardWithActionButtons";
 // import { MediaCard } from "../media-card/MediaCard";
-import { MediaDetails } from "@/lib/tmdb/types";
+import { MediaDetails } from "@/lib/types/tmdb";
 import { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
 import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
 import { useBatchRuntime, type RuntimeDataResult } from "@/components/media/useBatchRuntime";

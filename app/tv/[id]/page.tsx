@@ -3,11 +3,10 @@
 import { MediaDetailPage } from "@/components/MediaDetailPage";
 import { useMediaDetails } from "@/lib/media-details-hooks";
 import { getFilteredGenres, getFormattedRuntime } from "@/lib/media-utils";
-import { use } from "react";
-import { useTVExternalIds, useTVGenres } from "@/lib/tmdb/tv/hooks";
-import { useTVShowVideos } from "@/lib/tmdb/tv/hooks";
-import { useRuntimeData } from "@/lib/hooks/useRuntimeData";
-import { useIMDBRating } from "@/lib/hooks/useIMDBRating";
+import { use, useMemo } from "react";
+import { useGenres, useVideos } from "@/lib/tmdb/hooks";
+import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
+import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 
 /**
  * TVDetailPage - Displays detailed information for a TV show, including genres, trailer, and watch providers.
@@ -19,7 +18,7 @@ export default function TVDetailPage({ params }: { params: Promise<{ id: string 
   const { id } = use(params);
   const tvId = Number(id);
 
-  const { data: tvGenres, isLoading: genresLoading, error: genresError } = useTVGenres();
+  const { data: tvGenres, isLoading: genresLoading, error: genresError } = useGenres("tv");
   const {
     data: details,
     isLoading: detailsLoading,
@@ -30,54 +29,31 @@ export default function TVDetailPage({ params }: { params: Promise<{ id: string 
     data: tvVideosResp,
     isLoading: videosLoading,
     error: videosError,
-  } = useTVShowVideos(tvId);
+  } = useVideos("tv", tvId);
 
+  const titles = useMemo<TitleRef[]>(() => (tvId ? [{ id: tvId, mediaType: "tv" }] : []), [tvId]);
   const {
-    data: tvExternalIds,
-    isLoading: externalIdsLoading,
-    error: externalIdsError,
-  } = useTVExternalIds(tvId);
-
-  const imdbId = tvExternalIds?.imdb_id;
-  const {
-    data: runtimeData,
-    isLoading: runtimeLoading,
-    error: runtimeError,
-  } = useRuntimeData(imdbId, { enabled: !!imdbId });
-
-  const {
-    data: imdbRating,
-    isLoading: imdbRatingLoading,
-    error: imdbRatingError,
-  } = useIMDBRating(imdbId, { enabled: !!imdbId });
-
-  const imdbRatingNumber = imdbRating?.data?.average_rating ?? undefined;
-  const imdbVotes = imdbRating?.data?.num_votes ?? undefined;
-
-  const runtimeMins = runtimeData?.data?.runtime_minutes || null;
+    data: enrichment,
+    isLoading: enrichmentLoading,
+    error: enrichmentError,
+  } = useTitleEnrichment(titles);
+  const titleEnrichment = enrichment[titleKey({ id: tvId, mediaType: "tv" })];
+  const imdbRatingNumber = titleEnrichment?.rating?.averageRating;
+  const imdbVotes = titleEnrichment?.rating?.numVotes ?? undefined;
+  const runtimeMins = titleEnrichment?.runtimeMinutes ?? null;
   const formattedRuntime = getFormattedRuntime(runtimeMins);
-  if (
-    !tvId ||
-    detailsLoading ||
-    genresLoading ||
-    videosLoading ||
-    externalIdsLoading ||
-    imdbRatingLoading ||
-    runtimeLoading
-  ) {
+  if (!tvId || detailsLoading || genresLoading || videosLoading || enrichmentLoading) {
     return <div className="flex items-center justify-center h-64">Loading...</div>;
   }
 
-  if (detailsError || genresError || videosError || externalIdsError || runtimeError) {
+  if (detailsError || genresError || videosError || enrichmentError) {
     return (
       <div className="text-red-500 text-center py-8">
         Error:{" "}
         {detailsError?.message ||
           genresError?.message ||
           videosError?.message ||
-          externalIdsError?.message ||
-          imdbRatingError?.message ||
-          runtimeError?.message}
+          enrichmentError?.message}
       </div>
     );
   }

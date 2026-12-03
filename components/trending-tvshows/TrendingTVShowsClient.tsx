@@ -4,16 +4,13 @@ import React, { useState, useEffect } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
-import { useInfiniteTrendingTVShows } from "@/lib/tmdb/tv/hooks";
+import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 // Switch to Zustand-backed selector for minimal re-renders
 import { InteractiveMediaCard } from "../media-card/MediaCardWithActionButtons";
-import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
-import { useBatchRuntime } from "@/components/media/useBatchRuntime";
-import { useBatchRatings } from "@/components/media/useBatchRatings";
-import { useAggregatedMediaData } from "@/components/media/useAggregatedMediaData";
+import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
+import { cardEnrichment, titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 
 import { TVShowHero } from "./TVShowHero";
-// Types are inferred through aggregated result; no direct references needed here
 import { TVShowSkeleton } from "./TVShowSkeleton";
 import type { TMDBTVShow } from "@/lib/types/tmdb";
 import { CARD_ROW_GAP_DESKTOP, CARD_ROW_GAP_MOBILE, estimateCardBlockSize } from "@/lib/ui/layout";
@@ -36,7 +33,7 @@ export function TrendingTVShowsClient(): JSX.Element {
 
   // Infinite query for trending TV shows
   const { data, error, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useInfiniteTrendingTVShows();
+    useInfiniteTrending("tv");
 
   // Combine all shows from all pages (memoized)
   const allShows: TMDBTVShow[] = React.useMemo(
@@ -44,15 +41,11 @@ export function TrendingTVShowsClient(): JSX.Element {
     [data]
   );
 
-  // Step 1: Fetch all external IDs for visible shows in a single batch (media-agnostic, memoized)
-  const tmdbIds = React.useMemo(() => allShows.map((show) => show.id), [allShows]);
-  const { data: externalIdsBatch } = useBatchExternalIds("tv", tmdbIds);
-  const imdbIds = (externalIdsBatch ?? [])
-    .map((ext: { imdb_id?: string | null }) => ext?.imdb_id)
-    .filter((id: string | null | undefined): id is string => !!id);
-  const { data: runtimeBatch } = useBatchRuntime(imdbIds);
-  const { data: ratingBatch } = useBatchRatings(imdbIds);
-  const showDataMap = useAggregatedMediaData(allShows, externalIdsBatch, runtimeBatch, ratingBatch);
+  const titles: TitleRef[] = React.useMemo(
+    () => allShows.map((show) => ({ id: show.id, mediaType: "tv" })),
+    [allShows]
+  );
+  const { data: enrichment } = useTitleEnrichment(titles);
 
   useEffect(() => {
     if (data?.pages?.[0]?.results?.length && !heroShow) {
@@ -141,7 +134,9 @@ export function TrendingTVShowsClient(): JSX.Element {
         >
           {virtualItems.map((virtualItem) => {
             const show = allShows[virtualItem.index];
-            const aggregated = showDataMap.get(show.id);
+            const { runtime, rating } = cardEnrichment(
+              enrichment[titleKey({ id: show.id, mediaType: "tv" })]
+            );
 
             return (
               <div
@@ -161,8 +156,8 @@ export function TrendingTVShowsClient(): JSX.Element {
                 <InteractiveMediaCard
                   media={show}
                   type="tv"
-                  runtime={aggregated?.runtime}
-                  rating={aggregated?.rating}
+                  runtime={runtime}
+                  rating={rating}
                 />
               </div>
             );

@@ -7,6 +7,13 @@ export interface TMDBGenre {
 }
 
 /**
+ * Response from `/genre/{movie|tv}/list`
+ */
+export interface TMDBGenresResponse {
+  genres: TMDBGenre[];
+}
+
+/**
  * Represents a production company
  */
 export interface TMDBProductionCompany {

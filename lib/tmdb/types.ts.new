@@ -1,6 +1,0 @@
-/**
- * @deprecated Use types from "@/lib/types/tmdb" instead
- * This file is kept for backward compatibility and will be removed in a future version.
- */
-
-export * from "@/lib/types/tmdb";

@@ -1,11 +1,12 @@
 "use client";
 
 import { MediaDetailPage } from "@/components/MediaDetailPage";
-import { useRuntimeData } from "@/lib/hooks/useRuntimeData";
 import { useMediaDetails } from "@/lib/media-details-hooks";
-import { useMovieVideos, useMovieExternalIds } from "@/lib/tmdb/movie/hooks";
+import { useVideos } from "@/lib/tmdb/hooks";
+import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
+import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 import type { TMDBVideo } from "@/lib/types/tmdb/videos";
-import { use } from "react";
+import { use, useMemo } from "react";
 import { getFormattedRuntime } from "@/lib/media-utils";
 
 /**
@@ -27,42 +28,31 @@ export default function MovieDetailPageWrapper({ params }: { params: Promise<{ i
     data: videosResp,
     isLoading: videosLoading,
     error: videosError,
-  } = useMovieVideos(movieId);
+  } = useVideos("movie", movieId);
 
+  const titles = useMemo<TitleRef[]>(
+    () => (movieId ? [{ id: movieId, mediaType: "movie" }] : []),
+    [movieId]
+  );
   const {
-    data: externalIds,
-    isLoading: externalIdsLoading,
-    error: externalIdsError,
-  } = useMovieExternalIds(movieId);
-
-  const imdbId = externalIds?.imdb_id || null;
-  const {
-    data: runtimeData,
-    isLoading: runtimeLoading,
-    error: runtimeError,
-  } = useRuntimeData(imdbId);
-
-  const runtimeMins = runtimeData?.data?.runtime_minutes || null;
+    data: enrichment,
+    isLoading: enrichmentLoading,
+    error: enrichmentError,
+  } = useTitleEnrichment(titles);
+  const runtimeMins =
+    enrichment[titleKey({ id: movieId, mediaType: "movie" })]?.runtimeMinutes ?? null;
   const formattedRuntime = getFormattedRuntime(runtimeMins);
   // Loading state
-  if (
-    movieLoading ||
-    videosLoading ||
-    externalIdsLoading ||
-    runtimeLoading
-  ) {
+  if (movieLoading || videosLoading || enrichmentLoading) {
     return <div className="flex items-center justify-center h-64">Loading...</div>;
   }
 
   // Error state: combine all errors
-  if (movieError || videosError || externalIdsError || runtimeError) {
+  if (movieError || videosError || enrichmentError) {
     return (
       <div className="text-red-500 text-center py-8">
         Error:{" "}
-        {movieError?.message ||
-          videosError?.message ||
-          externalIdsError?.message ||
-          "Unknown error"}
+        {movieError?.message || videosError?.message || enrichmentError?.message || "Unknown error"}
       </div>
     );
   }

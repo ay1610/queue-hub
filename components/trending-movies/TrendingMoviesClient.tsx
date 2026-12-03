@@ -4,12 +4,10 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { JSX } from "react";
 
-import { useAggregatedMediaData } from "@/components/media/useAggregatedMediaData";
 import { CARD_ROW_GAP_DESKTOP, CARD_ROW_GAP_MOBILE, estimateCardBlockSize } from "@/lib/ui/layout";
-import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
-import { useBatchRatings } from "@/components/media/useBatchRatings";
-import { useBatchRuntime } from "@/components/media/useBatchRuntime";
-import { useInfiniteTrendingMovies } from "@/lib/tmdb/movie/hooks";
+import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
+import { cardEnrichment, titleKey, type TitleRef } from "@/lib/title-enrichment/types";
+import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 import type { TMDBMovie } from "@/lib/types/tmdb";
 import { cn, getRandomItems } from "@/lib/utils";
 // Removed inline watch-later hook usage; handled inside WatchLaterAwareCard
@@ -37,7 +35,7 @@ export function TrendingMoviesClient(): JSX.Element {
 
   // Infinite query for trending movies
   const { data, error, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useInfiniteTrendingMovies();
+    useInfiniteTrending("movie");
   // Use shared wrapper instead of inline definition
 
   // Combine all movies from all pages
@@ -46,20 +44,11 @@ export function TrendingMoviesClient(): JSX.Element {
     [data]
   );
 
-  // Step 1: Fetch all external IDs for visible movies in a single batch (media-agnostic)
-  const tmdbIds = useMemo(() => allMovies.map((movie) => movie.id), [allMovies]);
-  const { data: externalIdsBatch } = useBatchExternalIds("movie", tmdbIds);
-  const imdbIds = (externalIdsBatch ?? [])
-    .map((ext: { imdb_id?: string | null }) => ext?.imdb_id)
-    .filter((id: string | null | undefined): id is string => !!id);
-  const { data: runtimeBatch } = useBatchRuntime(imdbIds);
-  const { data: ratingBatch } = useBatchRatings(imdbIds);
-  const movieDataMap = useAggregatedMediaData(
-    allMovies,
-    externalIdsBatch,
-    runtimeBatch,
-    ratingBatch
+  const titles: TitleRef[] = useMemo(
+    () => allMovies.map((movie) => ({ id: movie.id, mediaType: "movie" })),
+    [allMovies]
   );
+  const { data: enrichment } = useTitleEnrichment(titles);
 
   useEffect(() => {
     if (data?.pages?.[0]?.results?.length && !heroMovie) {
@@ -155,7 +144,9 @@ export function TrendingMoviesClient(): JSX.Element {
         >
           {virtualItems.map((virtualItem) => {
             const movie = allMovies[virtualItem.index];
-            const aggregated = movieDataMap.get(movie.id);
+            const { runtime, rating } = cardEnrichment(
+              enrichment[titleKey({ id: movie.id, mediaType: "movie" })]
+            );
 
             return (
               <div
@@ -175,8 +166,8 @@ export function TrendingMoviesClient(): JSX.Element {
                 <InteractiveMediaCard
                   media={movie}
                   type="movie"
-                  runtime={aggregated?.runtime}
-                  rating={aggregated?.rating}
+                  runtime={runtime}
+                  rating={rating}
                 />
               </div>
             );

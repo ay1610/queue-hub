@@ -1,244 +1,122 @@
+"use client";
+
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
-import { tmdbClient } from "./client";
-import type { TMDBMovieFilters, TMDBTVFilters, TMDBMediaType, TMDBTimeWindow } from "./types";
-import { TMDB_CACHE } from "../cache-config";
+import { tmdb, tmdbKeys } from "./adapter";
+import type { MediaType } from "./adapter";
+import { useRegionStore } from "@/lib/stores/region-store";
+import { DEFAULT_CACHE, TMDB_CACHE, MEDIA_DETAILS_CACHE } from "@/lib/cache-config";
+import type {
+  TMDBGenresResponse,
+  TMDBVideosResponse,
+  TMDBMovieExternalIds,
+  TMDBTVExternalIds,
+  TMDBSearchResponse,
+  TMDBMovie,
+  TMDBTVShow,
+  WatchProviderOptions,
+  DetailedMediaSearchResult,
+  TMDBRegionsResponse,
+} from "@/lib/types/tmdb";
 
-// Query key factory for better cache management
-export const tmdbKeys = {
-  all: ["tmdb"] as const,
-  searches: () => [...tmdbKeys.all, "search"] as const,
-  search: (type: string, query: string) => [...tmdbKeys.searches(), type, query] as const,
-  movies: () => [...tmdbKeys.all, "movies"] as const,
-  movie: (id: number) => [...tmdbKeys.movies(), id] as const,
-  movieLists: () => [...tmdbKeys.movies(), "lists"] as const,
-  movieList: (type: string, page?: number) => [...tmdbKeys.movieLists(), type, page] as const,
-  movieDiscover: (filters: TMDBMovieFilters) =>
-    [...tmdbKeys.movies(), "discover", filters] as const,
-  tvShows: () => [...tmdbKeys.all, "tv"] as const,
-  tvShow: (id: number) => [...tmdbKeys.tvShows(), id] as const,
-  tvLists: () => [...tmdbKeys.tvShows(), "lists"] as const,
-  tvList: (type: string, page?: number) => [...tmdbKeys.tvLists(), type, page] as const,
-  tvDiscover: (filters: TMDBTVFilters) => [...tmdbKeys.tvShows(), "discover", filters] as const,
-  trending: (mediaType?: TMDBMediaType, timeWindow?: TMDBTimeWindow) =>
-    [...tmdbKeys.all, "trending", mediaType, timeWindow] as const,
-  genres: () => [...tmdbKeys.all, "genres"] as const,
-  movieGenres: () => [...tmdbKeys.genres(), "movies"] as const,
-  tvGenres: () => [...tmdbKeys.genres(), "tv"] as const,
-  people: () => [...tmdbKeys.all, "people"] as const,
-  person: (id: number) => [...tmdbKeys.people(), id] as const,
-  configuration: () => [...tmdbKeys.all, "configuration"] as const,
-};
+type TrendingPage<T extends MediaType> = TMDBSearchResponse<
+  T extends "movie" ? TMDBMovie : TMDBTVShow
+>;
+type ExternalIds<T extends MediaType> = T extends "movie"
+  ? TMDBMovieExternalIds
+  : TMDBTVExternalIds;
 
-// Search hooks
-export function useSearchMulti(query: string, page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.search("multi", `${query}-${page}`),
-    queryFn: () => tmdbClient.searchMulti(query, page),
-    enabled: query.length >= 3, // Only search when query is at least 3 characters
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useSearchMovies(query: string, page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.search("movies", `${query}-${page}`),
-    queryFn: () => tmdbClient.searchMovies(query, page),
-    enabled: query.length >= 3,
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useSearchTVShows(query: string, page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.search("tv", `${query}-${page}`),
-    queryFn: () => tmdbClient.searchTVShows(query, page),
-    enabled: query.length >= 3,
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useSearchPeople(query: string, page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.search("people", `${query}-${page}`),
-    queryFn: () => tmdbClient.searchPeople(query, page),
-    enabled: query.length >= 3,
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-// Infinite search hooks for pagination
-export function useInfiniteSearchMovies(query: string) {
-  return useInfiniteQuery({
-    queryKey: tmdbKeys.search("movies-infinite", query),
-    queryFn: ({ pageParam = 1 }) => tmdbClient.searchMovies(query, pageParam),
-    enabled: query.length >= 3,
+/**
+ * Infinite query for trending titles (for infinite scroll UI).
+ */
+export function useInfiniteTrending<T extends MediaType>(mediaType: T) {
+  return useInfiniteQuery<TrendingPage<T>, Error>({
+    queryKey: tmdbKeys.trendingInfinite(mediaType),
+    queryFn: async ({ pageParam = 1 }) =>
+      (await tmdb[mediaType].trending(Number(pageParam))) as TrendingPage<T>,
     initialPageParam: 1,
-    getNextPageParam: (lastPage) => {
-      return lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined;
-    },
-    ...TMDB_CACHE.SHORT,
+    getNextPageParam: (lastPage) =>
+      lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,
+    ...DEFAULT_CACHE,
   });
 }
 
-// Movie hooks
-export function useMovie(id: number) {
-  return useQuery({
-    queryKey: tmdbKeys.movie(id),
-    queryFn: () => tmdbClient.getMovie(id),
-    ...TMDB_CACHE.LONG,
+/**
+ * The complete list of genres for a media type.
+ */
+export function useGenres(mediaType: MediaType) {
+  return useQuery<TMDBGenresResponse, Error>({
+    queryKey: tmdbKeys.genres(mediaType),
+    queryFn: () => tmdb[mediaType].genres(),
+    ...TMDB_CACHE.VERY_LONG,
   });
 }
 
-export function usePopularMovies(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.movieList("popular", page),
-    queryFn: () => tmdbClient.getPopularMovies(page),
-    ...TMDB_CACHE.MEDIUM,
+/**
+ * Trailers and promotional videos for a title.
+ */
+export function useVideos(mediaType: MediaType, id: number) {
+  return useQuery<TMDBVideosResponse, Error>({
+    queryKey: tmdbKeys.videos(mediaType, id),
+    queryFn: () => tmdb[mediaType].videos(id),
+    enabled: !!id,
+    ...MEDIA_DETAILS_CACHE,
   });
 }
 
-export function useTopRatedMovies(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.movieList("top-rated", page),
-    queryFn: () => tmdbClient.getTopRatedMovies(page),
-    ...TMDB_CACHE.LONG,
+/**
+ * IDs for a title on other services (IMDb, TVDb, ...).
+ */
+export function useExternalIds<T extends MediaType>(mediaType: T, id: number) {
+  return useQuery<ExternalIds<T>, Error>({
+    queryKey: tmdbKeys.externalIds(mediaType, id),
+    queryFn: async () => (await tmdb[mediaType].externalIds(id)) as ExternalIds<T>,
+    enabled: !!id,
+    ...TMDB_CACHE.VERY_LONG,
   });
 }
 
-export function useUpcomingMovies(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.movieList("upcoming", page),
-    queryFn: () => tmdbClient.getUpcomingMovies(page),
-    ...TMDB_CACHE.LONG,
-  });
-}
+/**
+ * Where to watch a title in the region selected in the region store.
+ * Resolves to null when the title has no providers there.
+ */
+export function useWatchProviders(mediaType: MediaType, id: number) {
+  const { getRegionCode } = useRegionStore();
+  const regionCode = getRegionCode();
 
-export function useNowPlayingMovies(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.movieList("now-playing", page),
-    queryFn: () => tmdbClient.getNowPlayingMovies(page),
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useDiscoverMovies(filters: TMDBMovieFilters = {}) {
-  return useQuery({
-    queryKey: tmdbKeys.movieDiscover(filters),
-    queryFn: () => tmdbClient.discoverMovies(filters),
-    ...TMDB_CACHE.MEDIUM,
-  });
-}
-
-// Infinite movie hooks
-export function useInfinitePopularMovies() {
-  return useInfiniteQuery({
-    queryKey: tmdbKeys.movieList("popular-infinite"),
-    queryFn: ({ pageParam = 1 }) => tmdbClient.getPopularMovies(pageParam),
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) => {
-      return lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined;
+  return useQuery<WatchProviderOptions | null, Error>({
+    queryKey: tmdbKeys.watchProviders(mediaType, id, regionCode),
+    queryFn: async () => {
+      const response = await tmdb[mediaType].watchProviders(id);
+      return response.results[regionCode] || null;
     },
     ...TMDB_CACHE.MEDIUM,
   });
 }
 
-// TV Show hooks
-export function useTVShow(id: number) {
-  return useQuery({
-    queryKey: tmdbKeys.tvShow(id),
-    queryFn: () => tmdbClient.getTVShow(id),
-    ...TMDB_CACHE.LONG,
+/**
+ * Multi search across movies and TV shows. Disabled until the query has 2+ characters.
+ */
+export function useMediaSearch(query: string, page = 1) {
+  return useQuery<DetailedMediaSearchResult, Error>({
+    queryKey: tmdbKeys.search(query, page),
+    queryFn: () => tmdb.search(query, page),
+    ...DEFAULT_CACHE,
+    enabled: query.length > 1,
   });
 }
 
-export function usePopularTVShows(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.tvList("popular", page),
-    queryFn: () => tmdbClient.getPopularTVShows(page),
-    ...TMDB_CACHE.MEDIUM,
-  });
-}
-
-export function useTopRatedTVShows(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.tvList("top-rated", page),
-    queryFn: () => tmdbClient.getTopRatedTVShows(page),
-    ...TMDB_CACHE.LONG,
-  });
-}
-
-export function useOnTheAirTVShows(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.tvList("on-the-air", page),
-    queryFn: () => tmdbClient.getOnTheAirTVShows(page),
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useAiringTodayTVShows(page: number = 1) {
-  return useQuery({
-    queryKey: tmdbKeys.tvList("airing-today", page),
-    queryFn: () => tmdbClient.getAiringTodayTVShows(page),
-    ...TMDB_CACHE.SHORT,
-  });
-}
-
-export function useDiscoverTVShows(filters: TMDBTVFilters = {}) {
-  return useQuery({
-    queryKey: tmdbKeys.tvDiscover(filters),
-    queryFn: () => tmdbClient.discoverTVShows(filters),
-    ...TMDB_CACHE.MEDIUM,
-  });
-}
-
-// Trending hooks
-export function useTrending(mediaType: TMDBMediaType = "all", timeWindow: TMDBTimeWindow = "week") {
-  return useQuery({
-    queryKey: tmdbKeys.trending(mediaType, timeWindow),
-    queryFn: () => tmdbClient.getTrending(mediaType, timeWindow),
-    ...TMDB_CACHE.LONG,
-  });
-}
-
-// Genre hooks
-export function useMovieGenres() {
-  return useQuery({
-    queryKey: tmdbKeys.movieGenres(),
-    queryFn: () => tmdbClient.getMovieGenres(),
+/**
+ * Countries that have watch provider (streaming) data, sorted by English name.
+ */
+export function useWatchProviderRegions() {
+  return useQuery<TMDBRegionsResponse, Error>({
+    queryKey: tmdbKeys.regions(),
+    queryFn: () => tmdb.watchProviderRegions(),
+    select: (data) => ({
+      ...data,
+      results: [...data.results].sort((a, b) => a.english_name.localeCompare(b.english_name)),
+    }),
+    // Regions change very infrequently, so we can cache them for a long time
     ...TMDB_CACHE.VERY_LONG,
   });
-}
-
-export function useTVGenres() {
-  return useQuery({
-    queryKey: tmdbKeys.tvGenres(),
-    queryFn: () => tmdbClient.getTVGenres(),
-    ...TMDB_CACHE.VERY_LONG,
-  });
-}
-
-// Person hooks
-export function usePerson(id: number) {
-  return useQuery({
-    queryKey: tmdbKeys.person(id),
-    queryFn: () => tmdbClient.getPerson(id),
-    ...TMDB_CACHE.LONG,
-  });
-}
-
-// Configuration hook
-export function useConfiguration() {
-  return useQuery({
-    queryKey: tmdbKeys.configuration(),
-    queryFn: () => tmdbClient.getConfiguration(),
-    ...TMDB_CACHE.VERY_LONG,
-  });
-}
-
-// Utility hook for getting image URLs
-export function useImageUrls() {
-  return {
-    getImageUrl: tmdbClient.getImageUrl.bind(tmdbClient),
-    getBackdropUrl: tmdbClient.getBackdropUrl.bind(tmdbClient),
-  };
 }

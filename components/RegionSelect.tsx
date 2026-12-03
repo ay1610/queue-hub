@@ -4,8 +4,8 @@ import { useRegionStore } from "@/lib/stores/region-store";
 import { SelectProps } from "@radix-ui/react-select";
 import { toast } from "sonner";
 import ReactCountryFlag from "react-country-flag";
-import { useWatchProviderRegions } from "@/lib/tmdb/watch-providers/hooks";
-import type { TMDBRegion } from "@/lib/tmdb/types/regions";
+import { useWatchProviderRegions } from "@/lib/tmdb/hooks";
+import type { TMDBRegion } from "@/lib/types/tmdb";
 import {
     Select,
     SelectContent,

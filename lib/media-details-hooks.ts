@@ -2,7 +2,7 @@ import { queryOptions, useQueries, useQuery, type UseQueryOptions } from "@tanst
 import { getMovieDetails } from "./tmdb/movie/client";
 import { getTVShowDetails } from "./tmdb/tv/client";
 import { WatchLaterItem, WatchLaterMediaType } from "./types/watch-later";
-import { MediaDetails } from "./tmdb/types";
+import { MediaDetails } from "./types/tmdb";
 import { MEDIA_DETAILS_CACHE } from "./cache-config";
 
 // Query key factory for media details

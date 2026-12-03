@@ -1,6 +1,5 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import SignInPage from "@/app/(auth)/sign-in/page";
 import { vi, type Mock } from "vitest";
 

@@ -189,7 +189,6 @@ npm install
 
 # Set up environment variables
 
-NEXT_PUBLIC_TMDB_API_KEY=your_tmdb_api_key
 TMDB_API_KEY=your_tmdb_api_key
 NEXT_PUBLIC_AUTH_URL=https://your-auth-url.com (optional)
 TMDB_URL=https://api.themoviedb.org/3

@@ -3,10 +3,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 /**
- * TVShowSkeleton component displays a loading skeleton for trending TV shows.
- * It shows both a hero skeleton and a grid of show card skeletons.
+ * TrendingSkeleton displays a loading skeleton for a trending feed (movies or TV shows).
+ * It shows both a hero skeleton and a grid of card skeletons.
  */
-export function TVShowSkeleton({ showHero = true }: { showHero?: boolean }) {
+export function TrendingSkeleton({ showHero = true }: { showHero?: boolean }) {
   return (
     <>
       {showHero && (
@@ -29,7 +29,7 @@ export function TVShowSkeleton({ showHero = true }: { showHero?: boolean }) {
         <Skeleton className="h-8 w-56 mx-auto" /> {/* Section title */}
       </div>
 
-      {/* Grid of TV show cards */}
+      {/* Grid of cards */}
       <div className={cn("w-[85vw] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 justify-center")}>
         {Array.from({ length: 8 }).map((_, index) => (
           <div

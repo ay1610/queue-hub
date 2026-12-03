@@ -73,6 +73,16 @@ model Verification {
   @@map("verification")
 }
 
+// better-auth rate-limit store (rateLimit.storage: "database").
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rateLimit")
+}
+
 model WatchLater {
   id        Int      @id @default(autoincrement())
   userId    String

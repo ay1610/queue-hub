@@ -1,0 +1,51 @@
+[drive] evidence .verify/evidence/20261204-023116/after-movie-550.png (+ .aria.txt)
+[drive] evidence .verify/evidence/20261204-023116/after-tv-1396.png (+ .aria.txt)
+[drive] evidence .verify/evidence/20261204-023116/after-movie-unknown.png (+ .aria.txt)
+[drive] evidence .verify/evidence/20261204-023116/after-tv-unknown.png (+ .aria.txt)
+SUMMARY {
+  "movie-550": {
+    "settledMs": 1889,
+    "count": 5,
+    "reqs": [
+      "GET /api/tmdb/movie/550?append_to_response=watch/providers",
+      "GET /api/tmdb/movie/550/videos",
+      "POST /api/title-enrichment",
+      "GET /api/watch-later",
+      "GET /api/users"
+    ],
+    "text": "Queue Hub.\nDemo\nTrending Movies\nTrending TV\nWatch List\nSave your list\nG\nFight Club\n\nMischief. Mayhem. Soap.\n\n★\n8.8\nRuntime: 2h 19m\nDrama\nThriller\nWatch Trailer\nWatch Later\nRecommend\n\nA ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.\n\nWhere to Watch\nShowing providers for\nUnited States\n(Change region in settings)\nType\tProviders\nStreaming\tNo streaming providers found.\nRent\t\nAmazon Video\nApple TV Store\nGoogle Play Movies\nYouTube\nFandango At Home\n\nBuy\t\nAm"
+  },
+  "tv-1396": {
+    "settledMs": 1471,
+    "count": 5,
+    "reqs": [
+      "GET /api/tmdb/tv/1396?append_to_response=watch/providers",
+      "GET /api/tmdb/tv/1396/videos",
+      "POST /api/title-enrichment",
+      "GET /api/watch-later",
+      "GET /api/users"
+    ],
+    "text": "Queue Hub.\nDemo\nTrending Movies\nTrending TV\nWatch List\nSave your list\nG\nBreaking Bad\n\nChange the equation.\n\n★\n9.5\nRuntime: 49m\nDrama\nCrime\nWatch Trailer\nIn Watch List\nRecommend\n\nWalter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.\n\nWhere to Watch\nShowing providers for\nUnited States\n(Change region in settings)\nType\tProviders\nStreaming\t\nNetflix\nNetflix Standard with Ads\n\nRent\tNo rent providers found.\nBuy\t\nAmazon Video\nApple TV Store\nGoogl"
+  },
+  "movie-unknown": {
+    "settledMs": 997,
+    "count": 3,
+    "reqs": [
+      "GET /api/tmdb/movie/999999999?append_to_response=watch/providers",
+      "GET /api/tmdb/movie/999999999/videos",
+      "POST /api/title-enrichment"
+    ],
+    "text": "Queue Hub.\nDemo\nTrending Movies\nTrending TV\nWatch List\nSave your list\nG\nMovie not found.\nThis application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
+  },
+  "tv-unknown": {
+    "settledMs": 1056,
+    "count": 3,
+    "reqs": [
+      "GET /api/tmdb/tv/999999999?append_to_response=watch/providers",
+      "GET /api/tmdb/tv/999999999/videos",
+      "POST /api/title-enrichment"
+    ],
+    "text": "Queue Hub.\nDemo\nTrending Movies\nTrending TV\nWatch List\nSave your list\nG\nTV show not found.\nThis application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
+  }
+}
+[drive] PASS detail-pages.mjs as demo

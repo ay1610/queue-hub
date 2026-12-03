@@ -6,7 +6,7 @@ import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
 import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 // Switch to Zustand-backed selector for minimal re-renders
-import { InteractiveWatchLaterCard } from "../media-card/WatchLaterAwareCard";
+import { InteractiveMediaCard } from "../media-card/MediaCardWithActionButtons";
 import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
 import { cardEnrichment, titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 
@@ -153,7 +153,7 @@ export function TrendingTVShowsClient(): JSX.Element {
                   padding: "0.5rem",
                 }}
               >
-                <InteractiveWatchLaterCard
+                <InteractiveMediaCard
                   media={show}
                   type="tv"
                   runtime={runtime}

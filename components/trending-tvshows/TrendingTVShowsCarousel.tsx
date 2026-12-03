@@ -1,6 +1,6 @@
 "use client";
 import { Carousel } from "@/components/ui/Carousel";
-import { InteractiveWatchLaterCard } from "@/components/media-card/WatchLaterAwareCard";
+import { InteractiveMediaCard } from "@/components/media-card/MediaCardWithActionButtons";
 import type { EnrichedTVShowData } from "@/lib/types/tmdb";
 
 interface TrendingTVShowsCarouselProps {
@@ -13,7 +13,7 @@ export function TrendingTVShowsCarousel({ tvShows }: TrendingTVShowsCarouselProp
             className="min-h-[660px] sm:min-h-[700px]"
             items={tvShows}
             renderItem={(tvShow) => (
-                <InteractiveWatchLaterCard
+                <InteractiveMediaCard
                     key={tvShow.id}
                     media={{
                         id: tvShow.id,

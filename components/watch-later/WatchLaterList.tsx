@@ -129,7 +129,6 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
                 <InteractiveMediaCard
                   media={detailsObj.data}
                   type="movie"
-                  isInWatchLater={true}
                   size="small"
                   runtime={runtime}
                   rating={rating}
@@ -139,7 +138,6 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
                   <InteractiveMediaCard
                     media={detailsObj.data}
                     type="tv"
-                    isInWatchLater={true}
                     size="small"
                     runtime={runtime}
                     rating={rating}

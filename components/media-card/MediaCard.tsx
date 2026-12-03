@@ -26,7 +26,6 @@ interface MediaCardProps {
     genre_ids?: number[];
   };
   type: "movie" | "tv" | "person";
-  isInWatchLater?: boolean;
   size?: "small" | "default";
   imdbRating?: number;
   imdbVotes?: number;
@@ -54,7 +53,6 @@ interface MediaCardProps {
 export function MediaCard({
   media,
   type,
-  isInWatchLater = false,
   size = "default",
   imdbRating,
   runtimeMins,
@@ -152,7 +150,6 @@ export function MediaCard({
             <WatchLaterButton
               mediaId={media.id}
               mediaType={type}
-              isInWatchLater={isInWatchLater}
               title={mediaTitle}
             />
           </div>

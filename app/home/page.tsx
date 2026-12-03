@@ -2,11 +2,8 @@
 import { getProtectedUser } from "@/lib/auth-helpers";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
-import { Skeleton } from "@/components/ui/skeleton";
 import { HomeBanner } from "@/components/home-banner";
-import TrendingMoviesSection from "./TrendingMoviesSection";
-import TrendingTVShowsSection from "./TrendingTVShowsSection";
+import TrendingSection, { TrendingSectionFallback } from "./TrendingSection";
 
 export const metadata: Metadata = {
   title: "Home | Queue Hub",
@@ -25,52 +22,12 @@ export default async function Page() {
     <main className="container mx-auto px-4 py-8" aria-label="Home Page">
       <HomeBanner userName={user?.name || "User"} />
 
-      <Suspense fallback={
-        <section className="mt-8" aria-label="Trending Movies (loading)">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-2xl font-bold">Trending Movies</h2>
-            <Link
-              href="/trending/movies"
-              className="text-sm font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-            >
-              See All
-            </Link>
-          </div>
-          <div className="grid grid-flow-col gap-4 overflow-hidden">
-            {Array(4).fill(0).map((_, i) => (
-              <Skeleton
-                key={`movie-${i}`}
-                className="h-[280px] w-[200px] rounded-lg"
-              />
-            ))}
-          </div>
-        </section>
-      }>
-        <TrendingMoviesSection />
+      <Suspense fallback={<TrendingSectionFallback mediaType="movie" />}>
+        <TrendingSection mediaType="movie" />
       </Suspense>
 
-      <Suspense fallback={
-        <section className="mt-12" aria-label="Trending TV Shows (loading)">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-2xl font-bold">Trending TV Shows</h2>
-            <Link
-              href="/trending/tv-server"
-              className="text-sm font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-            >
-              See All
-            </Link>
-          </div>
-          <div className="grid grid-flow-col gap-4 overflow-hidden">
-            {Array(4).fill(0).map((_, i) => (
-              <Skeleton
-                key={`tv-${i}`}
-                className="h-[280px] w-[200px] rounded-lg"
-              />
-            ))}
-          </div>
-        </section>
-      }>
-        <TrendingTVShowsSection />
+      <Suspense fallback={<TrendingSectionFallback mediaType="tv" />}>
+        <TrendingSection mediaType="tv" />
       </Suspense>
     </main>
   );

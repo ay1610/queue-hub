@@ -21,7 +21,8 @@ export const auth = betterAuth({
   rateLimit: {
     enabled: true,
     storage: "database",
-    customRules: guardedEndpoints,
+    // The navbar checks the session on every page; limiting it would cost a DB read and write per view.
+    customRules: { ...guardedEndpoints, "/get-session": false },
   },
   plugins: turnstileSecretKey
     ? [

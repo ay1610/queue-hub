@@ -1,38 +1,47 @@
-// ...existing code from watch-later-details-hooks.ts...
-import { useQueries, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
+import { queryOptions, useQueries, useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import { getMovieDetails } from "./tmdb/movie/client";
 import { getTVShowDetails } from "./tmdb/tv/client";
 import { WatchLaterItem, WatchLaterMediaType } from "./types/watch-later";
 import { MediaDetails } from "./tmdb/types";
 import { MEDIA_DETAILS_CACHE } from "./cache-config";
-import { useTVGenres } from "./tmdb/tv/hooks";
-import { useEffect } from "react";
 
 // Query key factory for media details
 export const mediaDetailsKeys = {
   all: ["media-details"] as const,
   detail: (id: number, type: WatchLaterMediaType) => [...mediaDetailsKeys.all, type, id] as const,
-  tvGenres: ["tv-genres"] as const,
 };
 
 /**
- * Prefetches and caches TV genres in the query client for use in other queries/components.
- *
- * @param mediaType - The type of media ("movie" or "tv"). Prefetch only occurs for "tv".
+ * The one query for a title's details. It owns the cache key, the fetch and the
+ * derived shape, so every caller (detail pages, watch list, hover prefetch)
+ * writes and reads the same cache entry.
  */
-export function useTVGenresPrefetch(mediaType: WatchLaterMediaType) {
-  const queryClient = useQueryClient();
-  const { data: tvGenres } = useTVGenres();
+export function mediaDetailsQuery(mediaId: number, mediaType: WatchLaterMediaType) {
+  return queryOptions({
+    queryKey: mediaDetailsKeys.detail(mediaId, mediaType),
+    queryFn: async (): Promise<MediaDetails> => {
+      if (mediaId === -1) {
+        return Promise.reject({
+          name: "InvalidMediaIdError",
+          message: "Invalid mediaId provided to mediaDetailsQuery.",
+          mediaId,
+        });
+      }
 
-  useEffect(() => {
-    if (mediaType === "tv" && tvGenres) {
-      queryClient.setQueryData(mediaDetailsKeys.tvGenres, tvGenres);
-    }
-  }, [mediaType, tvGenres, queryClient]);
+      if (mediaType === "movie") {
+        const movieDetails = await getMovieDetails(mediaId, "watch/providers");
+        return { ...movieDetails, type: "movie" };
+      }
+      const tvDetails = await getTVShowDetails(mediaId, "watch/providers");
+      return { ...tvDetails, type: "tv" };
+    },
+    enabled: mediaId !== -1,
+    ...MEDIA_DETAILS_CACHE,
+  });
 }
 
 /**
- * Fetches detailed media information, including US watch providers, for a given mediaId and type.
+ * Fetches detailed media information, including watch providers, for a given mediaId and type.
  *
  * @template TData - The type of data returned (default: MediaDetails).
  * @param mediaId - The ID of the media item to fetch.
@@ -42,46 +51,16 @@ export function useTVGenresPrefetch(mediaType: WatchLaterMediaType) {
  */
 export function useMediaDetails<TData = MediaDetails>(
   mediaId: number,
-  mediaType: "movie" | "tv",
+  mediaType: WatchLaterMediaType,
   options?: Partial<UseQueryOptions<MediaDetails, Error, TData>>
 ) {
-  useTVGenresPrefetch(mediaType);
-
-  const queryFn = async (): Promise<MediaDetails> => {
-    if (mediaId === -1) {
-      return Promise.reject({
-        name: "InvalidMediaIdError",
-        message: "Invalid mediaId provided to useMediaDetails hook.",
-        mediaId,
-      });
-    }
-
-    if (mediaType === "movie") {
-      const movieDetails = await getMovieDetails(mediaId, "watch/providers");
-      const usProviders = movieDetails.watchProviders?.results?.US;
-      return {
-        ...movieDetails,
-        type: "movie",
-        usProviders: usProviders || undefined,
-      };
-    } else {
-      const tvDetails = await getTVShowDetails(mediaId, "watch/providers");
-      const usProviders = tvDetails.watchProviders?.results?.US;
-      return {
-        ...tvDetails,
-        type: "tv",
-        usProviders: usProviders || undefined,
-      };
-    }
-  };
-
-  return useQuery({
-    queryKey: mediaDetailsKeys.detail(mediaId, mediaType),
-    queryFn,
-    enabled: mediaId !== -1,
-    ...MEDIA_DETAILS_CACHE,
-    ...options,
-  });
+  // `select` is only ever supplied by `options`, so the base options are safe to retype as TData.
+  const base = mediaDetailsQuery(mediaId, mediaType) as unknown as UseQueryOptions<
+    MediaDetails,
+    Error,
+    TData
+  >;
+  return useQuery({ ...base, ...options });
 }
 
 /**
@@ -92,25 +71,7 @@ export function useMediaDetails<TData = MediaDetails>(
  * @returns Array of query results containing media details for each item.
  */
 export function useWatchLaterMediaInfo(items: WatchLaterItem[]) {
-  const queries = items.map((item) => ({
-    queryKey: mediaDetailsKeys.detail(item.mediaId, item.mediaType),
-    queryFn: async (): Promise<MediaDetails> => {
-      if (item.mediaType === "movie") {
-        const movieDetails = await getMovieDetails(item.mediaId);
-        return {
-          ...movieDetails,
-          type: "movie",
-        };
-      } else {
-        const tvDetails = await getTVShowDetails(item.mediaId);
-        return {
-          ...tvDetails,
-          type: "tv",
-        };
-      }
-    },
-    ...MEDIA_DETAILS_CACHE,
-  }));
-
-  return useQueries({ queries });
+  return useQueries({
+    queries: items.map((item) => mediaDetailsQuery(item.mediaId, item.mediaType)),
+  });
 }

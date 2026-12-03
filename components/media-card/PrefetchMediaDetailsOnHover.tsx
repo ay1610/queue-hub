@@ -1,9 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { mediaDetailsKeys } from "@/lib/media-details-hooks";
-import { getMovieDetails } from "@/lib/tmdb/movie/client";
-import { getTVShowDetails } from "@/lib/tmdb/tv/client";
+import { mediaDetailsQuery } from "@/lib/media-details-hooks";
 import { WatchLaterMediaType } from "@/lib/types/watch-later";
 import { useMemo, useCallback, useEffect, useRef } from "react";
 
@@ -37,27 +35,7 @@ export function PrefetchMediaDetailsOnHover({
 
   const handlePrefetch = useCallback(() => {
     if (!mediaId || !mediaType) return;
-    queryClient.prefetchQuery({
-      queryKey: mediaDetailsKeys.detail(mediaId, mediaType),
-      queryFn: async () => {
-        try {
-          if (mediaType === "movie") {
-            const movieDetails = await getMovieDetails(mediaId, "watch/providers");
-            return { ...movieDetails, type: "movie" };
-          } else {
-            const tvDetails = await getTVShowDetails(mediaId, "watch/providers");
-            return { ...tvDetails, type: "tv" };
-          }
-        } catch (e) {
-          console.error("[Prefetch] error fetching media details", {
-            mediaId,
-            mediaType,
-            error: e,
-          });
-          throw e;
-        }
-      },
-    });
+    queryClient.prefetchQuery(mediaDetailsQuery(mediaId, mediaType));
   }, [mediaId, mediaType, queryClient]);
 
   // Debounced handler (default 200ms, configurable)

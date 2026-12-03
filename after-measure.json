@@ -1,0 +1,91 @@
+{
+  "/home": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 40,
+      "h1": "Welcome to Queue Hub, Guest!",
+      "h2": [
+        "Trending Movies",
+        "Trending TV Shows"
+      ]
+    },
+    "afterScroll": null,
+    "enrichmentRequests": [],
+    "trendingRequests": [],
+    "hydrationWarnings": [],
+    "consoleErrors": []
+  },
+  "/trending/movies": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 40,
+      "h1": null,
+      "h2": [
+        "Whalefall",
+        "Trending Movies"
+      ]
+    },
+    "afterScroll": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 40,
+      "h1": null,
+      "h2": [
+        "Whalefall",
+        "Trending Movies"
+      ]
+    },
+    "enrichmentRequests": [
+      20,
+      20,
+      20
+    ],
+    "trendingRequests": [
+      "/trending/movie/week?page=2&include_adult=false",
+      "/trending/movie/week?page=3&include_adult=false"
+    ],
+    "hydrationWarnings": [],
+    "consoleErrors": []
+  },
+  "/trending/tv": {
+    "status": 404
+  },
+  "/trending/tv-server": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 40,
+      "h1": null,
+      "h2": [
+        "Sweetpea",
+        "Trending TV Shows"
+      ]
+    },
+    "afterScroll": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 40,
+      "h1": null,
+      "h2": [
+        "Sweetpea",
+        "Trending TV Shows"
+      ]
+    },
+    "enrichmentRequests": [
+      20,
+      20,
+      20
+    ],
+    "trendingRequests": [
+      "/trending/tv/week?page=2&include_adult=false",
+      "/trending/tv/week?page=3&include_adult=false"
+    ],
+    "hydrationWarnings": [],
+    "consoleErrors": []
+  }
+}

@@ -1,0 +1,50 @@
+## app/home/trending-movies-section.tsx  (pattern: trending-movies-section|from "\./trending-movies-section)
+(no references)
+
+## app/home/trending-tvshows-section.tsx  (pattern: trending-tvshows-section)
+(no references)
+
+## components/trending-movies.tsx  (pattern: @/components/trending-movies"|from "\.\./trending-movies"|from "\./trending-movies")
+(no references)
+
+## components/trending-movies/TrendingMovies.tsx  (pattern: trending-movies/TrendingMovies"|from "\./TrendingMovies")
+(no references)
+
+## components/trending-tvshows/TrendingTVShows.tsx  (pattern: trending-tvshows/TrendingTVShows"|from "\./TrendingTVShows")
+(no references)
+
+## components/trending-movies/{MediaRatingBadge,RottenTomatoesBadge}.tsx, trending-movies.css, index.ts  (pattern: trending-movies/(MediaRatingBadge|RottenTomatoesBadge|index)|trending-movies\.css|RottenTomatoesBadge|from "\./MediaRatingBadge"|virtual-grid)
+origin/main:components/media-rating-badge/index.ts:1:export * from "./MediaRatingBadge";
+
+## app/trending/[type]/layout.tsx: no page.tsx exists under app/trending/[type], and movies/, tv/, tv-server/ are static siblings, not children, so the layout never wraps a route:
+app/trending/[type]/layout.tsx
+app/trending/movies/page.tsx
+app/trending/tv-server/page.tsx
+app/trending/tv/page.tsx
+
+## EnrichedMovieData/EnrichedTVShowData/TrendingMoviesResponse/TrendingTVShowsResponse users on origin/main:
+origin/main:app/home/TrendingMoviesSection.tsx:5:import type { EnrichedMovieData } from "@/lib/types/tmdb";
+origin/main:app/home/TrendingMoviesSection.tsx:18:    const enrichedMovies: EnrichedMovieData[] = topMovies.map((movie) => {
+origin/main:app/home/TrendingTVShowsSection.tsx:5:import type { EnrichedTVShowData } from "@/lib/types/tmdb";
+origin/main:app/home/TrendingTVShowsSection.tsx:18:    const enrichedTVShows: EnrichedTVShowData[] = topTVShows.map((tvShow) => {
+origin/main:app/trending/movies/page.tsx:7:import type { TrendingMoviesResponse } from "@/lib/types/tmdb";
+origin/main:app/trending/movies/page.tsx:21:    getNextPageParam: (lastPage: TrendingMoviesResponse) => {
+origin/main:app/trending/tv-server/page.tsx:8:import type { TrendingTVShowsResponse } from "@/lib/types/tmdb";
+origin/main:app/trending/tv-server/page.tsx:23:    getNextPageParam: (lastPage: TrendingTVShowsResponse) => {
+origin/main:components/trending-movies/TrendingMoviesCarousel.tsx:4:import type { EnrichedMovieData } from "@/lib/types/tmdb";
+origin/main:components/trending-movies/TrendingMoviesCarousel.tsx:7:    movies: EnrichedMovieData[];
+origin/main:components/trending-tvshows/TrendingTVShowsCarousel.tsx:4:import type { EnrichedTVShowData } from "@/lib/types/tmdb";
+origin/main:components/trending-tvshows/TrendingTVShowsCarousel.tsx:7:    tvShows: EnrichedTVShowData[];
+origin/main:lib/types/tmdb/domain-responses.ts:7:export type TrendingMoviesResponse = TMDBSearchResponse<TMDBMovie>;
+origin/main:lib/types/tmdb/domain-responses.ts:12:export type TrendingTVShowsResponse = TMDBSearchResponse<TMDBTVShow>;
+origin/main:lib/types/tmdb/enriched.ts:7:export interface EnrichedMovieData extends TMDBMovie {
+origin/main:lib/types/tmdb/enriched.ts:27:export interface EnrichedTVShowData extends TMDBTVShow {
+
+## links to the deleted /trending/tv route on HEAD (committed files):
+(none)
+
+## navbar links:
+HEAD:components/navbar.tsx:51:            <Link href="/trending/movies" className="font-medium ml-4">
+HEAD:components/navbar.tsx:54:            <Link href="/trending/tv-server" className="font-medium ml-2">
+HEAD:components/navbar.tsx:130:                  <Link href="/trending/movies" className="flex items-center gap-2 font-medium" onClick={() => setDrawerOpen(false)}>
+HEAD:components/navbar.tsx:134:                  <Link href="/trending/tv-server" className="flex items-center gap-2 font-medium" onClick={() => setDrawerOpen(false)}>

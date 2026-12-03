@@ -1,0 +1,131 @@
+{
+  "/home": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": "Welcome to Queue Hub, Guest!",
+      "h2": [
+        "Trending Movies",
+        "Trending TV Shows"
+      ]
+    },
+    "afterScroll": null,
+    "enrichmentRequests": [],
+    "trendingRequests": [],
+    "hydrationWarnings": [],
+    "consoleErrors": []
+  },
+  "/trending/movies": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "You Can See Everything",
+        "Trending Movies"
+      ]
+    },
+    "afterScroll": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "You Can See Everything",
+        "Trending Movies"
+      ]
+    },
+    "enrichmentRequests": [
+      20,
+      20,
+      20
+    ],
+    "trendingRequests": [
+      "/trending/movie/week?page=2&include_adult=false",
+      "/trending/movie/week?page=3&include_adult=false"
+    ],
+    "hydrationWarnings": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:"
+    ],
+    "consoleErrors": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client"
+    ]
+  },
+  "/trending/tv": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "Blade Runner 2099",
+        "Trending TV Shows"
+      ]
+    },
+    "afterScroll": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "Blade Runner 2099",
+        "Trending TV Shows"
+      ]
+    },
+    "enrichmentRequests": [
+      20,
+      20,
+      20
+    ],
+    "trendingRequests": [
+      "/trending/tv/week?page=1&include_adult=false",
+      "/trending/tv/week?page=2&include_adult=false",
+      "/trending/tv/week?page=3&include_adult=false"
+    ],
+    "hydrationWarnings": [],
+    "consoleErrors": []
+  },
+  "/trending/tv-server": {
+    "status": 200,
+    "first": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "Empress of Flames",
+        "Trending TV Shows"
+      ]
+    },
+    "afterScroll": {
+      "cards": 80,
+      "runtimeBadges": 40,
+      "imdbBadges": 0,
+      "h1": null,
+      "h2": [
+        "Empress of Flames",
+        "Trending TV Shows"
+      ]
+    },
+    "enrichmentRequests": [
+      20,
+      20,
+      20
+    ],
+    "trendingRequests": [
+      "/trending/tv/week?page=2&include_adult=false",
+      "/trending/tv/week?page=3&include_adult=false"
+    ],
+    "hydrationWarnings": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:"
+    ],
+    "consoleErrors": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client"
+    ]
+  }
+}

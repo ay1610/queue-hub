@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/card";
 import Link from "next/link";
 import { z } from "zod";
-import { createAvatar } from "@dicebear/core";
-import { botttsNeutral } from "@dicebear/collection";
+import { Avatar, Style } from "@dicebear/core";
+import botttsNeutral from "@dicebear/styles/bottts-neutral.json";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
@@ -55,13 +55,13 @@ function Page() {
     }
 
     try {
-      const avatarSvg = createAvatar(botttsNeutral, {
+      const avatarSvg = new Avatar(new Style(botttsNeutral), {
         seed: name,
         backgroundColor: ["b6e3f4", "00acc1", "d1d4f9", "039be5"],
-        backgroundType: ["gradientLinear"],
-        eyes: ["bulging", "dizzy", "eva", "happy", "hearts", "glow"],
+        backgroundColorFill: "linear",
+        eyesVariant: ["bulging", "dizzy", "eva", "happy", "hearts", "glow"],
         size: 120,
-        radius: 20,
+        borderRadius: 20,
       }).toDataUri();
       const { error } = await authClient.signUp.email(
         {

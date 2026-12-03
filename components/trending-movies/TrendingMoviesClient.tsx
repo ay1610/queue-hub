@@ -17,7 +17,7 @@ import { cn, getRandomItems } from "@/lib/utils";
 // import { MediaCardShadcn } from "../media-card/MediaCardShadcn";
 import { TVShowSkeleton } from "../trending-tvshows/TVShowSkeleton";
 import { MovieHero } from "./MovieHero";
-import { InteractiveWatchLaterCard } from "../media-card/WatchLaterAwareCard";
+import { InteractiveMediaCard } from "../media-card/MediaCardWithActionButtons";
 
 const getCardsPerRow = () => {
   if (typeof window === "undefined") return 4; // Default for SSR
@@ -172,7 +172,7 @@ export function TrendingMoviesClient(): JSX.Element {
                   padding: isDesktop ? "0.5rem" : "0.25rem", // Smaller padding on mobile
                 }}
               >
-                <InteractiveWatchLaterCard
+                <InteractiveMediaCard
                   media={movie}
                   type="movie"
                   runtime={aggregated?.runtime}

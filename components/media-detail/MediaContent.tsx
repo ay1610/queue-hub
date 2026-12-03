@@ -15,7 +15,6 @@ interface MediaContentProps {
     mediaType?: "movie" | "tv";
     imdbRating?: number;
     imdbVotes?: number;
-    isInWatchLater?: boolean; // optional flag to indicate existing watch list state
 }
 
 export function MediaContent({
@@ -29,7 +28,6 @@ export function MediaContent({
     mediaType,
     imdbRating,
     imdbVotes,
-    isInWatchLater,
 }: MediaContentProps) {
     return (
         <div className="flex-grow">
@@ -65,7 +63,6 @@ export function MediaContent({
                         <WatchLaterButton
                             mediaId={mediaId}
                             mediaType={mediaType}
-                            isInWatchLater={isInWatchLater}
                             title={title}
                             className="w-auto h-9 px-3" /* w-auto triggers text rendering in WatchLaterButton */
                         />

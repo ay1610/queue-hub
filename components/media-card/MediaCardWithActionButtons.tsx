@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
+import { useIsInWatchLater } from "@/lib/watch-later-hooks";
 import { RecommendFeature } from "../recommend/RecommendFeature";
 import { RecommendationBubble } from "./RecommendationBubble";
 import { CircularRating } from "@/components/media-rating-badge/CircularRating";
@@ -28,7 +29,6 @@ export interface MediaCardWithActionButtonsProps {
     genre_ids?: number[];
   };
   type: "movie" | "tv" | "person";
-  isInWatchLater?: boolean;
   size?: "small" | "default";
   fromUsername?: string | null;
   fromUserImage?: string | null;
@@ -52,7 +52,6 @@ export interface MediaCardWithActionButtonsProps {
 export function InteractiveMediaCard({
   media,
   type = "movie",
-  isInWatchLater = false,
   size = "default",
   fromUsername,
   fromUserImage,
@@ -63,6 +62,7 @@ export function InteractiveMediaCard({
   rating
 }: MediaCardWithActionButtonsProps) {
   const mediaTitle = getMediaTitle(media);
+  const isInWatchLater = useIsInWatchLater(media.id, type === "tv" ? "tv" : "movie");
   const { data: movieGenreData } = useMovieGenres();
   const { data: tvGenreData } = useTVGenres();
   const mediaGenre =
@@ -190,7 +190,6 @@ export function InteractiveMediaCard({
                             <WatchLaterButton
                               mediaId={media.id}
                               mediaType={type === "movie" ? "movie" : "tv"}
-                              isInWatchLater={isInWatchLater}
                               title={mediaTitle}
                               showText={false}
                               variant="ghost"
@@ -268,7 +267,6 @@ export function InteractiveMediaCard({
                   <WatchLaterButton
                     mediaId={media.id}
                     mediaType={type === "movie" ? "movie" : "tv"}
-                    isInWatchLater={isInWatchLater}
                     title={mediaTitle}
                     showText
                     className="w-full h-9"

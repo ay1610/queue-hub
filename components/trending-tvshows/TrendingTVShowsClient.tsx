@@ -6,7 +6,7 @@ import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
 import { useInfiniteTrendingTVShows } from "@/lib/tmdb/tv/hooks";
 // Switch to Zustand-backed selector for minimal re-renders
-import { InteractiveWatchLaterCard } from "../media-card/WatchLaterAwareCard";
+import { InteractiveMediaCard } from "../media-card/MediaCardWithActionButtons";
 import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
 import { useBatchRuntime } from "@/components/media/useBatchRuntime";
 import { useBatchRatings } from "@/components/media/useBatchRatings";
@@ -158,7 +158,7 @@ export function TrendingTVShowsClient(): JSX.Element {
                   padding: "0.5rem",
                 }}
               >
-                <InteractiveWatchLaterCard
+                <InteractiveMediaCard
                   media={show}
                   type="tv"
                   runtime={aggregated?.runtime}

@@ -3,8 +3,6 @@
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useMediaSearch } from "@/lib/tmdb/search/hooks";
-import { useWatchLaterLookup } from "@/lib/watch-later-hooks";
-import { buildKey } from "@/lib/watch-later-utils";
 import { MediaCard } from "@/components/media-card/MediaCard";
 import { SearchResultSkeleton } from "@/components/search/SearchResultSkeleton";
 import { cn } from "@/lib/utils";
@@ -17,7 +15,6 @@ function SearchPage() {
   const searchParams = useSearchParams();
   const query = searchParams.get("query") ?? "";
   const { data, error, isLoading } = useMediaSearch(query);
-  const watchLaterLookup = useWatchLaterLookup();
   const totalResults = Array.isArray(data?.results) ? data.results.length : 0;
 
   if (isLoading) {
@@ -59,7 +56,6 @@ function SearchPage() {
               mediaType = "tv";
             }
             if (!mediaType) return null;
-            const isItemInWatchLater = watchLaterLookup.has(buildKey(item.id, mediaType));
             const patchedItem = {
               ...item,
               vote_average: typeof item.vote_average === "number" ? item.vote_average : 0,
@@ -69,7 +65,6 @@ function SearchPage() {
                 key={item.id}
                 media={patchedItem}
                 type={mediaType}
-                isInWatchLater={isItemInWatchLater}
               />
             );
           })}

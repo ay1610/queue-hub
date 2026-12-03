@@ -18,12 +18,3 @@ export interface WatchLaterResponse {
   success: boolean;
   data: WatchLaterItem[];
 }
-
-/**
- * Parameters for watch later mutation actions
- */
-export interface WatchLaterMutationParams {
-  mediaId: number;
-  mediaType: WatchLaterMediaType;
-  action: "add" | "remove";
-}

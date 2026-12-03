@@ -3,8 +3,6 @@ import { InteractiveMediaCard } from "@/components/media-card/MediaCardWithActio
 // import { MediaCard } from "../media-card/MediaCard";
 import { MediaDetails } from "@/lib/tmdb/types";
 import { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
-import { useWatchLaterLookup } from "@/lib/watch-later-hooks";
-import { buildKey } from "@/lib/watch-later-utils";
 import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
 import { useBatchRuntime, type RuntimeDataResult } from "@/components/media/useBatchRuntime";
 import { useBatchRatings, type TitleRatingResult } from "@/components/media/useBatchRatings";
@@ -37,8 +35,6 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
   recommendations,
   details,
 }) => {
-  const watchLaterLookup = useWatchLaterLookup();
-
   // Build tmdb id lists for movies and tv separately from recommendations
   const movieIds = useMemo(
     () => (recommendations ?? []).filter((r) => r.mediaType === "movie").map((r) => r.mediaId),
@@ -135,7 +131,6 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
               ? "tv"
               : null;
           if (!cardType) return null;
-          const isInWatchLater = watchLaterLookup.has(buildKey(rec.mediaId, cardType));
           // Normalize poster_path to string|null
           const normalizedMedia = {
             ...detailsObj.data,
@@ -152,7 +147,6 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
               <InteractiveMediaCard
                 media={normalizedMedia}
                 type={cardType}
-                isInWatchLater={isInWatchLater}
                 size="small"
                 fromUsername={rec.fromUsername ?? "Unknown"}
                 fromUserImage={rec.fromUserImage}

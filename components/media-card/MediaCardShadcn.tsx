@@ -30,7 +30,6 @@ interface MediaCardProps {
     genre_ids?: number[];
   };
   type: "movie" | "tv" | "person";
-  isInWatchLater?: boolean;
   size?: "small" | "default";
   fromUsername?: string | null;
   fromUserImage?: string | null;
@@ -54,7 +53,6 @@ interface MediaCardProps {
 export function MediaCardShadcn({
   media,
   type,
-  isInWatchLater = false,
   size = "default",
   fromUsername,
   fromUserImage,
@@ -152,7 +150,6 @@ export function MediaCardShadcn({
                 <WatchLaterButton
                   mediaId={media.id}
                   mediaType={type}
-                  isInWatchLater={isInWatchLater}
                   title={mediaTitle}
                 />
               )}

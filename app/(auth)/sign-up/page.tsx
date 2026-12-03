@@ -29,9 +29,11 @@ import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
 function Page() {
   const router = useRouter();
+  const turnstile = useTurnstile();
   // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -56,13 +58,12 @@ function Page() {
     }).toDataUri();
 
     toast.loading("Creating your account...", { id: "signup", duration: Infinity });
-    const { error } = await authClient.signUp.email({
-      email,
-      password,
-      name,
-      image: avatarSvg,
-      callbackURL: "/",
-    });
+    const { error } = await authClient.signUp.email(
+      { email, password, name, image: avatarSvg, callbackURL: "/" },
+      turnstile.fetchOptions
+    );
+    // The token is spent whatever the outcome.
+    turnstile.reset();
     toast.dismiss("signup");
     if (error) {
       toast.error(error.message || "Failed to create account. Please try again.", {
@@ -141,7 +142,12 @@ function Page() {
                 </FormItem>
               )}
             />
-            <Button className="w-full" type="submit" disabled={form.formState.isSubmitting}>
+            <TurnstileWidget {...turnstile.widgetProps} />
+            <Button
+              className="w-full"
+              type="submit"
+              disabled={form.formState.isSubmitting || !turnstile.ready}
+            >
               {form.formState.isSubmitting ? "Creating account..." : "Submit"}
             </Button>
           </form>

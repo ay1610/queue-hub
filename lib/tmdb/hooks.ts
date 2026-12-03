@@ -4,23 +4,18 @@ import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { tmdb, tmdbKeys } from "./adapter";
 import type { MediaType } from "./adapter";
 import { useRegionStore } from "@/lib/stores/region-store";
+import { trendingInfiniteOptions } from "./trending";
 import { DEFAULT_CACHE, TMDB_CACHE, MEDIA_DETAILS_CACHE } from "@/lib/cache-config";
 import type {
   TMDBGenresResponse,
   TMDBVideosResponse,
   TMDBMovieExternalIds,
   TMDBTVExternalIds,
-  TMDBSearchResponse,
-  TMDBMovie,
-  TMDBTVShow,
   WatchProviderOptions,
   DetailedMediaSearchResult,
   TMDBRegionsResponse,
 } from "@/lib/types/tmdb";
 
-type TrendingPage<T extends MediaType> = TMDBSearchResponse<
-  T extends "movie" ? TMDBMovie : TMDBTVShow
->;
 type ExternalIds<T extends MediaType> = T extends "movie"
   ? TMDBMovieExternalIds
   : TMDBTVExternalIds;
@@ -29,15 +24,7 @@ type ExternalIds<T extends MediaType> = T extends "movie"
  * Infinite query for trending titles (for infinite scroll UI).
  */
 export function useInfiniteTrending<T extends MediaType>(mediaType: T) {
-  return useInfiniteQuery<TrendingPage<T>, Error>({
-    queryKey: tmdbKeys.trendingInfinite(mediaType),
-    queryFn: async ({ pageParam = 1 }) =>
-      (await tmdb[mediaType].trending(Number(pageParam))) as TrendingPage<T>,
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) =>
-      lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,
-    ...DEFAULT_CACHE,
-  });
+  return useInfiniteQuery(trendingInfiniteOptions(mediaType));
 }
 
 /**

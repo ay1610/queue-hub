@@ -1,6 +1,6 @@
 import React from "react";
 import type { JSX } from "react";
-import { cn } from "@/lib/utils";
+import { cn, getRandomItems } from "@/lib/utils";
 import { MediaCard } from "@/components/media-card/MediaCard";
 import { getTrendingMovies } from "@/lib/tmdb/movie/client";
 import { MovieHero } from "./MovieHero";
@@ -16,8 +16,7 @@ export async function TrendingMovies(): Promise<JSX.Element | null> {
   if (!data || !data.results.length) return null;
 
   // Pick a random movie for the hero
-  const randomIndex = Math.floor(Math.random() * data.results.length);
-  const heroMovie = data.results[randomIndex];
+  const [heroMovie] = getRandomItems(data.results, 1);
 
   return (
     <>

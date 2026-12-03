@@ -1,18 +1,20 @@
 "use client";
 import React from "react";
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Button } from "../ui/button";
 // Removed unused Tooltip imports
 import { useTheme } from "next-themes";
 
+const subscribeNoop = () => () => {};
+
 export function ThemeToggleButton() {
   const { setTheme, theme, systemTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
 
   if (!mounted) return null;
 

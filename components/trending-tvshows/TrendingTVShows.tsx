@@ -1,6 +1,6 @@
 import React from "react";
 import type { JSX } from "react";
-import { cn } from "@/lib/utils";
+import { cn, getRandomItems } from "@/lib/utils";
 import { getTrendingTVShows } from "@/lib/tmdb/tv/client";
 import { TVShowHero } from "./TVShowHero";
 import { MediaCard } from "@/components/media-card/MediaCard";
@@ -16,8 +16,7 @@ export async function TrendingTVShows(): Promise<JSX.Element | null> {
   if (!data || !data.results.length) return null;
 
   // Pick a random show for the hero
-  const randomIndex = Math.floor(Math.random() * data.results.length);
-  const heroShow = data.results[randomIndex];
+  const [heroShow] = getRandomItems(data.results, 1);
 
   return (
     <>

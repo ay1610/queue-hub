@@ -2,13 +2,16 @@ import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import SignInPage from "@/app/(auth)/sign-in/page";
-import { vi } from "vitest";
+import { vi, type Mock } from "vitest";
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
-vi.mock("next/navigation", () => ({ useRouter: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("sonner", () => ({
   toast: { loading: vi.fn(), dismiss: vi.fn(), success: vi.fn(), error: vi.fn() },
 }));
@@ -24,7 +27,7 @@ describe("SignInPage", () => {
   const push = vi.fn();
   beforeEach(() => {
     vi.clearAllMocks();
-    (useRouter as unknown as jest.Mock).mockReturnValue({ push });
+    (useRouter as unknown as Mock).mockReturnValue({ push });
   });
 
   it("renders the sign-in form", () => {
@@ -45,7 +48,7 @@ describe("SignInPage", () => {
   });
 
   it("calls authClient.signIn.email and handles success", async () => {
-    (authClient.signIn.email as jest.Mock).mockImplementation((_data, handlers) => {
+    (authClient.signIn.email as unknown as Mock).mockImplementation((_data, handlers) => {
       if (handlers.onRequest) handlers.onRequest("context");
       if (handlers.onResponse) handlers.onResponse("context");
       void (handlers.onSuccess && handlers.onSuccess("context"));
@@ -71,7 +74,7 @@ describe("SignInPage", () => {
   });
 
   it("handles error from signIn.email handler", async () => {
-    (authClient.signIn.email as jest.Mock).mockImplementation((_data, handlers) => {
+    (authClient.signIn.email as unknown as Mock).mockImplementation((_data, handlers) => {
       if (handlers.onRequest) handlers.onRequest("context");
       if (handlers.onResponse) handlers.onResponse("context");
       if (handlers.onError) handlers.onError("error context");
@@ -87,7 +90,7 @@ describe("SignInPage", () => {
   });
 
   it("handles error from signIn.email handler with non-string context", async () => {
-    (authClient.signIn.email as jest.Mock).mockImplementation((_data, handlers) => {
+    (authClient.signIn.email as unknown as Mock).mockImplementation((_data, handlers) => {
       if (handlers.onRequest) handlers.onRequest("context");
       if (handlers.onResponse) handlers.onResponse("context");
       if (handlers.onError) handlers.onError({ foo: "bar" }); // non-string context
@@ -106,7 +109,7 @@ describe("SignInPage", () => {
   });
 
   it("handles error returned from signIn.email response with no message", async () => {
-    (authClient.signIn.email as jest.Mock).mockResolvedValue({ data: null, error: {} });
+    (authClient.signIn.email as unknown as Mock).mockResolvedValue({ data: null, error: {} });
     render(<SignInPage />);
     fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "john@mail.com" } });
     fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "password123" } });

@@ -9,15 +9,19 @@ import { authClient } from "@/lib/auth-client";
 vi.mock("sonner", () => ({
   toast: { loading: vi.fn(), dismiss: vi.fn(), success: vi.fn(), error: vi.fn() },
 }));
+const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 vi.mock("@/lib/auth-client", () => ({
   authClient: {
     signIn: {
       email: vi.fn(),
+      anonymous: vi.fn(),
     },
   },
 }));
 
 const signInEmail = authClient.signIn.email as unknown as Mock;
+const signInAnonymous = authClient.signIn.anonymous as unknown as Mock;
 
 function fillAndSubmit(email: string, password: string) {
   fireEvent.change(screen.getByLabelText(/email/i), { target: { value: email } });
@@ -74,18 +78,16 @@ describe("SignInForm", () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it("signs into the shared demo account with one click", async () => {
-    signInEmail.mockResolvedValue({ data: {}, error: null });
+  it("creates a Guest with one click and goes to the home page", async () => {
+    signInAnonymous.mockResolvedValue({ data: {}, error: null });
     render(<SignInForm signUpEnabled={false} />);
     fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
     await waitFor(() => {
-      expect(signInEmail).toHaveBeenCalledTimes(1);
-      expect(signInEmail).toHaveBeenCalledWith(
-        { email: "demo@example.com", password: "demo1234", callbackURL: "/" },
-        undefined
-      );
+      expect(signInAnonymous).toHaveBeenCalledTimes(1);
       expect(toast.success).toHaveBeenCalledWith("Signed in! Redirecting...", expect.any(Object));
+      expect(router.push).toHaveBeenCalledWith("/");
     });
+    expect(signInEmail).not.toHaveBeenCalled();
   });
 
   it("shows exactly one error toast with the server message on a failed sign-in", async () => {
@@ -113,12 +115,13 @@ describe("SignInForm", () => {
   });
 
   it("shows exactly one error toast when the demo sign-in fails", async () => {
-    signInEmail.mockResolvedValue({ data: null, error: { message: "Invalid email or password" } });
+    signInAnonymous.mockResolvedValue({ data: null, error: { message: "Too many requests" } });
     render(<SignInForm signUpEnabled={false} />);
     fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledTimes(1);
     });
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it("hides the sign-up link when sign-up is disabled", () => {

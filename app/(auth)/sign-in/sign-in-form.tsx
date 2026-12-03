@@ -2,6 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { useRegionStore } from "@/lib/stores/region-store";
 
@@ -24,10 +25,6 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
-// Shared demo account until per-visitor Guests land.
-const demoEmail = "demo@example.com";
-const demoPassword = "demo1234";
-
 export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
   const form = useForm<z.infer<typeof signInFormSchema>>({
     resolver: zodResolver(signInFormSchema),
@@ -37,6 +34,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
     },
   });
 
+  const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
   const [demoPending, setDemoPending] = useState(false);
   // One widget guards both the email form and "Try the demo".
@@ -49,31 +47,36 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
   }, [signedIn]);
 
   // The single sign-in path: the returned `error` is the only place a failure is reported.
-  async function signIn(email: string, password: string) {
+  async function signIn(attempt: () => Promise<{ error: { message?: string } | null }>) {
     toast.loading("Signing in...", { id: "signin", duration: Infinity });
-    const { error } = await authClient.signIn.email(
-      { email, password, callbackURL: "/" },
-      turnstile.fetchOptions
-    );
+    const { error } = await attempt();
     turnstile.reset();
     toast.dismiss("signin");
     if (error) {
       toast.error(error.message || "Failed to sign in. Please try again.", { duration: 4000 });
-      return;
+      return false;
     }
     form.reset();
     setSignedIn(true);
     toast.success("Signed in! Redirecting...", { duration: 2000 });
+    return true;
   }
 
   async function onSubmit({ email, password }: z.infer<typeof signInFormSchema>) {
-    await signIn(email, password);
+    await signIn(() =>
+      authClient.signIn.email({ email, password, callbackURL: "/" }, turnstile.fetchOptions)
+    );
   }
 
+  // "Try the demo" creates a Guest. Unlike the email sign-in, the response carries no redirect.
   async function onTryDemo() {
     setDemoPending(true);
     try {
-      await signIn(demoEmail, demoPassword);
+      const ok = await signIn(() => authClient.signIn.anonymous(undefined, turnstile.fetchOptions));
+      if (ok) {
+        router.push("/");
+        router.refresh();
+      }
     } finally {
       setDemoPending(false);
     }

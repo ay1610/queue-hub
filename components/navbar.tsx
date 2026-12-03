@@ -13,6 +13,13 @@ import { Drawer } from "vaul";
 export default function Navbar() {
   const { data: session } = authClient.useSession();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const isGuest = Boolean(session?.user?.isAnonymous);
+  // A Guest has only a placeholder address, so show a label instead of it.
+  const profileUser = session?.user && {
+    name: session.user.name || "User",
+    email: isGuest ? "Temporary demo Guest" : session.user.email || "",
+    image: session.user.image || undefined,
+  };
   // no router hook needed
 
   const handleSignOut = async () => {
@@ -34,6 +41,11 @@ export default function Navbar() {
             <BookMarked className="h-6 w-6" />
             <span className="font-bold">Queue Hub.</span>
           </Link>
+          {isGuest && (
+            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              Demo
+            </span>
+          )}
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center">
             <Link href="/trending/movies" className="font-medium ml-4">
@@ -52,15 +64,13 @@ export default function Navbar() {
           <SearchBar />
           <div className="hidden md:flex items-center gap-4">
             <SettingsMenu />
-            {session && session.user ? (
-              <ProfilePopover
-                user={{
-                  name: session.user.name || "User",
-                  email: session.user.email || "",
-                  image: session.user.image || undefined,
-                }}
-                onSignOut={handleSignOut}
-              />
+            {isGuest && (
+              <Link href="/sign-up" className="text-sm font-medium text-primary hover:underline">
+                Save your list
+              </Link>
+            )}
+            {profileUser ? (
+              <ProfilePopover user={profileUser} onSignOut={handleSignOut} />
             ) : (
               <Link
                 href="/sign-in"
@@ -135,13 +145,18 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {session && session.user ? (
+              {isGuest && (
+                <Link
+                  href="/sign-up"
+                  className="text-sm font-medium text-primary hover:underline"
+                  onClick={() => setDrawerOpen(false)}
+                >
+                  Save your list
+                </Link>
+              )}
+              {profileUser ? (
                 <ProfilePopover
-                  user={{
-                    name: session.user.name || "User",
-                    email: session.user.email || "",
-                    image: session.user.image || undefined,
-                  }}
+                  user={profileUser}
                   onSignOut={() => {
                     handleSignOut();
                     setDrawerOpen(false);

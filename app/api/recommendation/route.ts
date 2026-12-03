@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
 import { auth } from "@/lib/auth";
+import { recipientFilter } from "@/lib/recommendation-recipients";
 import { headers } from "next/headers";
 
 type Recommendation = {
@@ -54,8 +55,19 @@ export async function POST(req: NextRequest) {
   if (!toUserId || !mediaId || !mediaType || typeof message !== "string") {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
+  if (session.user.isAnonymous) {
+    return NextResponse.json({ error: "Sign up to send recommendations" }, { status: 403 });
+  }
   if (toUserId === session.user.id) {
     return NextResponse.json({ error: "Cannot recommend to yourself" }, { status: 400 });
+  }
+  // Unknown ids, Guests and the House account all read as "no such recipient".
+  const recipient =
+    typeof toUserId === "string"
+      ? await prisma.user.findFirst({ where: { AND: [recipientFilter, { id: toUserId }] }, select: { id: true } })
+      : null;
+  if (!recipient) {
+    return NextResponse.json({ error: "Recipient not found" }, { status: 404 });
   }
 
   // Prevent duplicate

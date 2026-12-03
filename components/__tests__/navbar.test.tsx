@@ -37,6 +37,12 @@ vi.mock("@/lib/auth-client", () => ({
 const signedIn = {
   data: { user: { name: "Test User", email: "test@example.com" }, session: {} },
 };
+const guest = {
+  data: {
+    user: { name: "Guest", email: "temp-x@anonymous.placeholder.invalid", isAnonymous: true },
+    session: {},
+  },
+};
 const signedOut = { data: null };
 
 function renderNavbar() {
@@ -60,6 +66,22 @@ describe("Navbar", () => {
   it("shows sign in button when not authenticated", () => {
     renderNavbar();
     expect(screen.getByText(/Sign In/i)).toBeInTheDocument();
+  });
+
+  it("shows a Demo badge and a sign-up link for a Guest, and neither for a Member", () => {
+    useSession.mockReturnValue(guest);
+    const { unmount } = renderNavbar();
+    expect(screen.getByText("Demo")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /save your list/i })[0]).toHaveAttribute(
+      "href",
+      "/sign-up"
+    );
+    unmount();
+
+    useSession.mockReturnValue(signedIn);
+    renderNavbar();
+    expect(screen.queryByText("Demo")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /save your list/i })).not.toBeInTheDocument();
   });
 
   it("switches to the signed-in UI when the session appears, without remounting", () => {

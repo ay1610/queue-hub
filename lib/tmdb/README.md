@@ -17,6 +17,7 @@ await tmdb.search("fight club");
 | `transport.ts`      | Auth and HTTP. Server calls TMDB directly, the browser calls `/api/tmdb`       |
 | `error-handling.ts` | ID and page validation, and mapping HTTP status to typed errors                |
 | `hooks.ts`          | Client React Query hooks (`useGenres`, `useVideos`, ...)                       |
+| `trending.ts`       | `trendingInfiniteOptions`: the trending feed's key and paging, server-safe     |
 
 Response types live in `@/lib/types/tmdb`. There is one set.
 
@@ -45,12 +46,8 @@ The wrapped error's `context.httpStatus` holds the status when TMDB answered. Th
 
 ## Query keys
 
-Server prefetch and client hooks both take keys from `tmdbKeys`, so hydration always matches:
+Server prefetch and client hooks both take keys from `tmdbKeys`, so hydration always matches. The trending feed goes one step further: its key and paging live in `trendingInfiniteOptions`, which the server page prefetches with and `useInfiniteTrending` reads with:
 
 ```ts
-queryClient.prefetchInfiniteQuery({
-  queryKey: tmdbKeys.trendingInfinite("movie"),
-  queryFn: ({ pageParam = 1 }) => tmdb.movie.trending(Number(pageParam)),
-  // ...
-});
+await queryClient.prefetchInfiniteQuery(trendingInfiniteOptions("movie"));
 ```

@@ -29,55 +29,62 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
-vi.mock("@/lib/auth-client", () => {
-  const actual = vi.importActual ? vi.importActual("@/lib/auth-client") : {};
-  return {
-    ...actual,
-    authClient: {
-      getSession: vi.fn().mockResolvedValue({
-        data: { user: { name: "Test User", email: "test@example.com" }, session: {} },
-      }),
-      signOut: vi.fn(),
-    },
-  };
-});
+const useSession = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth-client", () => ({
+  authClient: { useSession, signOut: vi.fn() },
+}));
+
+const signedIn = {
+  data: { user: { name: "Test User", email: "test@example.com" }, session: {} },
+};
+const signedOut = { data: null };
+
+function renderNavbar() {
+  return render(
+    <ThemeProvider attribute="class">
+      <Navbar />
+    </ThemeProvider>
+  );
+}
 
 describe("Navbar", () => {
+  beforeEach(() => {
+    useSession.mockReturnValue(signedOut);
+  });
+
   it("renders the brand name", () => {
-    render(
-      <ThemeProvider attribute="class">
-        <Navbar />
-      </ThemeProvider>
-    );
+    renderNavbar();
     expect(screen.getByText(/Queue Hub\./i)).toBeInTheDocument();
   });
 
   it("shows sign in button when not authenticated", () => {
-    render(
-      <ThemeProvider attribute="class">
-        <Navbar />
-      </ThemeProvider>
-    );
+    renderNavbar();
     expect(screen.getByText(/Sign In/i)).toBeInTheDocument();
   });
 
-  it("shows popover and calls sign out", async () => {
-    render(
+  it("switches to the signed-in UI when the session appears, without remounting", () => {
+    const { rerender } = renderNavbar();
+    expect(screen.queryByLabelText(/open profile/i)).not.toBeInTheDocument();
+
+    useSession.mockReturnValue(signedIn);
+    rerender(
       <ThemeProvider attribute="class">
         <Navbar />
       </ThemeProvider>
     );
-    // Wait for the popover button to appear
+    expect(screen.getByLabelText(/open profile/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Sign In/i)).not.toBeInTheDocument();
+  });
+
+  it("shows popover and calls sign out", async () => {
+    useSession.mockReturnValue(signedIn);
+    renderNavbar();
     const avatarButton = await screen.findByLabelText(/open profile/i);
-    expect(avatarButton).toBeInTheDocument();
     await userEvent.click(avatarButton);
-    // Popover content
     expect(await screen.findByText("Test User")).toBeInTheDocument();
     expect(screen.getByText("test@example.com")).toBeInTheDocument();
-    // Click sign out
     const signOutBtn = screen.getByRole("button", { name: /sign out/i });
     await userEvent.click(signOutBtn);
-    // Optionally, check if signOut was called
     const { authClient } = await import("@/lib/auth-client");
     expect(authClient.signOut).toHaveBeenCalled();
   });

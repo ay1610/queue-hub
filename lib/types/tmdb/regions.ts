@@ -4,6 +4,9 @@ export interface TMDBRegion {
   native_name: string;
 }
 
+/**
+ * Response from `/watch/providers/regions`
+ */
 export interface TMDBRegionsResponse {
   results: TMDBRegion[];
 }

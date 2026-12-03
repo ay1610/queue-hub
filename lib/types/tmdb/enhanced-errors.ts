@@ -10,6 +10,8 @@ export class TMDBError extends Error {
   public readonly code: string;
   public readonly context?: Record<string, unknown>;
   public readonly originalError?: Error;
+  /** HTTP status TMDB answered with, when the failure came from a response. */
+  public readonly status?: number;
 
   constructor(
     message: string,
@@ -22,11 +24,26 @@ export class TMDBError extends Error {
     this.code = code;
     this.context = context;
     this.originalError = originalError;
+    this.status = typeof context?.httpStatus === "number" ? context.httpStatus : undefined;
 
     // Maintains proper stack trace for where our error was thrown (only available on V8)
     if (Error.captureStackTrace) {
       Error.captureStackTrace(this, this.constructor);
     }
+  }
+}
+
+/**
+ * A non-2xx response from TMDB (or from the `/api/tmdb` proxy in the browser).
+ * Carries the HTTP status so callers can branch on it.
+ */
+export class TMDBHttpError extends Error {
+  public readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "TMDBHttpError";
+    this.status = status;
   }
 }
 

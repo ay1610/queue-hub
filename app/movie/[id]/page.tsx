@@ -3,7 +3,7 @@
 import { MediaDetailPage } from "@/components/MediaDetailPage";
 import { useRuntimeData } from "@/lib/hooks/useRuntimeData";
 import { useMediaDetails } from "@/lib/media-details-hooks";
-import { useMovieVideos, useMovieExternalIds } from "@/lib/tmdb/movie/hooks";
+import { useVideos, useExternalIds } from "@/lib/tmdb/hooks";
 import type { TMDBVideo } from "@/lib/types/tmdb/videos";
 import { use } from "react";
 import { getFormattedRuntime } from "@/lib/media-utils";
@@ -27,13 +27,13 @@ export default function MovieDetailPageWrapper({ params }: { params: Promise<{ i
     data: videosResp,
     isLoading: videosLoading,
     error: videosError,
-  } = useMovieVideos(movieId);
+  } = useVideos("movie", movieId);
 
   const {
     data: externalIds,
     isLoading: externalIdsLoading,
     error: externalIdsError,
-  } = useMovieExternalIds(movieId);
+  } = useExternalIds("movie", movieId);
 
   const imdbId = externalIds?.imdb_id || null;
   const {

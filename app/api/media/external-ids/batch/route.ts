@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { getTVShowExternalIds } from "@/lib/tmdb/tv/client";
-import { getMovieExternalIds } from "@/lib/tmdb/movie/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 
 // Accepts mediaType: 'tv' | 'movie' and tmdbIds: number[]
 interface ApiBatchSuccessResponse<T> {
@@ -50,11 +49,7 @@ export async function POST(request: NextRequest) {
     const results = await Promise.all(
       tmdbIds.map(async (id: number) => {
         try {
-          if (mediaType === "tv") {
-            return await getTVShowExternalIds(id);
-          } else {
-            return await getMovieExternalIds(id);
-          }
+          return await tmdb[mediaType as "movie" | "tv"].externalIds(id);
         } catch {
           return null;
         }

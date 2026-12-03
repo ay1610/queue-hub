@@ -8,8 +8,7 @@ import { RecommendationBubble } from "./RecommendationBubble";
 import { cn } from "@/lib/utils";
 import { MediaRatingBadge } from "@/components/media-rating-badge/MediaRatingBadge";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
-import { useMovieGenres } from "@/lib/tmdb/movie/hooks";
-import { useTVGenres } from "@/lib/tmdb/tv/hooks";
+import { useGenres } from "@/lib/tmdb/hooks";
 import { getMediaGenre, getMediaTitle } from "@/lib/media-utils";
 import { useImageParallax } from "@/lib/hooks/useImageRotation";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
@@ -67,8 +66,8 @@ export function MediaCardShadcn({
 }: MediaCardProps) {
   const { parallax, handlers } = useImageParallax();
   const mediaTitle = getMediaTitle(media);
-  const { data: movieGenreData } = useMovieGenres();
-  const { data: tvGenreData } = useTVGenres();
+  const { data: movieGenreData } = useGenres("movie");
+  const { data: tvGenreData } = useGenres("tv");
   const mediaGenre =
     type === "movie" || type === "tv"
       ? getMediaGenre(media, type, movieGenreData, tvGenreData)

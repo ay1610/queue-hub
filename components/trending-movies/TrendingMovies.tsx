@@ -2,7 +2,7 @@ import React from "react";
 import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
 import { MediaCard } from "@/components/media-card/MediaCard";
-import { getTrendingMovies } from "@/lib/tmdb/movie/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 import { MovieHero } from "./MovieHero";
 
 /**
@@ -12,7 +12,7 @@ import { MovieHero } from "./MovieHero";
  * @returns A React fragment with a hero and trending movies grid, or null if no data.
  */
 export async function TrendingMovies(): Promise<JSX.Element | null> {
-  const data = await getTrendingMovies(1);
+  const data = await tmdb.movie.trending(1);
   if (!data || !data.results.length) return null;
 
   // Pick a random movie for the hero

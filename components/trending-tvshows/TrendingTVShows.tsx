@@ -1,7 +1,7 @@
 import React from "react";
 import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
-import { getTrendingTVShows } from "@/lib/tmdb/tv/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 import { TVShowHero } from "./TVShowHero";
 import { MediaCard } from "@/components/media-card/MediaCard";
 
@@ -12,7 +12,7 @@ import { MediaCard } from "@/components/media-card/MediaCard";
  * @returns A React fragment with a hero and trending TV shows grid, or null if no data.
  */
 export async function TrendingTVShows(): Promise<JSX.Element | null> {
-  const data = await getTrendingTVShows(1);
+  const data = await tmdb.tv.trending(1);
   if (!data || !data.results.length) return null;
 
   // Pick a random show for the hero

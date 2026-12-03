@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { JSX } from "react";
 import { cn, getRandomItems } from "@/lib/utils";
-import { useInfiniteTrendingTVShows } from "@/lib/tmdb/tv/hooks";
+import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 // Switch to Zustand-backed selector for minimal re-renders
 import { InteractiveWatchLaterCard } from "../media-card/WatchLaterAwareCard";
 import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
@@ -36,7 +36,7 @@ export function TrendingTVShowsClient(): JSX.Element {
 
   // Infinite query for trending TV shows
   const { data, error, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useInfiniteTrendingTVShows();
+    useInfiniteTrending("tv");
 
   // Combine all shows from all pages (memoized)
   const allShows: TMDBTVShow[] = React.useMemo(

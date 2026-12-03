@@ -9,8 +9,7 @@ import { RecommendationBubble } from "./RecommendationBubble";
 import { CircularRating } from "@/components/media-rating-badge/CircularRating";
 import { RuntimeBadge } from "./RuntimeBadge";
 import { PrefetchMediaDetailsOnHover } from "./PrefetchMediaDetailsOnHover";
-import { useMovieGenres } from "@/lib/tmdb/movie/hooks";
-import { useTVGenres } from "@/lib/tmdb/tv/hooks";
+import { useGenres } from "@/lib/tmdb/hooks";
 import { getMediaGenre, getMediaTitle, getFormattedRuntimeWithBadge } from "@/lib/media-utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -63,8 +62,8 @@ export function InteractiveMediaCard({
   rating
 }: MediaCardWithActionButtonsProps) {
   const mediaTitle = getMediaTitle(media);
-  const { data: movieGenreData } = useMovieGenres();
-  const { data: tvGenreData } = useTVGenres();
+  const { data: movieGenreData } = useGenres("movie");
+  const { data: tvGenreData } = useGenres("tv");
   const mediaGenre =
     type === "movie" || type === "tv"
       ? getMediaGenre(media, type, movieGenreData, tvGenreData)

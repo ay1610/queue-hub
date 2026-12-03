@@ -1,6 +1,6 @@
 import React from "react";
 import { getProtectedUser } from "@/lib/auth-helpers";
-import { getTrendingMovies } from "@/lib/tmdb/movie/client";
+import { tmdb, tmdbKeys } from "@/lib/tmdb/adapter";
 import { TrendingMoviesClientHydrated } from "@/components/trending-movies/TrendingMoviesClientHydrated";
 import { QueryClient, dehydrate } from "@tanstack/react-query";
 import { DEFAULT_CACHE } from "@/lib/cache-config";
@@ -15,8 +15,8 @@ export default async function TrendingMoviesPage() {
   // Set up QueryClient and prefetch trending movies (first page)
   const queryClient = new QueryClient();
   await queryClient.prefetchInfiniteQuery({
-    queryKey: ["trending-movies-infinite"],
-    queryFn: async ({ pageParam = 1 }) => getTrendingMovies(Number(pageParam)),
+    queryKey: tmdbKeys.trendingInfinite("movie"),
+    queryFn: async ({ pageParam = 1 }) => tmdb.movie.trending(Number(pageParam)),
     initialPageParam: 1,
     getNextPageParam: (lastPage: TrendingMoviesResponse) => {
       if (lastPage.page < lastPage.total_pages) {

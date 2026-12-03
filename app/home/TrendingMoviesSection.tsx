@@ -1,11 +1,11 @@
-import { getTrendingMovies } from "@/lib/tmdb/movie/client";
+import { tmdb } from "@/lib/tmdb/adapter";
 import { TrendingMoviesCarousel } from "@/components/trending-movies/TrendingMoviesCarousel";
 import { fetchEnrichedMovieData } from "@/lib/server/movieDataFetcher";
 import type { EnrichedMovieData } from "@/lib/types/tmdb";
 import Link from "next/link";
 
 export default async function TrendingMoviesSection() {
-    const moviesData = await getTrendingMovies(1);
+    const moviesData = await tmdb.movie.trending(1);
     const topMovies = moviesData?.results?.slice(0, 20) ?? [];
     const { movies, movieDataMap } = await fetchEnrichedMovieData(topMovies);
     const enrichedMovies: EnrichedMovieData[] = movies.map(movie => {

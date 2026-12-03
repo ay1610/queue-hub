@@ -6,8 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { MediaRatingBadge } from "@/components/media-rating-badge/MediaRatingBadge";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
-import { useMovieGenres } from "@/lib/tmdb/movie/hooks";
-import { useTVGenres } from "@/lib/tmdb/tv/hooks";
+import { useGenres } from "@/lib/tmdb/hooks";
 import { getFilteredGenres } from "@/lib/media-utils";
 import type { TMDBTVExternalIds } from "@/lib/types/tmdb";
 
@@ -63,8 +62,8 @@ export function MediaCard({
   rating,
 }: MediaCardProps) {
   const mediaTitle = media.title || media.name;
-  const { data: movieGenreData } = useMovieGenres();
-  const { data: tvGenreData } = useTVGenres();
+  const { data: movieGenreData } = useGenres("movie");
+  const { data: tvGenreData } = useGenres("tv");
   // Use getFilteredGenres for maintainable genre mapping
   let derivedGenreIds = media.genre_ids;
   if (media.genres && media.genres.length > 0) {

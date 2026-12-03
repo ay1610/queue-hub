@@ -4,6 +4,7 @@
  */
 
 import {
+  TMDBError,
   TMDBTVError,
   TMDBMovieError,
   TMDBValidationError,
@@ -11,33 +12,28 @@ import {
   TMDBNotFoundError,
 } from "@/lib/types/tmdb";
 
-/**
- * Validates TV show ID parameter
- * @param id - The TV show ID to validate
- * @throws {TMDBValidationError} When ID is invalid
- */
-export function validateTVShowId(id: number): void {
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new TMDBValidationError(`Invalid TV show ID: ${id}. Must be a positive integer.`, {
-      providedId: id,
-      expectedType: "positive integer",
-      function: "validateTVShowId",
-    });
-  }
-}
+export type MediaType = "movie" | "tv";
+
+/** Name used in error messages, and the error class thrown for a media type. */
+const MEDIA = {
+  movie: { label: "movie", ErrorClass: TMDBMovieError },
+  tv: { label: "TV show", ErrorClass: TMDBTVError },
+} as const;
 
 /**
- * Validates movie ID parameter
- * @param id - The movie ID to validate
+ * Validates a movie or TV show ID parameter
  * @throws {TMDBValidationError} When ID is invalid
  */
-export function validateMovieId(id: number): void {
+export function validateMediaId(mediaType: MediaType, id: number): void {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new TMDBValidationError(`Invalid movie ID: ${id}. Must be a positive integer.`, {
-      providedId: id,
-      expectedType: "positive integer",
-      function: "validateMovieId",
-    });
+    throw new TMDBValidationError(
+      `Invalid ${MEDIA[mediaType].label} ID: ${id}. Must be a positive integer.`,
+      {
+        providedId: id,
+        expectedType: "positive integer",
+        function: "validateMediaId",
+      }
+    );
   }
 }
 
@@ -57,109 +53,72 @@ export function validatePageNumber(page: number): void {
 }
 
 /**
- * Enhanced error wrapper for TV show operations
+ * Error wrapper for movie and TV show operations.
+ *
+ * Maps the HTTP status on a thrown error (see `TMDBHttpError`) to a typed error:
+ * 404 becomes `TMDBNotFoundError`, 429 becomes `TMDBRateLimitError`, and anything
+ * else becomes the media type's own error with `httpStatus` in its context.
+ *
+ * @param mediaType - Which kind of title the operation is about
  * @param operation - Description of the operation being performed
  * @param context - Additional context for debugging
  * @param fn - The async function to execute
  */
-export async function withTVErrorHandling<T>(
+export async function withTMDBErrorHandling<T>(
+  mediaType: MediaType,
   operation: string,
   context: Record<string, unknown>,
   fn: () => Promise<T>
 ): Promise<T> {
+  const { label, ErrorClass } = MEDIA[mediaType];
   try {
     return await fn();
   } catch (error) {
-    // If it's already our custom error, re-throw it
-    if (error instanceof TMDBValidationError || error instanceof TMDBTVError) {
+    // If it's already one of our typed errors, re-throw it
+    if (error instanceof TMDBError) {
       throw error;
     }
 
-    // Handle specific HTTP status codes
-    if (error && typeof error === "object" && "status" in error) {
-      const status = (error as { status: number }).status;
-      const originalError = error instanceof Error ? error : new Error(String(error));
+    const originalError = error instanceof Error ? error : new Error(String(error));
+    const status = getHttpStatus(error);
 
-      if (status === 404) {
-        throw new TMDBNotFoundError(
-          `TV show not found during ${operation}`,
-          { ...context, httpStatus: status },
-          originalError
-        );
-      }
-
-      if (status === 429) {
-        throw new TMDBRateLimitError(
-          `Rate limit exceeded during ${operation}`,
-          undefined,
-          { ...context, httpStatus: status },
-          originalError
-        );
-      }
+    if (status === 404) {
+      throw new TMDBNotFoundError(
+        `${capitalize(label)} not found during ${operation}`,
+        { ...context, httpStatus: status },
+        originalError
+      );
     }
 
-    // Wrap generic errors with TV-specific context
-    throw new TMDBTVError(
+    if (status === 429) {
+      throw new TMDBRateLimitError(
+        `Rate limit exceeded during ${operation}`,
+        undefined,
+        { ...context, httpStatus: status },
+        originalError
+      );
+    }
+
+    throw new ErrorClass(
       `Failed to ${operation}`,
       {
         ...context,
-        originalMessage: error instanceof Error ? error.message : String(error),
+        ...(status !== undefined && { httpStatus: status }),
+        originalMessage: originalError.message,
       },
-      error instanceof Error ? error : new Error(String(error))
+      originalError
     );
   }
 }
 
-/**
- * Enhanced error wrapper for movie operations
- * @param operation - Description of the operation being performed
- * @param context - Additional context for debugging
- * @param fn - The async function to execute
- */
-export async function withMovieErrorHandling<T>(
-  operation: string,
-  context: Record<string, unknown>,
-  fn: () => Promise<T>
-): Promise<T> {
-  try {
-    return await fn();
-  } catch (error) {
-    // If it's already our custom error, re-throw it
-    if (error instanceof TMDBValidationError || error instanceof TMDBMovieError) {
-      throw error;
-    }
-
-    // Handle specific HTTP status codes
-    if (error && typeof error === "object" && "status" in error) {
-      const status = (error as { status: number }).status;
-      const originalError = error instanceof Error ? error : new Error(String(error));
-
-      if (status === 404) {
-        throw new TMDBNotFoundError(
-          `Movie not found during ${operation}`,
-          { ...context, httpStatus: status },
-          originalError
-        );
-      }
-
-      if (status === 429) {
-        throw new TMDBRateLimitError(
-          `Rate limit exceeded during ${operation}`,
-          undefined,
-          { ...context, httpStatus: status },
-          originalError
-        );
-      }
-    }
-
-    // Wrap generic errors with movie-specific context
-    throw new TMDBMovieError(
-      `Failed to ${operation}`,
-      {
-        ...context,
-        originalMessage: error instanceof Error ? error.message : String(error),
-      },
-      error instanceof Error ? error : new Error(String(error))
-    );
+function getHttpStatus(error: unknown): number | undefined {
+  if (error && typeof error === "object" && "status" in error) {
+    const status = (error as { status: unknown }).status;
+    return typeof status === "number" ? status : undefined;
   }
+  return undefined;
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

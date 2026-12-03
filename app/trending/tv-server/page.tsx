@@ -1,7 +1,7 @@
 
 import React from "react";
 import { getProtectedUser } from "@/lib/auth-helpers";
-import { getTrendingTVShows } from "@/lib/tmdb/tv/client";
+import { tmdb, tmdbKeys } from "@/lib/tmdb/adapter";
 import { TrendingTVShowsClientHydrated } from "@/components/trending-tvshows/TrendingTVShowsClientHydrated";
 import { QueryClient, dehydrate } from "@tanstack/react-query";
 import { DEFAULT_CACHE } from "@/lib/cache-config";
@@ -17,8 +17,8 @@ export default async function TrendingTVShowsServerPage() {
   // Set up QueryClient and prefetch trending TV shows (first page)
   const queryClient = new QueryClient();
   await queryClient.prefetchInfiniteQuery({
-    queryKey: ["trending-tv-shows-infinite"],
-    queryFn: async ({ pageParam = 1 }) => getTrendingTVShows(Number(pageParam)),
+    queryKey: tmdbKeys.trendingInfinite("tv"),
+    queryFn: async ({ pageParam = 1 }) => tmdb.tv.trending(Number(pageParam)),
     initialPageParam: 1,
     getNextPageParam: (lastPage: TrendingTVShowsResponse) => {
       if (lastPage.page < lastPage.total_pages) {

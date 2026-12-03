@@ -32,26 +32,26 @@ export function getFormattedRuntimeWithBadge(
 export function getMediaTitle(media: { title?: string; name?: string }): string {
   return media.title || media.name || "";
 }
-import { TMDBGenre } from "@/lib/tmdb/types";
-import { WatchProvider, WatchProvidersResponse } from "@/lib/tmdb/movie/watchProviders";
+import type {
+  TMDBGenre,
+  TMDBGenresResponse,
+  WatchProvider,
+  WatchProvidersResponse,
+} from "@/lib/types/tmdb";
 
 /**
- * Filters and maps genres from details to TV genres.
+ * Filters and maps genres from details to the genres of a media type.
  * @param detailsGenres - Genres from media details
- * @param tvGenres - Genres from TV genre list
+ * @param genreList - The `/genre/{movie|tv}/list` response for the media type
  */
 export function getFilteredGenres(
   detailsGenres?: TMDBGenre[],
-  tvGenres?: TMDBGenre[] | { genres: TMDBGenre[] }
+  genreList?: TMDBGenresResponse
 ): TMDBGenre[] {
   if (!detailsGenres) return [];
-  const genresArray: TMDBGenre[] = Array.isArray(tvGenres)
-    ? tvGenres
-    : tvGenres && "genres" in tvGenres
-      ? (tvGenres as { genres: TMDBGenre[] }).genres
-      : [];
+  const genres = genreList?.genres ?? [];
   return detailsGenres.map(
-    (genre: TMDBGenre) => genresArray.find((tvGenre: TMDBGenre) => tvGenre.id === genre.id) || genre
+    (genre: TMDBGenre) => genres.find((listed: TMDBGenre) => listed.id === genre.id) || genre
   );
 }
 
@@ -103,8 +103,8 @@ export function getFormattedRuntime(runtimeMins: number | null): string {
 export function getMediaGenre(
   media: { genres?: { id: number; name: string }[]; genre_ids?: number[] },
   type: "movie" | "tv",
-  movieGenreData?: { id: number; name: string }[],
-  tvGenreData?: { id: number; name: string }[]
+  movieGenreData?: TMDBGenresResponse,
+  tvGenreData?: TMDBGenresResponse
 ): string {
   let derivedGenreIds = media.genre_ids;
   if (media.genres && media.genres.length > 0) {

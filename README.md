@@ -122,6 +122,7 @@ This application uses the [TMDB API](https://www.themoviedb.org/documentation/ap
 - Email/password login, session tokens, and trusted origins
 - API routes protected by session checks
 - Production disables sign-ups for demo security (configurable)
+- "Try the demo" creates a private, short-lived **Guest** (Better Auth `anonymous` plugin) with a seeded watch list and sample Recommendations from the built-in "Queue Hub" House account (`lib/guest-demo.ts`). Guests are outside Recommendations: they are not listed in `/api/users`, cannot send, and cannot be sent to.
 
 ---
 

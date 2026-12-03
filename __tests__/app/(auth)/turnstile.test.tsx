@@ -18,10 +18,10 @@ vi.mock("next/script", () => ({
   },
 }));
 vi.mock("@/lib/auth-client", () => ({
-  authClient: { signIn: { email: vi.fn() }, signUp: { email: vi.fn() } },
+  authClient: { signIn: { email: vi.fn(), anonymous: vi.fn() }, signUp: { email: vi.fn() } },
 }));
 
-const signInEmail = authClient.signIn.email as unknown as Mock;
+const signInAnonymous = authClient.signIn.anonymous as unknown as Mock;
 const signUpEmail = authClient.signUp.email as unknown as Mock;
 
 type RenderOptions = { callback: (token: string) => void; "expired-callback": () => void };
@@ -63,7 +63,7 @@ describe("Turnstile on the auth forms", () => {
     });
 
     it("sends the token as x-captcha-response when trying the demo", async () => {
-      signInEmail.mockResolvedValue({ data: {}, error: null });
+      signInAnonymous.mockResolvedValue({ data: {}, error: null });
       render(<SignInForm signUpEnabled={false} />);
       await waitFor(() => expect(widgets).toHaveLength(1));
       solveChallenge("token-1");
@@ -72,14 +72,14 @@ describe("Turnstile on the auth forms", () => {
       );
 
       fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
-      await waitFor(() => expect(signInEmail).toHaveBeenCalledTimes(1));
-      expect(signInEmail.mock.calls[0][1]).toEqual({
+      await waitFor(() => expect(signInAnonymous).toHaveBeenCalledTimes(1));
+      expect(signInAnonymous.mock.calls[0][1]).toEqual({
         headers: { "x-captcha-response": "token-1" },
       });
     });
 
     it("asks for a fresh challenge after each attempt, because tokens are single use", async () => {
-      signInEmail.mockResolvedValue({
+      signInAnonymous.mockResolvedValue({
         data: null,
         error: { message: "Invalid email or password" },
       });

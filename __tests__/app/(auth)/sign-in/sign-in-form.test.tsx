@@ -65,11 +65,10 @@ describe("SignInForm", () => {
     render(<SignInForm signUpEnabled={false} />);
     fillAndSubmit("john@mail.com", "password123");
     await waitFor(() => {
-      expect(signInEmail).toHaveBeenCalledWith({
-        email: "john@mail.com",
-        password: "password123",
-        callbackURL: "/",
-      });
+      expect(signInEmail).toHaveBeenCalledWith(
+        { email: "john@mail.com", password: "password123", callbackURL: "/" },
+        undefined
+      );
       expect(toast.success).toHaveBeenCalledWith("Signed in! Redirecting...", expect.any(Object));
     });
     expect(toast.error).not.toHaveBeenCalled();
@@ -81,11 +80,10 @@ describe("SignInForm", () => {
     fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
     await waitFor(() => {
       expect(signInEmail).toHaveBeenCalledTimes(1);
-      expect(signInEmail).toHaveBeenCalledWith({
-        email: "demo@example.com",
-        password: "demo1234",
-        callbackURL: "/",
-      });
+      expect(signInEmail).toHaveBeenCalledWith(
+        { email: "demo@example.com", password: "demo1234", callbackURL: "/" },
+        undefined
+      );
       expect(toast.success).toHaveBeenCalledWith("Signed in! Redirecting...", expect.any(Object));
     });
   });

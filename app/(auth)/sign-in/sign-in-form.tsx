@@ -22,6 +22,7 @@ import { signInFormSchema } from "@/lib/auth-schema";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
 // Shared demo account until per-visitor Guests land.
 const demoEmail = "demo@example.com";
@@ -38,6 +39,8 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
 
   const [signedIn, setSignedIn] = useState(false);
   const [demoPending, setDemoPending] = useState(false);
+  // One widget guards both the email form and "Try the demo".
+  const turnstile = useTurnstile();
 
   useEffect(() => {
     if (signedIn) {
@@ -48,7 +51,11 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
   // The single sign-in path: the returned `error` is the only place a failure is reported.
   async function signIn(email: string, password: string) {
     toast.loading("Signing in...", { id: "signin", duration: Infinity });
-    const { error } = await authClient.signIn.email({ email, password, callbackURL: "/" });
+    const { error } = await authClient.signIn.email(
+      { email, password, callbackURL: "/" },
+      turnstile.fetchOptions
+    );
+    turnstile.reset();
     toast.dismiss("signin");
     if (error) {
       toast.error(error.message || "Failed to sign in. Please try again.", { duration: 4000 });
@@ -72,7 +79,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
     }
   }
 
-  const busy = demoPending || form.formState.isSubmitting;
+  const busy = demoPending || form.formState.isSubmitting || !turnstile.ready;
 
   return (
     <Card className={cn("w-full max-w-md mx-auto")}>
@@ -129,6 +136,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
             </Button>
           </form>
         </Form>
+        <TurnstileWidget {...turnstile.widgetProps} />
       </CardContent>
       {signUpEnabled && (
         <CardFooter className={cn("flex justify-center")}>

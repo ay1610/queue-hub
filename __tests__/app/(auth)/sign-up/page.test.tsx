@@ -81,7 +81,8 @@ describe("SignUp Page", () => {
           password: "password123",
           name: "John Doe",
           callbackURL: "/",
-        })
+        }),
+        undefined
       );
       expect(toast.success).toHaveBeenCalledWith(
         "Account created! Welcome to Queue Hub.",

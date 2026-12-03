@@ -197,6 +197,8 @@ BETTER_AUTH_SECRET=your_better_auth_secret
 DEV_USE_MOCK=false (use to mock db in dev)
 DATABASE_URL=your_database_url
 AUTH_SIGNUP_ENABLED=true (local dev: enables /sign-up and the sign-up API; leave unset in production)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA (Cloudflare Turnstile site key, public)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA (Turnstile secret, server only)
 
 # Run database migrations
 npx prisma migrate dev
@@ -204,6 +206,25 @@ npx prisma migrate dev
 # Start the development server
 npm run dev
 ```
+
+### Bot protection (Cloudflare Turnstile and rate limits)
+
+Sign-up, sign-in and "Try the demo" (`/sign-up/email`, `/sign-in/email`, `/sign-in/anonymous`) are guarded by Cloudflare Turnstile and by database-backed rate limits (the `rateLimit` table). Both read one table in `lib/auth-guard.ts`.
+
+- Production: create a Turnstile widget in the Cloudflare dashboard and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without the secret, the server logs a warning and skips the captcha check. Without the site key, the forms show no widget.
+- Local dev: use Cloudflare's published test keys, which work on `localhost`.
+
+| Site key (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) | Behaviour |
+| --- | --- |
+| `1x00000000000000000000AA` | always passes |
+| `2x00000000000000000000AB` | always fails |
+| `3x00000000000000000000FF` | forces an interactive challenge |
+
+| Secret (`TURNSTILE_SECRET_KEY`) | Behaviour |
+| --- | --- |
+| `1x0000000000000000000000000000000AA` | always passes |
+| `2x0000000000000000000000000000000AA` | always fails |
+| `3x0000000000000000000000000000000AA` | token already spent |
 
 ---
 

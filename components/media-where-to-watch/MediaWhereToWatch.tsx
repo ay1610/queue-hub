@@ -90,7 +90,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-xs text-muted-foreground">
                     No streaming providers found.
                   </span>
                 )}
@@ -106,7 +106,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-xs text-muted-foreground">
                     No rent providers found.
                   </span>
                 )}
@@ -122,7 +122,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-xs text-muted-foreground">
                     No buy providers found.
                   </span>
                 )}
@@ -142,7 +142,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                 ))}
               </div>
             ) : (
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-muted-foreground">
                 No streaming providers found.
               </span>
             )}
@@ -157,7 +157,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                 ))}
               </div>
             ) : (
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-muted-foreground">
                 No rent providers found.
               </span>
             )}
@@ -172,7 +172,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
                 ))}
               </div>
             ) : (
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-muted-foreground">
                 No buy providers found.
               </span>
             )}
@@ -185,7 +185,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
             href={providers.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium"
+            className="inline-flex items-center gap-1 text-primary hover:underline text-sm font-medium"
           >
             More options on TMDB
             <svg
@@ -206,7 +206,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
             </svg>
           </a>
         ) : (
-          <span className="text-xs text-gray-500 dark:text-gray-400">
+          <span className="text-xs text-muted-foreground">
             No additional provider options found.
           </span>
         )}

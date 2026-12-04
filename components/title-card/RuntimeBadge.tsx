@@ -4,14 +4,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 type RuntimeBadgeProps = {
   formattedRuntime: string;
-  gradient?: string; // e.g. 'from-green-400 to-green-600'
+  gradient?: string; // e.g. 'from-primary to-primary'
   glass?: boolean;
   className?: string;
 };
 
 export function RuntimeBadge({
   formattedRuntime,
-  gradient = "from-green-400 to-green-600",
+  gradient = "from-primary to-primary",
   glass = false,
   className,
 }: RuntimeBadgeProps) {

@@ -11,7 +11,7 @@ export function MediaPoster({ path, alt }: MediaPosterProps) {
     return (
         <div className="md:w-48 flex-shrink-0">
             <div className="md:sticky md:top-8 -mt-12 sm:-mt-16 md:mt-0 mx-auto md:mx-0">
-                <div className="w-32 sm:w-40 md:w-48 shadow-xl rounded-lg overflow-hidden border-2 border-white dark:border-zinc-800 bg-white dark:bg-zinc-900">
+                <div className="w-32 sm:w-40 md:w-48 shadow-xl rounded-lg overflow-hidden border-2 border-border bg-card">
                     <Image
                         src={`https://image.tmdb.org/t/p/w342${path}`}
                         alt={alt}

@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "home": {
+      "url": "/home",
+      "titles": 40,
+      "runtimeBadges": 40,
+      "minText": 0,
+      "ratingOverlays": 0,
+      "imdbBadges": 0,
+      "tmdbBadges": 0,
+      "watchLaterButtons": 40,
+      "recommendedBy": 0,
+      "recommendButtons": 40,
+      "sample": [
+        "Media card for Avengers: Doomsday",
+        "Media card for Street Fighter",
+        "Media card for The Hunger Games: Sunrise on the Reaping"
+      ],
+      "requests": {
+        "GET /api/auth/get-session": 1,
+        "GET /api/watch-later": 1,
+        "GET /api/users": 1,
+        "GET /api/tmdb/genre/movie/list": 1,
+        "GET /api/tmdb/genre/tv/list": 1
+      },
+      "batchRequests": 0
+    },
+    "trending-movies": {
+      "url": "/trending/movies",
+      "titles": 37,
+      "runtimeBadges": 40,
+      "minText": 0,
+      "ratingOverlays": 0,
+      "imdbBadges": 0,
+      "tmdbBadges": 0,
+      "watchLaterButtons": 40,
+      "recommendedBy": 0,
+      "recommendButtons": 40,
+      "sample": [
+        "Media card for Avengers: Doomsday",
+        "Media card for Street Fighter",
+        "Media card for The Hunger Games: Sunrise on the Reaping"
+      ],
+      "requests": {
+        "GET /api/auth/get-session": 1,
+        "POST /api/title-enrichment": 3,
+        "GET /api/watch-later": 1,
+        "GET /api/users": 1,
+        "GET /api/tmdb/genre/movie/list": 1,
+        "GET /api/tmdb/trending/movie/week": 2
+      },
+      "batchRequests": 0
+    },
+    "trending-tv": {
+      "url": "/trending/tv-server",
+      "titles": 40,
+      "runtimeBadges": 40,
+      "minText": 0,
+      "ratingOverlays": 0,
+      "imdbBadges": 0,
+      "tmdbBadges": 0,
+      "watchLaterButtons": 40,
+      "recommendedBy": 0,
+      "recommendButtons": 40,
+      "sample": [
+        "Media card for Blade Runner 2099",
+        "Media card for Trinity",
+        "Media card for Pride and Prejudice"
+      ],
+      "requests": {
+        "GET /api/auth/get-session": 1,
+        "POST /api/title-enrichment": 3,
+        "GET /api/watch-later": 1,
+        "GET /api/users": 1,
+        "GET /api/tmdb/genre/tv/list": 1,
+        "GET /api/tmdb/trending/tv/week": 2
+      },
+      "batchRequests": 0
+    },
+    "search": {
+      "url": "/search?query=matrix",
+      "titles": 16,
+      "runtimeBadges": 0,
+      "minText": 0,
+      "ratingOverlays": 0,
+      "imdbBadges": 0,
+      "tmdbBadges": 0,
+      "watchLaterButtons": 20,
+      "recommendedBy": 0,
+      "recommendButtons": 0,
+      "sample": [
+        "Media card for The Matrix",
+        "Media card for The Matrix Reloaded",
+        "Media card for Threat Matrix"
+      ],
+      "requests": {
+        "GET /api/auth/get-session": 1,
+        "GET /api/tmdb/search/multi": 1,
+        "GET /api/watch-later": 1,
+        "GET /api/tmdb/genre/movie/list": 1,
+        "GET /api/tmdb/genre/tv/list": 1
+      },
+      "batchRequests": 0
+    },
+    "watch-list": {
+      "url": "/watch-list",
+      "titles": 8,
+      "runtimeBadges": 8,
+      "minText": 0,
+      "ratingOverlays": 8,
+      "imdbBadges": 0,
+      "tmdbBadges": 0,
+      "watchLaterButtons": 8,
+      "recommendedBy": 3,
+      "recommendButtons": 8,
+      "sample": [
+        "Media card for Fight Club",
+        "Media card for Parasite",
+        "Media card for Arcane"
+      ],
+      "requests": {
+        "GET /api/auth/get-session": 1,
+        "GET /api/watch-later": 1,
+        "GET /api/recommendation": 1,
+        "POST /api/title-enrichment": 2,
+        "GET /api/tmdb/movie/27205": 1,
+        "GET /api/tmdb/movie/157336": 1,
+        "GET /api/tmdb/movie/238": 1,
+        "GET /api/tmdb/tv/1396": 1,
+        "GET /api/tmdb/tv/66732": 1,
+        "GET /api/tmdb/movie/550": 1,
+        "GET /api/tmdb/movie/496243": 1,
+        "GET /api/tmdb/tv/94605": 1,
+        "GET /api/users": 1,
+        "GET /api/tmdb/genre/movie/list": 1,
+        "GET /api/tmdb/genre/tv/list": 1
+      },
+      "batchRequests": 0
+    }
+  },
+  "errors": []
+}

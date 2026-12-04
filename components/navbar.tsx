@@ -30,8 +30,6 @@ export default function Navbar() {
     }
   };
 
-  // The navbar uses a solid background and high z-index to ensure the global GridBg does not show through.
-  // This preserves visual separation and clarity per design requirements.
   return (
     <div className="border-b px-4 bg-background z-30 relative">
       <div className="flex items-center justify-between mx-auto max-w-4xl h-16">

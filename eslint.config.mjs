@@ -11,6 +11,10 @@ const eslintConfig = [
       ".next/**",
       "**/.next/**",
       "__tests__/.next/**",
+      // Local agent tooling and its output (excluded from git): vendored skills, verify evidence, design scratch.
+      ".claude/**",
+      ".verify/**",
+      ".impeccable/**",
     ],
   },
   ...nextVitals,

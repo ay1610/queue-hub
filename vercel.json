@@ -1,3 +1,9 @@
 {
-  "crons": [{ "path": "/api/cron/cleanup-guests", "schedule": "0 4 * * *" }]
+  "buildCommand": "sh scripts/vercel-build.sh",
+  "crons": [
+    {
+      "path": "/api/cron/cleanup-guests",
+      "schedule": "0 4 * * *"
+    }
+  ]
 }

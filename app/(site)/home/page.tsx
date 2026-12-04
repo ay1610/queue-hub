@@ -2,7 +2,6 @@
 import { getProtectedUser } from "@/lib/auth-helpers";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { HomeBanner } from "@/components/home-banner";
 import TrendingSection, { TrendingSectionFallback } from "./TrendingSection";
 
 export const metadata: Metadata = {
@@ -20,7 +19,12 @@ export default async function Page() {
 
   return (
     <main className="container mx-auto px-4 py-8" aria-label="Home Page">
-      <HomeBanner userName={user?.name || "User"} />
+      <header className="mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold">Welcome to Queue Hub, {user?.name || "User"}</h1>
+        <p className="mt-2 text-muted-foreground">
+          Discover trending movies and TV shows and build your watch list.
+        </p>
+      </header>
 
       <Suspense fallback={<TrendingSectionFallback mediaType="movie" />}>
         <TrendingSection mediaType="movie" />

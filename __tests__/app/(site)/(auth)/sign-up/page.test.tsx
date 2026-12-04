@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi, type Mock } from "vitest";
-import SignUp from "@/app/(auth)/sign-up/page";
+import SignUp from "@/app/(site)/(auth)/sign-up/page";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";

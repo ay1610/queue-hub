@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { SignInForm } from "@/app/(auth)/sign-in/sign-in-form";
+import { SignInForm } from "@/app/(site)/(auth)/sign-in/sign-in-form";
 import { vi, type Mock } from "vitest";
 
 import { toast } from "sonner";

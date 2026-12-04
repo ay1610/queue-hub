@@ -2,8 +2,8 @@ import React from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { vi, type Mock } from "vitest";
 import { useRouter } from "next/navigation";
-import { SignInForm } from "@/app/(auth)/sign-in/sign-in-form";
-import SignUp from "@/app/(auth)/sign-up/page";
+import { SignInForm } from "@/app/(site)/(auth)/sign-in/sign-in-form";
+import SignUp from "@/app/(site)/(auth)/sign-up/page";
 import { authClient } from "@/lib/auth-client";
 
 vi.mock("next/navigation", () => ({ useRouter: vi.fn() }));

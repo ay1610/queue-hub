@@ -21,9 +21,9 @@ export function ProviderCard({ provider }: ProviderCardProps) {
                 alt={provider.provider_name}
                 width={45}
                 height={45}
-                className="rounded bg-white dark:bg-zinc-900 p-1 shadow group-hover:ring-2 group-hover:ring-blue-400"
+                className="rounded bg-card p-1 shadow group-hover:ring-2 group-hover:ring-ring"
             />
-            <span className="text-xs mt-1 text-gray-700 dark:text-gray-300 text-center">
+            <span className="text-xs mt-1 text-muted-foreground text-center">
                 {provider.provider_name}
             </span>
         </a>

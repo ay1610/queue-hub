@@ -119,7 +119,7 @@ export function TitleCard({
                 draggable={false}
               />
             ) : (
-              <div className="rounded mb-2 w-full h-auto aspect-[2/3] bg-gray-800 flex items-center justify-center text-gray-400">
+              <div className="rounded mb-2 w-full h-auto aspect-[2/3] bg-muted flex items-center justify-center text-muted-foreground">
                 No Image
               </div>
             )}
@@ -138,7 +138,7 @@ export function TitleCard({
           <div className="text-muted-foreground mt-1 text-xs">{genre}</div>
           {enrichment?.runtimeMinutes ? (
             <div className="flex flex-col items-center mt-1 gap-0.5" aria-label="Runtime info">
-              <span className="text-xs text-gray-500">{enrichment.runtimeMinutes} min</span>
+              <span className="text-xs text-muted-foreground">{enrichment.runtimeMinutes} min</span>
             </div>
           ) : null}
         </div>
@@ -165,7 +165,7 @@ export function TitleCard({
 
   const card = (
     <div data-testid="media-card-container" className={cn("block", cardSize)}>
-      <div className="w-full h-full flex flex-col items-center rounded-lg p-1 bg-white/80 dark:bg-zinc-900/80 overflow-hidden">
+      <div className="w-full h-full flex flex-col items-center rounded-lg p-1 bg-card/80 overflow-hidden">
         <div className="w-full flex flex-col items-center">
           <Link
             href={href}
@@ -195,9 +195,9 @@ export function TitleCard({
                 ) : (
                   <div
                     data-testid="no-image-fallback"
-                    className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500 rounded-lg aspect-[2/3]"
+                    className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground rounded-lg aspect-[2/3]"
                   >
-                    <span className="block text-xs text-gray-400">No Image</span>
+                    <span className="block text-xs text-muted-foreground">No Image</span>
                   </div>
                 )}
                 {compact && (
@@ -260,7 +260,7 @@ export function TitleCard({
                     data-testid="runtime-badge"
                     formattedRuntime={formattedRuntime}
                     glass
-                    className="text-gray-500 px-2 py-0.5 text-[10px]"
+                    className="text-muted-foreground px-2 py-0.5 text-[10px]"
                   />
                 </div>
               )}
@@ -276,7 +276,7 @@ export function TitleCard({
               "w-full pointer-events-auto",
               compact
                 ? "flex flex-row items-center justify-center gap-2"
-                : "flex flex-col items-center gap-2 p-2 bg-gray-50/90 dark:bg-zinc-800/95 rounded-lg"
+                : "flex flex-col items-center gap-2 p-2 bg-secondary/95 rounded-lg"
             )}
             {...stopLink}
           >

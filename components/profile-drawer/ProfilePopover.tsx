@@ -18,15 +18,15 @@ export function ProfilePopover({
           <Avatar src={user.image} alt={user.name} fallback={user.name?.[0] || "U"} />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72 p-4 flex flex-col items-center gap-3 rounded-xl border bg-white dark:bg-zinc-900 shadow-xl">
+      <PopoverContent className="w-72 p-4 flex flex-col items-center gap-3 rounded-xl border bg-card shadow-xl">
         <Avatar
           src={user.image}
           alt={user.name}
           fallback={user.name?.[0] || "U"}
-          className="h-14 w-14 text-zinc-400 mb-2"
+          className="h-14 w-14 text-muted-foreground mb-2"
         />
         <div className="font-semibold text-lg">{user.name}</div>
-        <div className="text-sm text-zinc-500 mb-2">{user.email}</div>
+        <div className="text-sm text-muted-foreground mb-2">{user.email}</div>
 
         <Button variant="destructive" onClick={onSignOut} className="w-full mt-2">
           Sign Out

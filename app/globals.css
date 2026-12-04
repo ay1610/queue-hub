@@ -18,6 +18,18 @@
 }
 
 @theme inline {
+  /* Queue Hub brand (Cutting Bench world). The front door uses these; the rest of the app migrates later. */
+  --color-bench-ground: var(--bench-ground);
+  --color-bench-rail: var(--bench-rail);
+  --color-bench-frame: var(--bench-frame);
+  --color-bench-ink: var(--bench-ink);
+  --color-bench-muted: var(--bench-muted);
+  --color-bench-cobalt: var(--bench-cobalt);
+  --color-bench-perf: var(--bench-perf);
+  --color-bench-frame-line: var(--bench-frame-line);
+  --color-bench-on-cobalt: var(--bench-on-cobalt);
+  --font-brand: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --ease-gate: cubic-bezier(0.16, 1, 0.3, 1);
   --color-background: var(--background);
   /* Z-index for select dropdown, must be above drawers/modals */
   --z-select-dropdown: 200;
@@ -63,6 +75,15 @@
 }
 
 :root {
+  --bench-ground: #ffffff;
+  --bench-rail: #eef1f6;
+  --bench-frame: #d3d9e4;
+  --bench-ink: #0e1220;
+  --bench-muted: #5a6377;
+  --bench-cobalt: #2448c9;
+  --bench-perf: #b4bccb;
+  --bench-frame-line: #0e1220;
+  --bench-on-cobalt: #ffffff;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -98,6 +119,15 @@
 }
 
 .dark {
+  --bench-ground: #111318;
+  --bench-rail: #1c2029;
+  --bench-frame: #353b48;
+  --bench-ink: #f2f4f8;
+  --bench-muted: #9aa2b6;
+  --bench-cobalt: #5b8cff;
+  --bench-perf: #3f4757;
+  --bench-frame-line: #07080b;
+  --bench-on-cobalt: #0b0d12;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);

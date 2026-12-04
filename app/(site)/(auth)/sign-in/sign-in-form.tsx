@@ -2,8 +2,8 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { z } from "zod";
+import { useTryDemo } from "@/lib/hooks/useTryDemo";
 import { useRegionStore } from "@/lib/stores/region-store";
 
 import React, { useEffect, useState } from "react";
@@ -34,9 +34,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
     },
   });
 
-  const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
-  const [demoPending, setDemoPending] = useState(false);
   // One widget guards both the email form and "Try the demo".
   const turnstile = useTurnstile();
 
@@ -46,7 +44,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
     }
   }, [signedIn]);
 
-  // The single sign-in path: the returned `error` is the only place a failure is reported.
+  // The email sign-in path: the returned `error` is the only place a failure is reported.
   async function signIn(attempt: () => Promise<{ error: { message?: string } | null }>) {
     toast.loading("Signing in...", { id: "signin", duration: Infinity });
     const { error } = await attempt();
@@ -68,19 +66,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
     );
   }
 
-  // "Try the demo" creates a Guest. Unlike the email sign-in, the response carries no redirect.
-  async function onTryDemo() {
-    setDemoPending(true);
-    try {
-      const ok = await signIn(() => authClient.signIn.anonymous(undefined, turnstile.fetchOptions));
-      if (ok) {
-        router.push("/");
-        router.refresh();
-      }
-    } finally {
-      setDemoPending(false);
-    }
-  }
+  const { tryDemo: onTryDemo, pending: demoPending } = useTryDemo(turnstile);
 
   const busy = demoPending || form.formState.isSubmitting || !turnstile.ready;
 

@@ -13,8 +13,8 @@ vi.mock("@/lib/auth-flags", () => ({ signUpEnabled: true }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("next/navigation", () => ({ redirect }));
 
-import SignInLayout from "@/app/(auth)/sign-in/layout";
-import SignUpLayout from "@/app/(auth)/sign-up/layout";
+import SignInLayout from "@/app/(site)/(auth)/sign-in/layout";
+import SignUpLayout from "@/app/(site)/(auth)/sign-up/layout";
 
 describe.each([
   ["sign-in", SignInLayout],

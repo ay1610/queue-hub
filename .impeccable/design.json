@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T12:00:00Z",
+  "title": "Design System: Queue Hub",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": { "role": "primary", "displayName": "Splice Cobalt", "canonical": "#2448c9", "cssVar": "--bench-cobalt", "tonalRamp": ["oklch(0.2 0.08 265)", "oklch(0.3 0.13 265)", "oklch(0.4 0.18 265)", "oklch(0.47 0.2 265)", "oklch(0.58 0.18 265)", "oklch(0.7 0.13 265)", "oklch(0.82 0.07 265)", "oklch(0.94 0.025 265)"] },
+      "on-cobalt": { "role": "on-primary", "displayName": "On-Cobalt", "canonical": "#ffffff", "cssVar": "--bench-on-cobalt" },
+      "ground": { "role": "neutral", "displayName": "Bench White", "canonical": "#ffffff", "cssVar": "--bench-ground", "tonalRamp": ["oklch(0.15 0.02 265)", "oklch(0.25 0.02 265)", "oklch(0.35 0.02 265)", "oklch(0.47 0.025 265)", "oklch(0.6 0.02 265)", "oklch(0.75 0.015 265)", "oklch(0.88 0.012 265)", "oklch(0.96 0.006 265)"] },
+      "rail": { "role": "neutral", "displayName": "Rail Grey", "canonical": "#eef1f6", "cssVar": "--bench-rail" },
+      "frame": { "role": "neutral", "displayName": "Window Grey", "canonical": "#d3d9e4", "cssVar": "--bench-frame" },
+      "perf": { "role": "neutral", "displayName": "Sprocket Grey", "canonical": "#b4bccb", "cssVar": "--bench-perf" },
+      "frame-line": { "role": "neutral", "displayName": "Frame Line", "canonical": "#0e1220", "cssVar": "--bench-frame-line" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0e1220", "cssVar": "--bench-ink" },
+      "muted": { "role": "neutral", "displayName": "Edge Muted", "canonical": "#5a6377", "cssVar": "--bench-muted" },
+      "dark-cobalt": { "role": "primary", "theme": "dark", "displayName": "Splice Cobalt (dark)", "canonical": "#5b8cff", "cssVar": "--bench-cobalt", "tonalRamp": ["oklch(0.25 0.09 264)", "oklch(0.36 0.14 264)", "oklch(0.48 0.18 264)", "oklch(0.58 0.19 264)", "oklch(0.66 0.18 264)", "oklch(0.76 0.12 264)", "oklch(0.86 0.07 264)", "oklch(0.95 0.025 264)"] },
+      "dark-on-cobalt": { "role": "on-primary", "theme": "dark", "displayName": "On-Cobalt (dark)", "canonical": "#0b0d12", "cssVar": "--bench-on-cobalt" },
+      "dark-ground": { "role": "neutral", "theme": "dark", "displayName": "Bench Black", "canonical": "#111318", "cssVar": "--bench-ground" },
+      "dark-rail": { "role": "neutral", "theme": "dark", "displayName": "Rail Grey (dark)", "canonical": "#1c2029", "cssVar": "--bench-rail" },
+      "dark-frame": { "role": "neutral", "theme": "dark", "displayName": "Window Grey (dark)", "canonical": "#353b48", "cssVar": "--bench-frame" },
+      "dark-perf": { "role": "neutral", "theme": "dark", "displayName": "Sprocket Grey (dark)", "canonical": "#3f4757", "cssVar": "--bench-perf" },
+      "dark-frame-line": { "role": "neutral", "theme": "dark", "displayName": "Frame Line (dark)", "canonical": "#07080b", "cssVar": "--bench-frame-line" },
+      "dark-ink": { "role": "neutral", "theme": "dark", "displayName": "Ink (dark)", "canonical": "#f2f4f8", "cssVar": "--bench-ink" },
+      "dark-muted": { "role": "neutral", "theme": "dark", "displayName": "Edge Muted (dark)", "canonical": "#9aa2b6", "cssVar": "--bench-muted" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single hook on a surface. Condensed caps, balanced wrap." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings. Condensed caps, balanced wrap; each phrase a no-wrap span so lines break only between phrases." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "QUEUE HUB beside the mark." },
+      "title": { "displayName": "Title", "purpose": "The verb leading a frame caption, in ink above muted text." },
+      "body": { "displayName": "Body", "purpose": "Pitch and running text in muted, max 42ch. Normal width, sentence case." },
+      "note": { "displayName": "Note", "purpose": "The quoted text of a Recommendation note." },
+      "label": { "displayName": "Label", "purpose": "Text links and secondary actions. Underlined, cobalt on hover." },
+      "label-sm": { "displayName": "Small label", "purpose": "Edge-print numbers (tabular) and note captions." },
+      "button": { "displayName": "Button", "purpose": "Primary button label." },
+      "tape": { "displayName": "Tape", "purpose": "Tape band text naming a frame's state." }
+    },
+    "shadows": [
+      { "name": "note-lift", "value": "0 6px 18px -6px rgb(14 18 32 / 0.3)", "purpose": "Only the Recommendation note, a loose slip resting on a frame. Paired with rotate(-1.5deg); +1.5deg when folded back from a strip's last frame, -1deg in the vertical film." }
+    ],
+    "motion": [
+      { "name": "gate", "value": "720ms steps(6, end) both; translateX(calc(var(--cell) * 1.5)) to 0", "purpose": "Frames step onto a rail like film pulled through a gate. Disabled under prefers-reduced-motion." },
+      { "name": "ease-gate", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one curve for state transitions (160ms on the primary button background)." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "40rem", "purpose": "Below: action row stacks, primary button full width; large-frame strips run as a vertical film (band in a left column with vertical sprocket rows, captions and the note in a right column)." },
+      { "name": "lede-split", "value": "64rem", "purpose": "From: lede becomes two columns (1.55fr / minmax(20rem, 1fr))." }
+    ],
+    "legacy": "Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css until routes migrate to the bench tokens. They are not part of this system."
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt leader film with sprocket holes punched at each end. The one primary action on a surface.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Try the demo</button>",
+      "css": ".ds-btn-primary { --hole: var(--bench-ground, #ffffff); position: relative; appearance: none; border: 0; border-radius: 0; cursor: pointer; padding: 1.05rem 2.6rem; background: var(--bench-cobalt, #2448c9); color: var(--bench-on-cobalt, #ffffff); font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; font-variation-settings: \"wdth\" 72; text-transform: uppercase; font-size: 1.0625rem; font-weight: 800; letter-spacing: 0.1em; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary::before, .ds-btn-primary::after { content: \"\"; position: absolute; top: 50%; width: 0.5rem; height: 1.375rem; margin-top: -0.6875rem; background: linear-gradient(var(--hole), var(--hole)) top / 100% 0.5rem no-repeat, linear-gradient(var(--hole), var(--hole)) bottom / 100% 0.5rem no-repeat; border-radius: 2px; } .ds-btn-primary::before { left: 0.875rem; } .ds-btn-primary::after { right: 0.875rem; } .ds-btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--bench-cobalt, #2448c9) 82%, var(--bench-ink, #0e1220)); } .ds-btn-primary:active:not(:disabled) { background: color-mix(in oklab, var(--bench-cobalt, #2448c9) 70%, var(--bench-ink, #0e1220)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--bench-cobalt, #2448c9); outline-offset: 3px; } .ds-btn-primary:disabled { cursor: progress; opacity: 0.7; }"
+    },
+    {
+      "name": "Secondary Link",
+      "kind": "button",
+      "refersTo": "link-secondary",
+      "description": "Secondary action as an underlined condensed-caps text link. Cobalt on hover.",
+      "html": "<a href=\"#\" class=\"ds-link-secondary\">Sign in</a>",
+      "css": ".ds-link-secondary { font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; font-variation-settings: \"wdth\" 72; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1rem; font-weight: 700; color: var(--bench-ink, #0e1220); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; } .ds-link-secondary:hover { color: var(--bench-cobalt, #2448c9); } .ds-link-secondary:focus-visible { outline: 2px solid var(--bench-cobalt, #2448c9); outline-offset: 3px; }"
+    },
+    {
+      "name": "Rail",
+      "kind": "custom",
+      "refersTo": "rail",
+      "description": "The perforated film band carrying frames: rail-grey band, sprocket rows top and bottom, horizontal snap scroll. Large-frame strips spread frames end to end (space-between); under 40rem they turn into a vertical film with the sprocket tile rotated 90 degrees down both edges.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-rail-track\"><div class=\"ds-rail-cell\"></div><div class=\"ds-rail-cell\"></div><div class=\"ds-rail-cell\"></div><div class=\"ds-rail-cell\"></div></div></div>",
+      "css": ".ds-rail { --sprocket: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Crect x='3' width='11' height='8' rx='2'/%3E%3C/svg%3E\"); position: relative; background: var(--bench-rail, #eef1f6); padding-block: 1.75rem; overflow-x: auto; } .ds-rail::before, .ds-rail::after { content: \"\"; position: absolute; inset-inline: 0; height: 0.5rem; background: var(--bench-perf, #b4bccb); -webkit-mask: var(--sprocket) repeat-x 0 0 / 1.375rem 0.5rem; mask: var(--sprocket) repeat-x 0 0 / 1.375rem 0.5rem; pointer-events: none; } .ds-rail::before { top: 0.625rem; } .ds-rail::after { bottom: 0.625rem; } .ds-rail-track { display: flex; gap: 0.75rem; padding: 0.75rem 1.25rem; width: max-content; animation: ds-gate 720ms steps(6, end) both; } .ds-rail-cell { width: 5rem; aspect-ratio: 2 / 3; background: var(--bench-frame, #d3d9e4); border: 3px solid var(--bench-frame-line, #0e1220); clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%); } @keyframes ds-gate { from { transform: translateX(7.5rem); } } @media (prefers-reduced-motion: reduce) { .ds-rail-track { animation: none; } }"
+    },
+    {
+      "name": "Frame Window",
+      "kind": "card",
+      "refersTo": "frame-window",
+      "description": "A punched 2:3 window with ink frame line, edge-print number below. Selected state: cobalt outline on the cell and cobalt edge number.",
+      "html": "<div class=\"ds-frame-row\"><div class=\"ds-frame-cell ds-frame-selected\"><div class=\"ds-frame-window\"></div><span class=\"ds-frame-edge\">01</span></div><div class=\"ds-frame-cell\"><div class=\"ds-frame-window\"></div><span class=\"ds-frame-edge\">02</span></div></div>",
+      "css": ".ds-frame-row { display: flex; gap: 1.5rem; padding: 1rem 1rem 2.25rem; background: var(--bench-rail, #eef1f6); } .ds-frame-cell { position: relative; width: 8.25rem; } .ds-frame-window { aspect-ratio: 2 / 3; background: var(--bench-frame, #d3d9e4); border: 3px solid var(--bench-frame-line, #0e1220); clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%); } .ds-frame-edge { position: absolute; left: 0; bottom: -1.5rem; font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; font-variation-settings: \"wdth\" 72; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--bench-muted, #5a6377); } .ds-frame-selected::before { content: \"\"; position: absolute; inset: -0.4375rem -0.4375rem auto; height: calc(8.25rem * 1.5 + 0.875rem); border: 3px solid var(--bench-cobalt, #2448c9); pointer-events: none; } .ds-frame-selected .ds-frame-edge { color: var(--bench-cobalt, #2448c9); }"
+    },
+    {
+      "name": "Tape Band",
+      "kind": "chip",
+      "refersTo": "tape-band",
+      "description": "The state mark laid across the top of a frame: cobalt tape, condensed caps, rotated -2deg.",
+      "html": "<div class=\"ds-tape-frame\"><span class=\"ds-tape\">In your queue</span></div>",
+      "css": ".ds-tape-frame { position: relative; width: 8.25rem; aspect-ratio: 2 / 3; margin-top: 0.75rem; background: var(--bench-frame, #d3d9e4); border: 3px solid var(--bench-frame-line, #0e1220); } .ds-tape { position: absolute; z-index: 2; top: -0.5rem; left: 0.5rem; padding: 0.3rem 0.55rem 0.3rem 0.6rem; background: var(--bench-cobalt, #2448c9); color: var(--bench-on-cobalt, #ffffff); font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; font-variation-settings: \"wdth\" 72; text-transform: uppercase; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.1em; transform: rotate(-2deg); white-space: nowrap; }"
+    },
+    {
+      "name": "Recommendation Note",
+      "kind": "custom",
+      "refersTo": "recommendation-note",
+      "description": "The paper note that travels with a Recommendation: quote plus cobalt caption naming the sender. The only lifted object. Overlaps the frame's lower right; on a strip's last frame it folds back to the lower left at +1.5deg; in the vertical film it is a static item in the caption column.",
+      "html": "<figure class=\"ds-note\"><blockquote>Watch this one with the lights off.</blockquote><figcaption>From Queue Hub</figcaption></figure>",
+      "css": ".ds-note { width: max-content; max-width: 12.5rem; margin: 0; padding: 0.85rem 1rem; background: var(--bench-ground, #ffffff); color: var(--bench-ink, #0e1220); border: 1px solid var(--bench-frame, #d3d9e4); box-shadow: 0 6px 18px -6px rgb(14 18 32 / 0.3); transform: rotate(-1.5deg); font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-note blockquote { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; } .ds-note figcaption { margin-top: 0.5rem; font-variation-settings: \"wdth\" 72; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6875rem; font-weight: 700; color: var(--bench-cobalt, #2448c9); }"
+    },
+    {
+      "name": "Wordmark",
+      "kind": "nav",
+      "description": "The mark (one film frame with sprocket holes, punched corner, cobalt tape flag) beside QUEUE HUB in condensed caps.",
+      "html": "<a href=\"#\" class=\"ds-wordmark\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" fill=\"var(--bench-ink, #0e1220)\"/><g fill=\"var(--bench-ground, #ffffff)\"><rect x=\"4\" y=\"5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"25\" y=\"5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"4\" y=\"11.5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"25\" y=\"11.5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"4\" y=\"18\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"25\" y=\"18\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"4\" y=\"24.5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/><rect x=\"25\" y=\"24.5\" width=\"3\" height=\"3.5\" rx=\"0.75\"/></g><path d=\"M9.5 6 H20 L22.5 8.5 V26 H9.5 Z\" fill=\"var(--bench-ground, #ffffff)\"/><path d=\"M8 4.5 H18 V10 L13 8.25 L8 10 Z\" fill=\"var(--bench-cobalt, #2448c9)\"/></svg><span>Queue Hub</span></a>",
+      "css": ".ds-wordmark { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--bench-ink, #0e1220); text-decoration: none; } .ds-wordmark svg { width: 1.75rem; height: auto; flex-shrink: 0; } .ds-wordmark span { font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 1.375rem; font-weight: 800; font-variation-settings: \"wdth\" 62; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; } .ds-wordmark:focus-visible { outline: 2px solid var(--bench-cobalt, #2448c9); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cutting Bench",
+    "overview": "Queue Hub is a film editor's select rail. Titles are frames pinned in order on a perforated strip; whatever a person does to a title shows up as a mark laid on its frame: a strip of cobalt tape, a cobalt outline around the selected frame, a paper note tucked against the picture. The system is light-first: a white bench under a cool grey-blue rail. The dark theme is a full peer built from the same tokens, not an inversion added later.\n\nThe interface is flat and square, like film stock and a cutting table. Depth comes from tone: the ground, the rail band and the frame windows are three steps of the same cool neutral. A heavy ink frame line holds each picture. Cobalt is rare and always means something: a mark, the main action, focus. One typeface, Archivo, does everything. Its width axis gives condensed uppercase cuts for display and labels and a normal-width cut for running text, so hierarchy comes from width and case, not from a second family.\n\nMotion copies the machine. Frames step onto the rail in six hard steps, like film pulled through a gate. State changes use one curve, briefly.",
+    "keyCharacteristics": [
+      "Light-first, with a real dark theme on the same token names.",
+      "Perforated rail bands, punched frame windows with an ink frame line, edge-print numbers.",
+      "State shown as a mark on the frame: tape band, selected-frame outline, Recommendation note.",
+      "One face (Archivo, variable width): condensed caps for display and labels, normal width for text.",
+      "Square cuts, zero radius; only sprocket holes are rounded (2px).",
+      "Stepped gate motion; reduced motion turns it off."
+    ],
+    "rules": [
+      { "name": "The Cobalt Marks Rule", "body": "Cobalt appears only as a mark on a frame, on the primary action, or as interaction feedback (hover, focus, selection). It is never a section background or a decorative fill. Its rarity is how a mark reads as state.", "section": "colors" },
+      { "name": "The Two Benches Rule", "body": "Every bench color has a light value and a dark value under the same token name. Components read `var(--bench-*)` and never hard-code a hex. The one exception is `app/icon.svg`, which is the light-theme drawing of the mark with fixed colors.", "section": "colors" },
+      { "name": "The One Face Rule", "body": "Archivo is the only typeface. Change width (62 display, 72 labels, 100 text) and case to rank, never add a second family.", "section": "typography" },
+      { "name": "The Caps Are Labels Rule", "body": "Uppercase belongs to condensed cuts (display, headings, labels, buttons, tape). Running text and quoted notes stay in sentence case at normal width.", "section": "typography" },
+      { "name": "The Same Frame Rule", "body": "Every frame in a strip is the same size. Rank and order come from position and edge-print numbers, never from making a frame bigger.", "section": "layout" },
+      { "name": "The Flat Film Rule", "body": "Anything that is part of the film (rail, frames, tape, buttons) stays flat. Only an object laid on the film, like the note, may cast a shadow.", "section": "elevation" },
+      { "name": "The Square Cut Rule", "body": "No border radius on any surface. If a corner needs character, punch it (diagonal clip), don't round it.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** read every color from `var(--bench-*)` (or `bench-*` Tailwind utilities) so both themes work.",
+      "**Do** show state as a mark on the frame: tape band, selected-frame outline, or note.",
+      "**Do** keep every frame in a strip the same size and let edge-print numbers carry rank.",
+      "**Do** use condensed Archivo caps (`wdth` 62 or 72) for display and labels, and normal width for running text.",
+      "**Do** punch a corner (diagonal clip) when a shape needs a distinctive edge.",
+      "**Do** step motion that copies the machine (`steps()`), and turn it off under `prefers-reduced-motion`.",
+      "**Do** use the 2px cobalt focus outline at 3px offset on every interactive element."
+    ],
+    "donts": [
+      "**Don't** use cobalt as a section background, card fill or decorative wash. It is for marks and the primary action.",
+      "**Don't** round corners. Only sprocket holes take a 2px radius.",
+      "**Don't** put shadows on frames, buttons, tape or bands. Only the Recommendation note is lifted.",
+      "**Don't** enlarge one frame to show rank or importance.",
+      "**Don't** add a second typeface or set running text in condensed caps.",
+      "**Don't** put muted text on frame grey. It falls below 4.5:1 in both themes (4.25:1 light, 4.39:1 dark). Text on a frame window uses ink.",
+      "**Don't** put a small uppercase label above a heading as a kicker. Labels belong on frames (tape, edge print, caption), not above headings.",
+      "**Don't** hard-code hex colors in components. The fixed-color `app/icon.svg` is the only exception."
+    ]
+  }
+}

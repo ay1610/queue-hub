@@ -53,9 +53,12 @@ next-env.d.ts
 # Note: This file is kept in the repository but changes are ignored using:
 # git update-index --skip-worktree app/test/page.tsx
 # To start tracking changes again use: git update-index --no-skip-worktree app/test/page.tsx
-/app/test/page.tsx
+/app/(site)/test/page.tsx
 
 # Ignore all markdown files except README.md in the root
 *.md
 !README.md
 !/README.md
+# Impeccable design context: product truth and the design system
+!/PRODUCT.md
+!/DESIGN.md

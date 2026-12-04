@@ -3,9 +3,11 @@
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useMediaSearch } from "@/lib/tmdb/hooks";
-import { MediaCard } from "@/components/media-card/MediaCard";
+import { TitleCard, type TitleCardAction } from "@/components/title-card/TitleCard";
 import { SearchResultSkeleton } from "@/components/search/SearchResultSkeleton";
 import { cn } from "@/lib/utils";
+
+const SEARCH_ACTIONS: readonly TitleCardAction[] = ["watch-later"];
 
 /**
  * SearchPage component for displaying search results.
@@ -61,10 +63,12 @@ function SearchPage() {
               vote_average: typeof item.vote_average === "number" ? item.vote_average : 0,
             };
             return (
-              <MediaCard
+              <TitleCard
                 key={item.id}
-                media={patchedItem}
-                type={mediaType}
+                title={patchedItem}
+                mediaType={mediaType}
+                variant="flat"
+                actions={SEARCH_ACTIONS}
               />
             );
           })}

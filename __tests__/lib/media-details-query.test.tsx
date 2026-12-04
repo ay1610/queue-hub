@@ -13,7 +13,7 @@ vi.mock("@/lib/tmdb/adapter", () => ({
 }));
 
 import { mediaDetailsKeys, useMediaDetails } from "@/lib/media-details-hooks";
-import { PrefetchMediaDetailsOnHover } from "@/components/media-card/PrefetchMediaDetailsOnHover";
+import { PrefetchMediaDetailsOnHover } from "@/components/title-card/PrefetchMediaDetailsOnHover";
 
 function setup() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });

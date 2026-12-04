@@ -1,16 +1,14 @@
 "use client";
 import { Carousel } from "@/components/ui/Carousel";
-import {
-  InteractiveMediaCard,
-  type MediaCardWithActionButtonsProps,
-} from "@/components/media-card/MediaCardWithActionButtons";
+import { TitleCard, type CardTitle } from "@/components/title-card/TitleCard";
+import type { TitleEnrichment } from "@/lib/title-enrichment/types";
 import type { MediaType } from "@/lib/tmdb/adapter";
 
-/** One card: the title's fields and its already-fetched enrichment, as the card takes them. */
-export type TrendingCarouselItem = Pick<
-  MediaCardWithActionButtonsProps,
-  "media" | "runtime" | "rating"
->;
+/** One card: the title's fields and its already-fetched enrichment, if it has any. */
+export interface TrendingCarouselItem {
+  title: CardTitle;
+  enrichment?: TitleEnrichment;
+}
 
 export function TrendingCarousel({
   mediaType,
@@ -23,13 +21,12 @@ export function TrendingCarousel({
     <Carousel
       className="min-h-[660px] sm:min-h-[700px]"
       items={items}
-      renderItem={({ media, runtime, rating }) => (
-        <InteractiveMediaCard
-          key={media.id}
-          media={media}
-          type={mediaType}
-          runtime={runtime}
-          rating={rating}
+      renderItem={({ title, enrichment }) => (
+        <TitleCard
+          key={title.id}
+          title={title}
+          mediaType={mediaType}
+          enrichment={enrichment}
         />
       )}
       slidesPerView={5}

@@ -8,15 +8,9 @@ import { DEFAULT_CACHE, TMDB_CACHE, MEDIA_DETAILS_CACHE } from "@/lib/cache-conf
 import type {
   TMDBGenresResponse,
   TMDBVideosResponse,
-  TMDBMovieExternalIds,
-  TMDBTVExternalIds,
   DetailedMediaSearchResult,
   TMDBRegionsResponse,
 } from "@/lib/types/tmdb";
-
-type ExternalIds<T extends MediaType> = T extends "movie"
-  ? TMDBMovieExternalIds
-  : TMDBTVExternalIds;
 
 /**
  * Infinite query for trending titles (for infinite scroll UI).
@@ -45,18 +39,6 @@ export function useVideos(mediaType: MediaType, id: number) {
     queryFn: () => tmdb[mediaType].videos(id),
     enabled: !!id,
     ...MEDIA_DETAILS_CACHE,
-  });
-}
-
-/**
- * IDs for a title on other services (IMDb, TVDb, ...).
- */
-export function useExternalIds<T extends MediaType>(mediaType: T, id: number) {
-  return useQuery<ExternalIds<T>, Error>({
-    queryKey: tmdbKeys.externalIds(mediaType, id),
-    queryFn: async () => (await tmdb[mediaType].externalIds(id)) as ExternalIds<T>,
-    enabled: !!id,
-    ...TMDB_CACHE.VERY_LONG,
   });
 }
 

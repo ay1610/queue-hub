@@ -32,30 +32,3 @@ export const titleKey = (title: TitleRef): string => `${title.mediaType}:${title
 
 /** Largest batch the route accepts. TMDB pages hold 20 Titles. */
 export const MAX_TITLES_PER_REQUEST = 50;
-
-/**
- * The runtime and rating props the media cards take today, built from an enrichment.
- * Cards keep this older shape until their own cleanup, so the mapping lives here once.
- */
-export function cardEnrichment(enrichment: TitleEnrichment | undefined) {
-  const tconst = enrichment?.imdbId;
-  if (!enrichment || !tconst) return {};
-  return {
-    runtime:
-      enrichment.runtimeMinutes === null
-        ? undefined
-        : {
-            tconst,
-            title_type: null,
-            primary_title: null,
-            runtime_minutes: enrichment.runtimeMinutes,
-          },
-    rating: enrichment.rating
-      ? {
-          tconst,
-          averageRating: enrichment.rating.averageRating,
-          numVotes: enrichment.rating.numVotes,
-        }
-      : undefined,
-  };
-}

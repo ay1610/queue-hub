@@ -1,25 +1,16 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { InteractiveMediaCard } from "../media-card/MediaCardWithActionButtons";
-import { MediaDetails } from "@/lib/types/tmdb";
-import { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
-import { useBatchExternalIds } from "@/components/media/useBatchExternalIds";
-import { useBatchRuntime, type RuntimeDataResult } from "@/components/media/useBatchRuntime";
-import { useBatchRatings, type TitleRatingResult } from "@/components/media/useBatchRatings";
-
-function isMovie(media: MediaDetails): media is TMDBMovie {
-  return "title" in media;
-}
-
-function isTVShow(media: MediaDetails): media is TMDBTVShow {
-  return "name" in media;
-}
+import { TitleCard } from "../title-card/TitleCard";
+import type { MediaDetails } from "@/lib/types/tmdb";
+import type { WatchLaterItem } from "@/lib/types/watch-later";
+import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
+import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 
 export interface WatchLaterListProps {
   isLoading: boolean;
   error: unknown;
-  data: { mediaId: number; mediaType: string }[] | undefined;
+  data: WatchLaterItem[] | undefined;
   details: Array<{ data?: MediaDetails } | undefined>;
 }
 
@@ -29,64 +20,11 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
   data,
   details,
 }) => {
-  // Build tmdb id lists for movies and tv separately
-  const movieIds = useMemo(() =>
-    (data ?? [])
-      .filter((d) => d.mediaType === "movie")
-      .map((d) => d.mediaId),
+  const titles: TitleRef[] = useMemo(
+    () => (data ?? []).map((item) => ({ id: item.mediaId, mediaType: item.mediaType })),
     [data]
   );
-  const tvIds = useMemo(() =>
-    (data ?? [])
-      .filter((d) => d.mediaType === "tv")
-      .map((d) => d.mediaId),
-    [data]
-  );
-
-  // Batch fetch external IDs to get IMDb ids
-  const { data: movieExternalIds } = useBatchExternalIds("movie", movieIds);
-  const { data: tvExternalIds } = useBatchExternalIds("tv", tvIds);
-
-  // Build TMDB -> IMDb map from the two batches
-  const tmdbToImdbMap = useMemo(() => {
-    const map = new Map<number, string>();
-    if (movieExternalIds && movieExternalIds.length) {
-      movieIds.forEach((tmdbId, idx) => {
-        const imdb = movieExternalIds[idx]?.imdb_id ?? null;
-        if (tmdbId && imdb) map.set(tmdbId, imdb);
-      });
-    }
-    if (tvExternalIds && tvExternalIds.length) {
-      tvIds.forEach((tmdbId, idx) => {
-        const imdb = tvExternalIds[idx]?.imdb_id ?? null;
-        if (tmdbId && imdb) map.set(tmdbId, imdb);
-      });
-    }
-    return map;
-  }, [movieExternalIds, tvExternalIds, movieIds, tvIds]);
-
-  // Prepare unique IMDb ids for batch runtime and ratings
-  const imdbIds = useMemo(() => Array.from(new Set(Array.from(tmdbToImdbMap.values()))), [tmdbToImdbMap]);
-
-  // Batch fetch runtime and ratings from IMDb ids
-  const { data: runtimeBatch } = useBatchRuntime(imdbIds);
-  const { data: ratingBatch } = useBatchRatings(imdbIds);
-
-  // Build lookup maps for O(1) access when rendering
-  const runtimeMap = useMemo(() =>
-    (runtimeBatch ?? []).reduce<Record<string, RuntimeDataResult>>((acc, r) => {
-      if (r.tconst) acc[r.tconst] = r;
-      return acc;
-    }, {}),
-    [runtimeBatch]
-  );
-  const ratingMap = useMemo(() =>
-    (ratingBatch ?? []).reduce<Record<string, TitleRatingResult>>((acc, r) => {
-      if (r.tconst) acc[r.tconst] = r;
-      return acc;
-    }, {}),
-    [ratingBatch]
-  );
+  const { data: enrichment } = useTitleEnrichment(titles);
 
   if (isLoading) {
     // Show 8 skeleton cards for loading state
@@ -120,30 +58,14 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
         {data.map((item, index) => {
           const detailsObj = details[index];
           if (!detailsObj?.data) return null;
-          const imdbId = tmdbToImdbMap.get(item.mediaId);
-          const runtime = imdbId ? runtimeMap[imdbId] : undefined;
-          const rating = imdbId ? ratingMap[imdbId] : undefined;
           return (
             <div key={`${item.mediaType}-${item.mediaId}`}>
-              {isMovie(detailsObj.data) ? (
-                <InteractiveMediaCard
-                  media={detailsObj.data}
-                  type="movie"
-                  size="small"
-                  runtime={runtime}
-                  rating={rating}
-                />
-              ) : (
-                isTVShow(detailsObj.data) && (
-                  <InteractiveMediaCard
-                    media={detailsObj.data}
-                    type="tv"
-                    size="small"
-                    runtime={runtime}
-                    rating={rating}
-                  />
-                )
-              )}
+              <TitleCard
+                title={detailsObj.data}
+                mediaType={item.mediaType}
+                variant="compact"
+                enrichment={enrichment[titleKey({ id: item.mediaId, mediaType: item.mediaType })]}
+              />
             </div>
           );
         })}

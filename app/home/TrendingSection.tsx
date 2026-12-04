@@ -4,7 +4,7 @@ import { TrendingCarousel, type TrendingCarouselItem } from "@/components/trendi
 import { TRENDING } from "@/components/trending/trending-config";
 import { Skeleton } from "@/components/ui/skeleton";
 import { enrichTitles } from "@/lib/title-enrichment/enrich";
-import { cardEnrichment, titleKey, type EnrichmentByTitle } from "@/lib/title-enrichment/types";
+import { titleKey, type EnrichmentByTitle } from "@/lib/title-enrichment/types";
 import { tmdb, type MediaType } from "@/lib/tmdb/adapter";
 import type { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
 
@@ -41,11 +41,11 @@ export function TrendingSectionFallback({ mediaType }: { mediaType: MediaType })
 }
 
 /** Only what the card shows, so the page ships a small payload to the carousel. */
-function cardMedia(item: TMDBMovie | TMDBTVShow): TrendingCarouselItem["media"] {
+function cardTitle(item: TMDBMovie | TMDBTVShow): TrendingCarouselItem["title"] {
   const { id, poster_path, vote_average, genre_ids } = item;
   return "title" in item
-    ? { id, poster_path, vote_average, genre_ids, title: item.title, release_date: item.release_date }
-    : { id, poster_path, vote_average, genre_ids, name: item.name, first_air_date: item.first_air_date };
+    ? { id, poster_path, vote_average, genre_ids, title: item.title }
+    : { id, poster_path, vote_average, genre_ids, name: item.name };
 }
 
 /** The home page's trending carousel for one media type, with its badges already fetched. */
@@ -61,8 +61,8 @@ export default async function TrendingSection({ mediaType }: { mediaType: MediaT
     }
   );
   const items = top.map((item) => ({
-    media: cardMedia(item),
-    ...cardEnrichment(enrichment[titleKey({ id: item.id, mediaType })]),
+    title: cardTitle(item),
+    enrichment: enrichment[titleKey({ id: item.id, mediaType })],
   }));
 
   return (

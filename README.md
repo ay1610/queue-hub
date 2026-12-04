@@ -138,7 +138,7 @@ This application uses the [TMDB API](https://www.themoviedb.org/documentation/ap
 ## Reusable Components, Hooks, and Utilities
 
 - **UI Components**: Card, Form, Popover, Avatar, Theme Toggle, Search Bar
-- **Hooks**: useWatchLaterList, useInfiniteTrendingMovies, useBatchExternalIds, useAggregatedMediaData
+- **Hooks**: useWatchLaterList, useInfiniteTrending, useTitleEnrichment, useIsInWatchLater
 - **Utilities**: Centralized cache, genre/title helpers, image URL helpers
 
 ---

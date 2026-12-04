@@ -15,6 +15,24 @@ const enrichment = (runtimeMinutes: number): TitleEnrichment => ({
   rating: null,
 });
 
+function stubEnrichmentApi() {
+  const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+    const { titles } = JSON.parse(init.body as string) as { titles: TitleRef[] };
+    const data = Object.fromEntries(titles.map((t) => [`${t.mediaType}:${t.id}`, enrichment(t.id)]));
+    return new Response(JSON.stringify({ data }), { status: 200 });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+const movies = (from: number, count: number): TitleRef[] =>
+  Array.from({ length: count }, (_, i) => ({ id: from + i, mediaType: "movie" }));
+
+const requestedIds = (fetchMock: ReturnType<typeof stubEnrichmentApi>, call: number) =>
+  (JSON.parse(fetchMock.mock.calls[call][1].body as string) as { titles: TitleRef[] }).titles.map(
+    (t) => t.id
+  );
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe("useTitleEnrichment", () => {
@@ -93,5 +111,70 @@ describe("useTitleEnrichment", () => {
 
     await waitFor(() => expect(result.current.error).not.toBeNull());
     expect(result.current.error).toMatchObject({ code: "UNKNOWN_ERROR", status: 400 });
+  });
+
+  it("asks only for the new Titles when a short page is followed by another page", async () => {
+    const fetchMock = stubEnrichmentApi();
+    const client = new QueryClient();
+    const own = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    const page1 = movies(1, 19);
+    const bothPages = [...page1, ...movies(100, 20)];
+
+    const { result, rerender } = renderHook(({ titles }) => useTitleEnrichment(titles), {
+      wrapper: own,
+      initialProps: { titles: page1 },
+    });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    rerender({ titles: bothPages });
+    await waitFor(() => expect(Object.keys(result.current.data)).toHaveLength(39));
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(requestedIds(fetchMock, 1)).toEqual(movies(100, 20).map((t) => t.id));
+  });
+
+  it("keeps an in-flight request when the next page arrives before it answers", async () => {
+    const fetchMock = stubEnrichmentApi();
+    const client = new QueryClient();
+    const own = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    const page1 = movies(1, 19);
+
+    const { result, rerender } = renderHook(({ titles }) => useTitleEnrichment(titles), {
+      wrapper: own,
+      initialProps: { titles: page1 },
+    });
+    rerender({ titles: [...page1, ...movies(100, 20)] });
+    await waitFor(() => expect(Object.keys(result.current.data)).toHaveLength(39));
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(requestedIds(fetchMock, 0)).toEqual(page1.map((t) => t.id));
+    expect(requestedIds(fetchMock, 1)).toEqual(movies(100, 20).map((t) => t.id));
+  });
+
+  it("makes no request when a remount asks for Titles it already has", async () => {
+    const fetchMock = stubEnrichmentApi();
+    const client = new QueryClient();
+    const own = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    const page1 = movies(1, 19);
+    const bothPages = [...page1, ...movies(100, 20)];
+    const first = renderHook(({ titles }) => useTitleEnrichment(titles), {
+      wrapper: own,
+      initialProps: { titles: page1 },
+    });
+    await waitFor(() => expect(first.result.current.isLoading).toBe(false));
+    first.rerender({ titles: bothPages });
+    await waitFor(() => expect(Object.keys(first.result.current.data)).toHaveLength(39));
+    first.unmount();
+
+    const second = renderHook(() => useTitleEnrichment(bothPages), { wrapper: own });
+
+    expect(Object.keys(second.result.current.data)).toHaveLength(39);
+    expect(second.result.current.isLoading).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

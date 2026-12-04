@@ -96,36 +96,31 @@ export function getFormattedRuntime(runtimeMins: number | null): string {
 /**
  * Returns a string of genre names for a media item, or 'Unknown Genre' if not found.
  * @param media The media object (movie or tv show)
- * @param type 'movie' | 'tv'
- * @param movieGenreData List of movie genres (optional)
- * @param tvGenreData List of tv genres (optional)
+ * @param genreList The `/genre/{movie|tv}/list` response for the media's own type
  */
 export function getMediaGenre(
   media: { genres?: { id: number; name: string }[]; genre_ids?: number[] },
-  type: "movie" | "tv",
-  movieGenreData?: TMDBGenresResponse,
-  tvGenreData?: TMDBGenresResponse
+  genreList?: TMDBGenresResponse
 ): string {
   let derivedGenreIds = media.genre_ids;
   if (media.genres && media.genres.length > 0) {
-    const mappedGenres: { id: number; name: string }[] = getFilteredGenres(
-      media.genres,
-      type === "movie" ? movieGenreData : tvGenreData
-    );
+    const mappedGenres = getFilteredGenres(media.genres, genreList);
     if (mappedGenres.length) {
-      derivedGenreIds = mappedGenres.map((g: { id: number }) => g.id);
+      derivedGenreIds = mappedGenres.map((g) => g.id);
     }
   }
   if (derivedGenreIds?.length) {
-    const genreData = type === "movie" ? movieGenreData : type === "tv" ? tvGenreData : undefined;
-    if (!genreData) return "Unknown Genre";
-    const mappedGenres: { id: number; name: string }[] = getFilteredGenres(
+    if (!genreList) return "Unknown Genre";
+    const mappedGenres = getFilteredGenres(
       derivedGenreIds.map((id) => ({ id, name: "" })),
-      genreData
+      genreList
     );
-    return mappedGenres.length
-      ? mappedGenres.map((g: { name: string }) => g.name).join(", ")
-      : "Unknown Genre";
+    return mappedGenres.length ? mappedGenres.map((g) => g.name).join(", ") : "Unknown Genre";
   }
   return "Unknown Genre";
+}
+
+/** A TMDB image on its CDN. `size` is a TMDB size such as "w342", "w780" or "original". */
+export function tmdbImageUrl(path: string, size: string): string {
+  return `https://image.tmdb.org/t/p/${size}${path}`;
 }

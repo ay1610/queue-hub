@@ -8,47 +8,26 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useWatchProviders } from "@/lib/tmdb/hooks";
+import type { WatchProviderOptions } from "@/lib/types/tmdb";
 import { useRegionStore } from "@/lib/stores/region-store";
 import { ProviderCard } from "./ProviderCard";
 
 export interface MediaWhereToWatchProps {
-  mediaId: number;
-  mediaType: "movie" | "tv";
+  /** Providers in the selected region, or `null` when the region has none. */
+  providers: WatchProviderOptions | null;
 }
 
 /**
  * Displays a table of streaming, rental, and purchase options for a media item.
- * Uses the current region setting to show relevant providers.
- * @param mediaId - The TMDB ID of the movie or TV show
- * @param mediaType - Whether this is a movie or TV show
+ * Shows the providers it is given, labelled with the current region setting.
+ * @param providers - The title's providers in the selected region
  */
 const Container = ({ children }: { children: React.ReactNode }) => (
   <div className="w-full">{children}</div>
 );
 
-export function MediaWhereToWatch({ mediaId, mediaType }: MediaWhereToWatchProps) {
-  const { data: providers, isLoading, error } = useWatchProviders(mediaType, mediaId);
+export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
   const { regionInfo, getRegionCode } = useRegionStore();
-
-  if (isLoading) {
-    return (
-      <Container>
-        <Skeleton className="h-[300px] w-full" />
-      </Container>
-    );
-  }
-
-  if (error) {
-    return (
-      <Container>
-        <div className="text-red-500 dark:text-red-400">
-          Error loading watch providers. Please try again later.
-        </div>
-      </Container>
-    );
-  }
 
   if (!providers) {
     return (

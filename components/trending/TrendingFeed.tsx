@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 
-import { InteractiveMediaCard } from "@/components/media-card/MediaCardWithActionButtons";
+import { TitleCard } from "@/components/title-card/TitleCard";
 import { MediaHero } from "@/components/shared/MediaHero";
 import { getMediaTitle } from "@/lib/media-utils";
 import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
-import { cardEnrichment, titleKey, type TitleRef } from "@/lib/title-enrichment/types";
+import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 import type { MediaType } from "@/lib/tmdb/adapter";
 import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 import type { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
@@ -137,10 +137,6 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
         >
           {virtualItems.map((virtualItem) => {
             const item = items[virtualItem.index];
-            const { runtime, rating } = cardEnrichment(
-              enrichment[titleKey({ id: item.id, mediaType })]
-            );
-
             return (
               <div
                 key={virtualItem.key}
@@ -156,11 +152,10 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
                   padding: isDesktop ? "0.5rem" : "0.25rem",
                 }}
               >
-                <InteractiveMediaCard
-                  media={item}
-                  type={mediaType}
-                  runtime={runtime}
-                  rating={rating}
+                <TitleCard
+                  title={item}
+                  mediaType={mediaType}
+                  enrichment={enrichment[titleKey({ id: item.id, mediaType })]}
                 />
               </div>
             );

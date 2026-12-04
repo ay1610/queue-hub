@@ -13,7 +13,7 @@ vi.mock("@/lib/tmdb/adapter", () => ({
 
 import { createEnricher, enrichTitles } from "@/lib/title-enrichment/enrich";
 import type { EnrichmentPorts } from "@/lib/title-enrichment/ports";
-import { cardEnrichment, titleKey } from "@/lib/title-enrichment/types";
+import { titleKey } from "@/lib/title-enrichment/types";
 
 beforeEach(() => {
   externalIds.movie.mockReset();
@@ -176,25 +176,5 @@ describe("createEnricher with injected ports", () => {
     expect(await createEnricher(ports)([])).toEqual({});
     expect(ports.imdbId).not.toHaveBeenCalled();
     expect(ports.imdbStats).not.toHaveBeenCalled();
-  });
-});
-
-describe("cardEnrichment", () => {
-  it("maps an enrichment to the props the media cards take", () => {
-    expect(
-      cardEnrichment({
-        imdbId: "tt1",
-        runtimeMinutes: 100,
-        rating: { averageRating: 7.5, numVotes: 20 },
-      })
-    ).toEqual({
-      runtime: { tconst: "tt1", title_type: null, primary_title: null, runtime_minutes: 100 },
-      rating: { tconst: "tt1", averageRating: 7.5, numVotes: 20 },
-    });
-  });
-
-  it("gives the cards nothing for a Title without an IMDb id", () => {
-    expect(cardEnrichment({ imdbId: null, runtimeMinutes: null, rating: null })).toEqual({});
-    expect(cardEnrichment(undefined)).toEqual({});
   });
 });

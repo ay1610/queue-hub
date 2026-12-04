@@ -14,7 +14,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     <div
       ref={ref}
       className={cn(
-        "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800 items-center justify-center",
+        "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted items-center justify-center",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
       ) : fallback ? (
         fallback
       ) : (
-        <span className="text-zinc-500 text-lg font-bold">?</span>
+        <span className="text-muted-foreground text-lg font-bold">?</span>
       )}
     </div>
   )

@@ -28,15 +28,15 @@ export function Banner({
   const baseStyles = "w-full rounded-lg px-4 py-3 mb-4 font-medium transition-all shadow-sm";
 
   const variantStyles = {
-    default: "border border-gray-200 bg-muted text-muted-foreground dark:border-gray-700",
+    default: "border border border-border bg-muted text-muted-foreground",
     gradient: {
-      light: "text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700",
-      dark: "text-white bg-gradient-to-r from-blue-800 via-indigo-700 to-purple-900"
+      light: "text-primary-foreground bg-primary",
+      dark: "text-primary-foreground bg-primary"
     },
     outline: "border-2 border-primary text-primary bg-transparent",
     modern: {
-      light: "bg-white border-l-4 border-l-blue-500 shadow-md text-gray-800",
-      dark: "bg-gray-900 border-l-4 border-l-blue-400 shadow-md text-gray-100"
+      light: "bg-card border-l-4 border-l-primary text-card-foreground",
+      dark: "bg-card border-l-4 border-l-primary text-card-foreground"
     }
   };
 

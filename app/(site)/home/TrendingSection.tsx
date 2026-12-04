@@ -15,7 +15,7 @@ function SectionHeader({ mediaType }: { mediaType: MediaType }) {
       <h2 className="text-2xl font-bold">{copy.heading}</h2>
       <Link
         href={copy.feedPath}
-        className="text-sm font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+        className="text-sm font-medium text-primary hover:underline transition-colors"
       >
         See All
       </Link>

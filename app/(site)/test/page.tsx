@@ -233,7 +233,7 @@ export default function TestPage() {
                   placeholder="Search movies..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full max-w-md px-4 py-2 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full max-w-md px-4 py-2 rounded-xl border border-input shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 />
                 {searchedMovieList.map((movie) => (
                   <div key={movie.id}>
@@ -290,7 +290,7 @@ export default function TestPage() {
 
               {/* <div>
                 <input
-                  className="rounded border border-gray-300 bg-white p-2 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                  className="rounded border border-input bg-background p-2 text-foreground"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
@@ -298,7 +298,7 @@ export default function TestPage() {
               {/* {message && <div className="mt-4">{message} </div>}
               {<Tabs tabs={tabData} defaultIndex={index} />}
               <input
-                className="rounded border border-gray-300 bg-white p-2 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                className="rounded border border-input bg-background p-2 text-foreground"
                 value={newMovie}
                 onChange={(e) => setNewMovie(e.target.value)}
               />
@@ -340,7 +340,7 @@ function Row({ cartItem, handlePlus, handleMinus, handleNewRow, handleDeleteRow 
       <span>
         <button
           onClick={() => handlePlus(cartItem)}
-          className="rounded bg-blue-500 px-2 py-1 text-white hover:bg-blue-600"
+          className="rounded bg-primary px-2 py-1 text-primary-foreground hover:bg-primary/90"
         >
           {" "}
           +
@@ -348,20 +348,20 @@ function Row({ cartItem, handlePlus, handleMinus, handleNewRow, handleDeleteRow 
         <span className="w-8 text-center">{cartItem.items}</span>
         <button
           onClick={() => handleMinus(cartItem)}
-          className="rounded bg-red-500 px-2 py-1 text-white hover:bg-red-600"
+          className="rounded bg-destructive px-2 py-1 text-white hover:bg-destructive/90"
         >
           -
         </button>
         <button
           onClick={handleNewRow}
-          className="ml-4 rounded bg-green-500 px-2 py-1 text-white hover:bg-green-600"
+          className="ml-4 rounded bg-secondary px-2 py-1 text-secondary-foreground hover:bg-secondary/80"
         >
           {" "}
           Add
         </button>
         <button
           onClick={() => handleDeleteRow(cartItem)}
-          className="ml-2 rounded bg-gray-500 px-2 py-1 text-white hover:bg-gray-600"
+          className="ml-2 rounded bg-muted px-2 py-1 text-foreground hover:bg-muted/80"
         >
           {" "}
           Delete
@@ -404,7 +404,7 @@ function Tabs({ tabs, defaultIndex }: TabsProps) {
         id={`tabpanel-${activeIndex}`}
         aria-labelledby={`tab-${activeIndex}`}
         className="mx-2 my-2 mb-4"
-        style={{ padding: "2rem", borderTop: "1px solid #ccc" }}
+        style={{ padding: "2rem", borderTop: "1px solid var(--bench-frame)" }}
       >
         {tabs[activeIndex ?? 0].content}
       </div>
@@ -495,7 +495,7 @@ function SignUpForm() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded border border-gray-300 bg-white p-2 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white mb-2"
+            className="rounded border border-input bg-background p-2 text-foreground mb-2"
             onBlur={handleBlurName}
           />
         </div>
@@ -508,7 +508,7 @@ function SignUpForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded border border-gray-300 bg-white p-2 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white mb-2"
+            className="rounded border border-input bg-background p-2 text-foreground mb-2"
             onBlur={handleBlurEmail}
           />
           {errors.email && <p>{errors.email}</p>}
@@ -521,7 +521,7 @@ function SignUpForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="rounded border border-gray-300 bg-white p-2 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white mb-2"
+            className="rounded border border-input bg-background p-2 text-foreground mb-2"
             onBlur={handleBlurPassword}
           />
 

@@ -12,7 +12,7 @@ const SheetContent = React.forwardRef<HTMLDivElement, React.ComponentPropsWithou
       <SheetPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed right-0 top-0 z-50 h-full w-80 bg-white dark:bg-zinc-900 shadow-lg p-6 flex flex-col gap-6",
+          "fixed right-0 top-0 z-50 h-full w-80 bg-card shadow-lg p-6 flex flex-col gap-6",
           className
         )}
         {...props}

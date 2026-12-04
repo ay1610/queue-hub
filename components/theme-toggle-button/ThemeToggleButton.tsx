@@ -31,7 +31,7 @@ export function ThemeToggleButton() {
           onClick={() => setTheme("light")}
         >
           <span className="flex items-center justify-center h-5 w-5">
-            <Sun className={`h-5 w-5 ${isActive("light") ? "text-yellow-400" : "text-muted-foreground"}`} />
+            <Sun className={`h-5 w-5 ${isActive("light") ? "text-primary" : "text-muted-foreground"}`} />
           </span>
           <span className="flex-1 text-left">Light</span>
         </Button>
@@ -42,7 +42,7 @@ export function ThemeToggleButton() {
           onClick={() => setTheme("dark")}
         >
           <span className="flex items-center justify-center h-5 w-5">
-            <Moon className={`h-5 w-5 ${isActive("dark") ? "text-blue-500" : "text-muted-foreground"}`} />
+            <Moon className={`h-5 w-5 ${isActive("dark") ? "text-primary" : "text-muted-foreground"}`} />
           </span>
           <span className="flex-1 text-left">Dark</span>
         </Button>

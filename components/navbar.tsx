@@ -42,7 +42,7 @@ export default function Navbar() {
             <span className="font-bold">Queue Hub.</span>
           </Link>
           {isGuest && (
-            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-foreground">
               Demo
             </span>
           )}
@@ -74,7 +74,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/sign-in"
-                className="inline-block rounded-md px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
+                className="inline-block rounded-md px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90"
               >
                 Sign In
               </Link>
@@ -165,7 +165,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/sign-in"
-                  className="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
+                  className="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90"
                   onClick={() => setDrawerOpen(false)}
                 >
                   <User className="h-5 w-5" />

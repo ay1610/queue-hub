@@ -1,0 +1,141 @@
+/* Watch list page, Cutting Bench world. Tokens come from app/globals.css (--bench-*). */
+
+.page {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --cell: clamp(9rem, 15vw, 14.5rem);
+  --perf: 1.75rem;
+  --sprocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Crect x='3' width='11' height='8' rx='2'/%3E%3C/svg%3E");
+  background: var(--bench-ground);
+  color: var(--bench-ink);
+  font-variation-settings: "wdth" 100;
+  padding-bottom: 3rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem var(--gutter) 1.25rem;
+}
+
+.heading {
+  margin: 0;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.count {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--bench-muted);
+}
+
+/* The rail: a film band with a sprocket row inside its top and bottom edges. */
+.rail {
+  position: relative;
+  background: var(--bench-rail);
+  padding: calc(var(--perf) + 0.75rem) var(--gutter);
+}
+
+.rail::before,
+.rail::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 0.5rem;
+  background: var(--bench-perf);
+  mask: var(--sprocket) repeat-x 0 0 / 1.375rem 0.5rem;
+  pointer-events: none;
+}
+
+.rail::before {
+  top: 0.625rem;
+}
+
+.rail::after {
+  bottom: 0.625rem;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+  gap: 1.75rem clamp(0.75rem, 1.4vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A section on the bench ground, above its own rail. */
+.section {
+  padding-top: 3rem;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+}
+
+.position {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.message {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--bench-ink);
+}
+
+.messageGround {
+  padding-inline: var(--gutter);
+  color: var(--bench-muted);
+}
+
+.link {
+  color: var(--bench-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.link:hover {
+  color: var(--bench-cobalt);
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 3px;
+}
+
+/* Loading: empty frame windows, flat. */
+.skeleton {
+  aspect-ratio: 2 / 3;
+  background: var(--bench-frame);
+  border: 3px solid var(--bench-frame-line);
+  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: pulse 1.2s steps(4, end) infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}

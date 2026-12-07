@@ -50,7 +50,7 @@ export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
           style={{ width: "1em", height: "1em" }}
           title={regionName}
         />
-        <b>{regionName}</b>
+        <b>{regionName}</b>{" "}
         (change region in settings)
       </p>
       <dl className={styles.groups}>

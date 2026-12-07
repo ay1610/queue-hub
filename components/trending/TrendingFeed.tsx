@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 
+import { RailGutter, RailPage, RailSection } from "@/components/rail/Rail";
 import { TitleCard } from "@/components/title-card/TitleCard";
 import { MediaHero } from "@/components/shared/MediaHero";
 import { getMediaTitle } from "@/lib/media-utils";
@@ -12,7 +13,7 @@ import type { MediaType } from "@/lib/tmdb/adapter";
 import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 import type { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
 import { CARD_ROW_GAP_DESKTOP, CARD_ROW_GAP_MOBILE, estimateCardBlockSize } from "@/lib/ui/layout";
-import { cn, getRandomItems } from "@/lib/utils";
+import { getRandomItems } from "@/lib/utils";
 
 import { TRENDING } from "./trending-config";
 import { TrendingSkeleton } from "./TrendingSkeleton";
@@ -57,7 +58,10 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
   const { data, error, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useInfiniteTrending(mediaType);
 
-  const items: Trending[] = useMemo(() => data?.pages.flatMap((page) => page.results) ?? [], [data]);
+  const items: Trending[] = useMemo(
+    () => data?.pages.flatMap((page) => page.results) ?? [],
+    [data]
+  );
 
   const titles: TitleRef[] = useMemo(
     () => items.map((item) => ({ id: item.id, mediaType })),
@@ -114,57 +118,57 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
   }
 
   return (
-    <>
+    <RailPage label={copy.heading}>
       {hero && (
-        <MediaHero
-          title={getMediaTitle(hero)}
-          overview={hero.overview}
-          backdropPath={hero.backdrop_path || ""}
-          detailsLink={`/${mediaType}/${hero.id}`}
-        />
-      )}
-      <section
-        className={cn("w-[85vw] px-2 sm:px-4 md:px-6 lg:px-8 mx-auto my-2 sm:my-6")}
-        aria-label={`${copy.heading} Section`}
-      >
-        <h2 className={cn("text-2xl font-bold text-center mb-2 sm:mb-4")}>{copy.heading}</h2>
-        <div
-          style={{
-            height: `${virtualizer.getTotalSize()}px`,
-            width: "100%",
-            position: "relative",
-          }}
-        >
-          {virtualItems.map((virtualItem) => {
-            const item = items[virtualItem.index];
-            return (
-              <div
-                key={virtualItem.key}
-                ref={virtualizer.measureElement}
-                data-index={virtualItem.index}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: `${(virtualItem.lane * 100) / cardsPerRow}%`,
-                  width: `${100 / cardsPerRow}%`,
-                  height: `${virtualItem.size}px`,
-                  transform: `translateY(${virtualItem.start}px)`,
-                  padding: isDesktop ? "0.5rem" : "0.25rem",
-                }}
-              >
-                <TitleCard
-                  title={item}
-                  mediaType={mediaType}
-                  enrichment={enrichment[titleKey({ id: item.id, mediaType })]}
-                />
-              </div>
-            );
-          })}
+        <div className="mb-8">
+          <MediaHero
+            title={getMediaTitle(hero)}
+            overview={hero.overview}
+            backdropPath={hero.backdrop_path || ""}
+            detailsLink={`/${mediaType}/${hero.id}`}
+          />
         </div>
-        {isFetchingNextPage && (
-          <div className="text-center col-span-full py-4">Loading more...</div>
-        )}
-      </section>
-    </>
+      )}
+      <RailSection id={`feed-${mediaType}`} title={copy.heading}>
+        <RailGutter>
+          <div
+            style={{
+              height: `${virtualizer.getTotalSize()}px`,
+              width: "100%",
+              position: "relative",
+            }}
+          >
+            {virtualItems.map((virtualItem) => {
+              const item = items[virtualItem.index];
+              return (
+                <div
+                  key={virtualItem.key}
+                  ref={virtualizer.measureElement}
+                  data-index={virtualItem.index}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: `${(virtualItem.lane * 100) / cardsPerRow}%`,
+                    width: `${100 / cardsPerRow}%`,
+                  height: `${virtualItem.size}px`,
+                    transform: `translateY(${virtualItem.start}px)`,
+                    padding: isDesktop ? "0.5rem" : "0.25rem",
+                  }}
+                >
+                  <TitleCard
+                    title={item}
+                    mediaType={mediaType}
+                    enrichment={enrichment[titleKey({ id: item.id, mediaType })]}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          {isFetchingNextPage && (
+            <div className="text-center col-span-full py-4">Loading more...</div>
+          )}
+        </RailGutter>
+      </RailSection>
+    </RailPage>
   );
 }

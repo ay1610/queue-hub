@@ -1,6 +1,5 @@
 import React from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 
 /**
  * TrendingSkeleton displays a loading skeleton for a trending feed (movies or TV shows).
@@ -24,32 +23,17 @@ export function TrendingSkeleton({ showHero = true }: { showHero?: boolean }) {
         </section>
       )}
 
-      {/* Grid section title skeleton */}
-      <div className="w-[85vw] mx-auto mb-6">
-        <Skeleton className="h-8 w-56 mx-auto" /> {/* Section title */}
-      </div>
-
-      {/* Grid of cards */}
-      <div className={cn("w-[85vw] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 justify-center")}>
-        {Array.from({ length: 8 }).map((_, index) => (
-          <div
-            key={index}
-            className={cn(
-              "bg-card rounded shadow p-2 flex flex-col items-center relative"
-            )}
-          >
-            <div className="relative w-full flex justify-center">
-              <Skeleton className="rounded mb-2 w-full aspect-[2/3]" /> {/* Poster */}
-              <div className="absolute bottom-2 left-2 z-10">
-                <Skeleton className="h-6 w-12 rounded-full" /> {/* Rating badge */}
-              </div>
+      <div className="mx-auto mt-8 px-[clamp(1.25rem,4vw,4rem)]">
+        <Skeleton className="mb-3 h-7 w-56" /> {/* Section title */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {Array.from({ length: 10 }).map((_, index) => (
+            <div key={index}>
+              <Skeleton className="aspect-[2/3] w-full" /> {/* Poster window */}
+              <Skeleton className="mt-2 h-3 w-1/3" /> {/* Edge print */}
+              <Skeleton className="mt-2 h-5 w-5/6" /> {/* Title */}
             </div>
-            <div className={cn("text-center mt-2 w-full")}>
-              <Skeleton className="h-10 w-5/6 mb-1 mx-auto" /> {/* Title */}
-              <Skeleton className="h-4 w-1/2 mx-auto" /> {/* Year */}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </>
   );

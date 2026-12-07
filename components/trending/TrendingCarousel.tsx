@@ -19,17 +19,17 @@ export function TrendingCarousel({
 }) {
   return (
     <Carousel
-      className="min-h-[660px] sm:min-h-[700px]"
       items={items}
       renderItem={({ title, enrichment }) => (
-        <TitleCard
-          key={title.id}
-          title={title}
-          mediaType={mediaType}
-          enrichment={enrichment}
-        />
+        <TitleCard key={title.id} title={title} mediaType={mediaType} enrichment={enrichment} />
       )}
-      slidesPerView={5}
+      // A fraction leaves the next frame partly in view, so the rail reads as scrollable.
+      slidesPerView={1.7}
+      breakpoints={{
+        "(min-width: 640px)": 3.3,
+        "(min-width: 1024px)": 4.3,
+        "(min-width: 1280px)": 5.3,
+      }}
       autoplay={true}
       pauseOnHover={true}
     />

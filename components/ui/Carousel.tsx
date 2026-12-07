@@ -6,7 +6,10 @@ import "keen-slider/keen-slider.min.css";
 interface CarouselProps<T> {
     items: T[];
     renderItem: (item: T, idx: number) => React.ReactNode;
+    /** Slides visible below the first breakpoint. Use a fraction to leave a partial slide showing. */
     slidesPerView?: number;
+    /** Wider windows, keyed by media query (for example "(min-width: 640px)"). */
+    breakpoints?: Record<string, number>;
     autoplay?: boolean;
     pauseOnHover?: boolean;
     className?: string;
@@ -16,6 +19,7 @@ export function Carousel<T>({
     items,
     renderItem,
     slidesPerView = 5,
+    breakpoints = {},
     autoplay = true,
     pauseOnHover = true,
     className = "",
@@ -24,6 +28,12 @@ export function Carousel<T>({
     const [sliderRef, instanceRef] = useKeenSlider(
         {
             slides: { perView: slidesPerView, spacing: 16 },
+            breakpoints: Object.fromEntries(
+                Object.entries(breakpoints).map(([query, perView]) => [
+                    query,
+                    { slides: { perView, spacing: 16 } },
+                ])
+            ),
             loop: true,
             drag: true,
         },
@@ -35,6 +45,7 @@ export function Carousel<T>({
     React.useEffect(() => {
         // Only run this effect if autoplay is enabled and slider is initialized
         if (!autoplay || !instanceRef.current) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         let timeout: NodeJS.Timeout;
         let mouseOver = false;
@@ -51,26 +62,22 @@ export function Carousel<T>({
             if (mouseOver && pauseOnHover) return;
 
             timeout = setTimeout(() => {
-                console.log("Advancing to next slide");
                 slider.next();
             }, 2500);
         }
 
         // Handlers for slider events
         function handleMouseEnter() {
-            console.log("Mouse entered - pausing");
             mouseOver = true;
             clearNextTimeout();
         }
 
         function handleMouseLeave() {
-            console.log("Mouse left - resuming");
             mouseOver = false;
             nextTimeout();
         }
 
         // Initialize autoplay
-        console.log("Setting up autoplay");
         slider.on("created", nextTimeout);
         slider.on("dragStarted", clearNextTimeout);
         slider.on("animationEnded", nextTimeout);
@@ -88,7 +95,6 @@ export function Carousel<T>({
 
         // Cleanup function
         return () => {
-            console.log("Cleaning up autoplay");
             clearNextTimeout();
             if (sliderElement) {
                 sliderElement.removeEventListener("mouseenter", handleMouseEnter);

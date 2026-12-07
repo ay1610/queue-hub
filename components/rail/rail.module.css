@@ -1,0 +1,129 @@
+/* Rail pieces for list screens, Cutting Bench world. Tokens come from app/globals.css (--bench-*).
+   The front door's hero rail (components/front-door/bench.module.css) is the reference. */
+
+.root,
+.section {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --perf: 1.75rem;
+  /* one sprocket tile: a near-square hole with 2px corners on a regular pitch */
+  --sprocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Crect x='3' width='11' height='8' rx='2'/%3E%3C/svg%3E");
+}
+
+.root {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) 2rem;
+}
+
+.gutter {
+  padding-inline: var(--gutter);
+}
+
+.pageHead {
+  padding: 0 var(--gutter) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--bench-ink);
+}
+
+.pageNote {
+  margin: 0.75rem 0 0;
+  max-width: 52ch;
+  color: var(--bench-muted);
+}
+
+.section + .section {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* The label line above a rail: a condensed-caps title and, optionally, one link. */
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--gutter) 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 72;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bench-ink);
+}
+
+.more {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--bench-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.more:hover {
+  color: var(--bench-cobalt);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 3px;
+}
+
+/* The film band frames sit on, with a sprocket row along each edge. */
+.band {
+  position: relative;
+  background: var(--bench-rail);
+  padding: var(--perf) var(--gutter);
+}
+
+.band::before,
+.band::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 0.5rem;
+  background: var(--bench-perf);
+  mask: var(--sprocket) repeat-x 0 0 / 1.375rem 0.5rem;
+  pointer-events: none;
+}
+
+.band::before {
+  top: 0.625rem;
+}
+
+.band::after {
+  bottom: 0.625rem;
+}
+
+.band :focus-visible {
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 3px;
+}
+
+/* Loading frames: the same punched window as the poster frame, empty. */
+.ghostRow {
+  display: flex;
+  gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  overflow: hidden;
+}
+
+.ghost {
+  flex: 0 0 clamp(8.25rem, 13vw, 14.5rem);
+  aspect-ratio: 2 / 3;
+  background: var(--bench-frame);
+  border: 3px solid var(--bench-frame-line);
+  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
+}

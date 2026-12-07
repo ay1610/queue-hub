@@ -39,7 +39,7 @@ export function MediaTrailerDialog({ trailer }: MediaTrailerDialogProps) {
           <DialogTitle>Trailer</DialogTitle>
         </VisuallyHidden>
         <div className="flex items-center justify-end px-6 pt-6 pb-2">
-          <DialogClose className="text-white hover:text-gray-300 focus:outline-none text-2xl px-2">
+          <DialogClose className="text-white hover:text-muted-foreground focus:outline-none text-2xl px-2">
             ×
           </DialogClose>
         </div>

@@ -100,7 +100,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
   if (error) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="text-lg text-red-500">Failed to load trending {copy.plural}</div>
+        <div className="text-lg text-destructive">Failed to load trending {copy.plural}</div>
       </div>
     );
   }

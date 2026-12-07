@@ -71,9 +71,9 @@ export function RecommendDialog({
                     disabled={isLoading}
                   />
                   {fieldState.error && (
-                    <div className="text-xs text-red-500 mt-1">{fieldState.error.message}</div>
+                    <div className="text-xs text-destructive mt-1">{fieldState.error.message}</div>
                   )}
-                  {error && <div className="text-xs text-red-500 mt-1">Error loading users</div>}
+                  {error && <div className="text-xs text-destructive mt-1">Error loading users</div>}
                 </>
               )}
             />
@@ -94,7 +94,7 @@ export function RecommendDialog({
                     rows={3}
                   />
                   {fieldState.error && (
-                    <div className="text-xs text-red-500 mt-1">{fieldState.error.message}</div>
+                    <div className="text-xs text-destructive mt-1">{fieldState.error.message}</div>
                   )}
                 </>
               )}

@@ -18,12 +18,12 @@ const RATING_THRESHOLDS = {
 
 const getRatingColor = (rating: number) => {
   if (rating >= RATING_THRESHOLDS.high) {
-    return "text-green-500";
+    return "text-primary";
   }
   if (rating >= RATING_THRESHOLDS.medium) {
-    return "text-yellow-500";
+    return "text-muted-foreground";
   }
-  return "text-red-500";
+  return "text-destructive";
 };
 
 export function CircularRating({ rating, source, className, size = "default", showLabel = true }: CircularRatingProps) {
@@ -40,7 +40,7 @@ export function CircularRating({ rating, source, className, size = "default", sh
       <div className={cn("relative", wrapperSize)}>
         <svg className="h-full w-full" viewBox={`0 0 ${box} ${box}`}>
           <circle
-            className="text-gray-200 dark:text-gray-700"
+            className="text-border"
             strokeWidth={strokeWidth}
             stroke="currentColor"
             fill="transparent"
@@ -69,7 +69,7 @@ export function CircularRating({ rating, source, className, size = "default", sh
         </div>
       </div>
       {showLabel && source && (
-        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+        <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
           {source}
         </div>
       )}

@@ -32,11 +32,11 @@ export const RecommendationBubble: React.FC<RecommendationBubbleProps> = ({
             alt={`${fromUsername}'s avatar`}
             width={24}
             height={24}
-            className="rounded-full border border-gray-300 dark:border-zinc-700"
+            className="rounded-full border border-border"
           />
         ) : (
           <span
-            className="rounded-full w-6 h-6 flex items-center justify-center bg-gray-200 text-xs font-bold text-gray-600 border border-gray-300 dark:border-zinc-700"
+            className="rounded-full w-6 h-6 flex items-center justify-center bg-muted text-xs font-bold text-muted-foreground border border-border"
             aria-label="User initials"
           >
             {getInitials(fromUsername)}

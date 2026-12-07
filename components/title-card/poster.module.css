@@ -65,6 +65,11 @@
   position: relative;
 }
 
+/* Inside the frame's box, so the tape never covers what sits above the card. */
+.frame .tape {
+  top: 0.5rem;
+}
+
 .edgeRow {
   display: flex;
   flex-wrap: wrap;
@@ -72,6 +77,9 @@
   justify-content: space-between;
   gap: 0 0.75rem;
   margin-top: 0.5rem;
+  /* Always one line tall, so a Title with no rating still lines up with its neighbours. */
+  line-height: 1.5;
+  min-height: 1.125rem;
 }
 
 .edgeSource {

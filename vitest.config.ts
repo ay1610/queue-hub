@@ -7,7 +7,8 @@ export default defineConfig({
       "@": resolve(__dirname, "./"),
     },
   },
-  // Tailwind's PostCSS plugin is for Next's build; tests only need CSS module class names.
+  // CSS Modules are imported by components under test. Inline PostCSS keeps Vitest off postcss.config.mjs,
+  // whose string-form Tailwind plugin only Next's own loader understands.
   css: { postcss: { plugins: [] } },
   test: {
     environment: "jsdom",

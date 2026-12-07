@@ -13,8 +13,15 @@ Object.defineProperty(window, "matchMedia", {
   })),
 });
 
+// jsdom has no pointer capture, which the vaul drawer calls on pointer down.
+Object.assign(Element.prototype, {
+  setPointerCapture: vi.fn(),
+  releasePointerCapture: vi.fn(),
+  hasPointerCapture: vi.fn(() => false),
+});
+
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import Navbar from "../navbar";
 import { ThemeProvider } from "next-themes";
 import userEvent from "@testing-library/user-event";
@@ -22,6 +29,7 @@ import userEvent from "@testing-library/user-event";
 // Mock next/navigation for redirect and router used by SearchBar
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
+  usePathname: () => "/watch-list",
   useRouter: () => ({
     push: vi.fn(),
     replace: vi.fn(),
@@ -58,14 +66,47 @@ describe("Navbar", () => {
     useSession.mockReturnValue(signedOut);
   });
 
-  it("renders the brand name", () => {
+  it("links the wordmark home and the primary nav to the three lists", () => {
     renderNavbar();
-    expect(screen.getByText(/Queue Hub\./i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /queue hub home/i })).toHaveAttribute("href", "/");
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "/trending/movies",
+      "/trending/tv-server",
+      "/watch-list",
+    ]);
+    expect(within(nav).getByRole("link", { name: "Watch List" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Trending TV" })).not.toHaveAttribute("aria-current");
   });
 
-  it("shows sign in button when not authenticated", () => {
+  it("offers a labelled search field", () => {
     renderNavbar();
-    expect(screen.getByText(/Sign In/i)).toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: /search movies and tv/i })).toBeInTheDocument();
+  });
+
+  it("shows sign in link when not authenticated", () => {
+    renderNavbar();
+    expect(screen.getAllByRole("link", { name: /sign in/i })[0]).toHaveAttribute("href", "/sign-in");
+  });
+
+  it("opens the mobile menu as a named dialog and the close button collapses it", async () => {
+    renderNavbar();
+    const open = screen.getByRole("button", { name: /open menu/i });
+    await userEvent.click(open);
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    expect(within(dialog).getByRole("link", { name: "Trending Movies" })).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole("button", { name: /close menu/i }));
+    await waitFor(() => expect(open).toHaveAttribute("aria-expanded", "false"));
+  });
+
+  it("collapses the mobile menu on Escape", async () => {
+    renderNavbar();
+    const open = screen.getByRole("button", { name: /open menu/i });
+    await userEvent.click(open);
+    expect(open).toHaveAttribute("aria-expanded", "true");
+    await screen.findByRole("dialog", { name: "Menu" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(open).toHaveAttribute("aria-expanded", "false"));
   });
 
   it("shows a Demo badge and a sign-up link for a Guest, and neither for a Member", () => {
@@ -95,7 +136,7 @@ describe("Navbar", () => {
       </ThemeProvider>
     );
     expect(screen.getByLabelText(/open profile/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Sign In/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /sign in/i })).not.toBeInTheDocument();
   });
 
   it("shows popover and calls sign out", async () => {

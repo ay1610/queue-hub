@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import Link from "next/link";
 import { z } from "zod";
 import { useTryDemo } from "@/lib/hooks/useTryDemo";
@@ -17,12 +16,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { signInFormSchema } from "@/lib/auth-schema";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import auth from "../auth.module.css";
+import primary from "@/components/bench/bench-primary.module.css";
 import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
 export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
@@ -71,32 +71,42 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
   const busy = demoPending || form.formState.isSubmitting || !turnstile.ready;
 
   return (
-    <Card className={cn("w-full max-w-md mx-auto")}>
-      <CardHeader>
-        <h1 className="font-semibold" data-slot="card-title">
-          Sign In
-        </h1>
-        <CardDescription>Welcome back! Please Sign in to continue</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <Button className="w-full" type="button" onClick={onTryDemo} disabled={busy}>
-          Try the demo
-        </Button>
-        <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-hidden>
-          <span className="h-px flex-1 bg-border" />
+    <div className={auth.stage}>
+      <div className={auth.panel}>
+        <div>
+          <h1 className={auth.heading}>Sign in</h1>
+          <p className={auth.lede}>Pick up your queue where you left it.</p>
+        </div>
+        <button
+          type="button"
+          onClick={onTryDemo}
+          disabled={busy}
+          aria-busy={demoPending}
+          className={cn(primary.primary, auth.wide)}
+        >
+          {demoPending ? "Setting up your bench…" : "Try the demo"}
+        </button>
+        <p className={auth.note}>
+          No account needed. Your demo starts with a few titles already in the queue.
+        </p>
+        <div className={auth.divider} aria-hidden>
           or sign in with email
-          <span className="h-px flex-1 bg-border" />
         </div>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className={auth.form}>
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className={auth.label}>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="john@mail.com" autoComplete="email" {...field} />
+                    <Input
+                      className={auth.input}
+                      placeholder="john@mail.com"
+                      autoComplete="email"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -107,9 +117,10 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel className={auth.label}>Password</FormLabel>
                   <FormControl>
                     <Input
+                      className={auth.input}
                       type="password"
                       placeholder="Enter your password"
                       autoComplete="current-password"
@@ -120,23 +131,18 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
                 </FormItem>
               )}
             />
-            <Button className="w-full" variant="outline" type="submit" disabled={busy}>
-              Sign In
-            </Button>
+            <button className={auth.secondary} type="submit" disabled={busy}>
+              Sign in
+            </button>
           </form>
         </Form>
         <TurnstileWidget {...turnstile.widgetProps} />
-      </CardContent>
-      {signUpEnabled && (
-        <CardFooter className={cn("flex justify-center")}>
-          <p className={cn("text-sm text-muted-foreground")}>
-            Don&apos;t have an account yet?{" "}
-            <Link href="/sign-up" className={cn("text-primary hover:underline")}>
-              Sign up
-            </Link>
+        {signUpEnabled && (
+          <p className={auth.switch}>
+            No account yet? <Link href="/sign-up">Sign up</Link>
           </p>
-        </CardFooter>
-      )}
-    </Card>
+        )}
+      </div>
+    </div>
   );
 }

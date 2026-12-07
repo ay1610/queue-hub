@@ -1,13 +1,5 @@
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import Link from "next/link";
 import { z } from "zod";
 import { Avatar, Style } from "@dicebear/core";
@@ -22,13 +14,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formSchema } from "@/lib/auth-schema";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import auth from "../auth.module.css";
+import primary from "@/components/bench/bench-primary.module.css";
 import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
 function Page() {
@@ -78,24 +71,28 @@ function Page() {
   }
 
   return (
-    <Card className={cn("w-full max-w-md mx-auto")}>
-      <CardHeader>
-        <CardTitle>Sign Up</CardTitle>
-        <CardDescription>Create a new account to get personalized recommendations</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className={auth.stage}>
+      <div className={auth.panel}>
+        <div>
+          <h1 className={auth.heading}>Sign up</h1>
+          <p className={auth.lede}>Create an account to keep your queue and get recommendations.</p>
+        </div>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className={auth.form}>
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel className={auth.label}>Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="john doe" autoComplete="name" {...field} />
+                    <Input
+                      className={auth.input}
+                      placeholder="john doe"
+                      autoComplete="name"
+                      {...field}
+                    />
                   </FormControl>
-
                   <FormMessage />
                 </FormItem>
               )}
@@ -105,11 +102,15 @@ function Page() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className={auth.label}>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="john@mail.com" autoComplete="email" {...field} />
+                    <Input
+                      className={auth.input}
+                      placeholder="john@mail.com"
+                      autoComplete="email"
+                      {...field}
+                    />
                   </FormControl>
-
                   <FormMessage />
                 </FormItem>
               )}
@@ -119,11 +120,16 @@ function Page() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel className={auth.label}>Password</FormLabel>
                   <FormControl>
-                    <Input type="password" autoComplete="new-password" placeholder="Enter your password" {...field} />
+                    <Input
+                      className={auth.input}
+                      type="password"
+                      placeholder="Enter your password"
+                      autoComplete="new-password"
+                      {...field}
+                    />
                   </FormControl>
-
                   <FormMessage />
                 </FormItem>
               )}
@@ -133,35 +139,35 @@ function Page() {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel className={auth.label}>Confirm password</FormLabel>
                   <FormControl>
-                    <Input type="password" autoComplete="new-password" placeholder="Confirm your password" {...field} />
+                    <Input
+                      className={auth.input}
+                      type="password"
+                      placeholder="Confirm your password"
+                      autoComplete="new-password"
+                      {...field}
+                    />
                   </FormControl>
-
                   <FormMessage />
                 </FormItem>
               )}
             />
             <TurnstileWidget {...turnstile.widgetProps} />
-            <Button
-              className="w-full"
+            <button
+              className={cn(primary.primary, auth.wide)}
               type="submit"
               disabled={form.formState.isSubmitting || !turnstile.ready}
             >
-              {form.formState.isSubmitting ? "Creating account..." : "Submit"}
-            </Button>
+              {form.formState.isSubmitting ? "Creating account…" : "Create account"}
+            </button>
           </form>
         </Form>
-      </CardContent>
-      <CardFooter className={cn("flex justify-center")}>
-        <p className={cn("text-sm text-muted-foreground")}>
-          Already have an account?{" "}
-          <Link href="/sign-in" className={cn("text-primary hover:underline")}>
-            Sign in
-          </Link>
+        <p className={auth.switch}>
+          Already have an account? <Link href="/sign-in">Sign in</Link>
         </p>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }
 

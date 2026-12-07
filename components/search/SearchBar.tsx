@@ -1,11 +1,12 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import styles from "@/components/chrome/chrome.module.css";
 
 /**
  * SearchBar component for searching movies or TV shows.
  */
-export function SearchBar() {
+export function SearchBar({ className }: { className?: string }) {
   const [query, setQuery] = useState("");
   const router = useRouter();
 
@@ -16,14 +17,16 @@ export function SearchBar() {
   };
 
   return (
-    <div className="flex items-center space-x-2">
+    <div role="search" className={className}>
       <input
-        type="text"
+        type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={handleSearch}
         placeholder="Search..."
-        className="px-4 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+        aria-label="Search movies and TV"
+        enterKeyHint="search"
+        className={styles.field}
       />
     </div>
   );

@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useMemo } from "react";
+import Link from "next/link";
 import { TitleCard } from "../title-card/TitleCard";
 import type { MediaDetails } from "@/lib/types/tmdb";
 import type { WatchLaterItem } from "@/lib/types/watch-later";
 import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
 import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
+import { cn } from "@/lib/utils";
+import poster from "../title-card/poster.module.css";
+import styles from "./watch-list.module.css";
 
 export interface WatchLaterListProps {
   isLoading: boolean;
@@ -14,6 +18,7 @@ export interface WatchLaterListProps {
   details: Array<{ data?: MediaDetails } | undefined>;
 }
 
+/** The saved Titles on a rail, newest first, each numbered on the edge. */
 export const WatchLaterList: React.FC<WatchLaterListProps> = ({
   isLoading,
   error,
@@ -27,48 +32,57 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
   const { data: enrichment } = useTitleEnrichment(titles);
 
   if (isLoading) {
-    // Show 8 skeleton cards for loading state
     return (
-      <div className="grid grid-cols-2 md:[grid-template-columns:repeat(auto-fit,minmax(208px,1fr))] gap-4 justify-center">
-        {Array.from({ length: 8 }).map((_, idx) => (
-          <div key={idx} className="animate-pulse p-1 w-full max-w-[208px] h-[500px] mx-auto">
-            <div className="relative w-full aspect-[2/3] mb-2">
-              <div className="absolute left-1 top-1 h-8 w-8 rounded-full bg-border/80" />
-              <div className="absolute right-1 top-1 h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-border/70 border border-white/20" />
-              <div className="w-full h-full rounded-lg bg-muted" />
-            </div>
-            <div className="h-3 bg-border rounded mb-1 w-full" />
-            <div className="h-2.5 bg-muted rounded mb-2 w-2/3" />
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted h-5 w-16 mb-2" />
-            <div className="flex items-center justify-center mt-2">
-              <div className="h-8 w-8 rounded-md bg-muted" />
-            </div>
-          </div>
-        ))}
+      <div className={styles.rail} aria-busy="true">
+        <ul className={styles.strip} aria-label="Loading watch list">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <li key={idx} className={styles.skeleton} />
+          ))}
+        </ul>
       </div>
     );
   }
-  if (error) return <p>Error loading watch list</p>;
-  if (!data || data.length === 0) return <p>Your watch list is empty</p>;
+  if (error) {
+    return (
+      <div className={styles.rail}>
+        <p className={styles.message}>Your watch list did not load. Reload the page to try again.</p>
+      </div>
+    );
+  }
+  if (!data || data.length === 0) {
+    return (
+      <div className={styles.rail}>
+        <p className={styles.message}>
+          Your watch list is empty. Add a Title from{" "}
+          <Link href="/home" className={styles.link}>
+            Home
+          </Link>{" "}
+          and it is taped here.
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <>
-      <p>Found {data.length} items in your watch list</p>
-      <div className="grid grid-cols-2 md:[grid-template-columns:repeat(auto-fit,minmax(208px,1fr))] gap-4 justify-center">
+    <div className={styles.rail}>
+      <ul className={styles.strip}>
         {data.map((item, index) => {
           const detailsObj = details[index];
           if (!detailsObj?.data) return null;
           return (
-            <div key={`${item.mediaType}-${item.mediaId}`}>
+            <li key={`${item.mediaType}-${item.mediaId}`} className={styles.cell}>
+              <span className={cn(poster.edgePrint, styles.position)} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <TitleCard
                 title={detailsObj.data}
                 mediaType={item.mediaType}
                 enrichment={enrichment[titleKey({ id: item.mediaId, mediaType: item.mediaType })]}
               />
-            </div>
+            </li>
           );
         })}
-      </div>
-    </>
+      </ul>
+    </div>
   );
 };

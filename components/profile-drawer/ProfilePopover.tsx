@@ -1,8 +1,9 @@
 "use client";
 import * as React from "react";
-import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
+import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import styles from "@/components/chrome/chrome.module.css";
 
 export function ProfilePopover({
   user,
@@ -14,24 +15,30 @@ export function ProfilePopover({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open profile">
-          <Avatar src={user.image} alt={user.name} fallback={user.name?.[0] || "U"} />
-        </Button>
+        <button type="button" className={styles.iconButton} aria-label="Open profile">
+          <Avatar
+            src={user.image}
+            alt={user.name}
+            fallback={user.name?.[0]?.toUpperCase() || "U"}
+            className="h-8 w-8 rounded-none bg-bench-ink font-extrabold text-bench-ground"
+          />
+        </button>
       </PopoverTrigger>
-      <PopoverContent className="w-72 p-4 flex flex-col items-center gap-3 rounded-xl border bg-card shadow-xl">
-        <Avatar
-          src={user.image}
-          alt={user.name}
-          fallback={user.name?.[0] || "U"}
-          className="h-14 w-14 text-muted-foreground mb-2"
-        />
-        <div className="font-semibold text-lg">{user.name}</div>
-        <div className="text-sm text-muted-foreground mb-2">{user.email}</div>
-
-        <Button variant="destructive" onClick={onSignOut} className="w-full mt-2">
-          Sign Out
-        </Button>
-      </PopoverContent>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          align="end"
+          sideOffset={8}
+          className={`${styles.scope} ${styles.popover} flex w-72 flex-col gap-3`}
+        >
+          <div className="min-w-0">
+            <div className="truncate text-lg font-semibold">{user.name}</div>
+            <div className="truncate text-sm text-bench-muted">{user.email}</div>
+          </div>
+          <button type="button" onClick={onSignOut} className={`${styles.ghost} w-full`}>
+            Sign Out
+          </button>
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
     </Popover>
   );
 }

@@ -1,0 +1,56 @@
+/* The Cutting Bench primary action. Shared by the front door and the auth pages. */
+
+/* Primary action: a flat cobalt leader with sprocket holes punched at each end. */
+.primary {
+  --hole: var(--bench-ground);
+  position: relative;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  padding: 1.05rem 2.6rem;
+  background: var(--bench-cobalt);
+  color: var(--bench-on-cobalt);
+  font-family: inherit;
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transition: background-color 160ms var(--ease-gate, ease-out);
+}
+
+.primary::before,
+.primary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 1.375rem;
+  margin-top: -0.6875rem;
+  background:
+    linear-gradient(var(--hole), var(--hole)) top / 100% 0.5rem no-repeat,
+    linear-gradient(var(--hole), var(--hole)) bottom / 100% 0.5rem no-repeat;
+  border-radius: 2px;
+}
+
+.primary::before {
+  left: 0.875rem;
+}
+
+.primary::after {
+  right: 0.875rem;
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--bench-cobalt) 82%, var(--bench-ink));
+}
+
+.primary:active:not(:disabled) {
+  background: color-mix(in oklab, var(--bench-cobalt) 70%, var(--bench-ink));
+}
+
+.primary:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}

@@ -1,0 +1,283 @@
+/* App chrome in the Cutting Bench world. Colours come from the --bench-* tokens in app/globals.css. */
+
+/* Scope for anything the chrome draws, including portaled content (drawer, popover, menus). */
+.scope {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  color: var(--bench-ink);
+  --ease: var(--ease-gate, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.scope :focus-visible,
+.scope:focus-visible {
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 3px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wordmark svg {
+  width: 1.75rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.wordmarkText {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Condensed caps label: nav links, secondary actions. */
+.label {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--bench-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms var(--ease);
+}
+
+.label:hover {
+  color: var(--bench-cobalt);
+}
+
+.label[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+  text-decoration-color: var(--bench-cobalt);
+}
+
+.labelSm {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bench-muted);
+}
+
+/* Tape mark: the Demo Guest state, laid on the wordmark. */
+.tape {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 0.3rem 0.55rem 0.3rem 0.6rem;
+  background: var(--bench-cobalt);
+  color: var(--bench-on-cobalt);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+/* Primary action: a square cobalt strip. */
+.button {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  background: var(--bench-cobalt);
+  color: var(--bench-on-cobalt);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.button:hover {
+  background: color-mix(in oklab, var(--bench-cobalt) 82%, var(--bench-ink));
+}
+
+.button:active {
+  background: color-mix(in oklab, var(--bench-cobalt) 70%, var(--bench-ink));
+}
+
+/* Square outline button for secondary actions (sign out). */
+.ghost {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--bench-ink);
+  background: transparent;
+  color: var(--bench-ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.ghost:hover {
+  color: var(--bench-cobalt);
+  border-color: var(--bench-cobalt);
+}
+
+/* Square icon button (settings, profile, menu). */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--bench-ink);
+  cursor: pointer;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.iconButton:hover,
+.iconButton[data-state="open"] {
+  background: var(--bench-rail);
+  color: var(--bench-cobalt);
+}
+
+.field {
+  height: 2.5rem;
+  width: 100%;
+  padding: 0 0.75rem;
+  border: 1px solid var(--bench-frame);
+  background: var(--bench-ground);
+  color: var(--bench-ink);
+  font-size: 1rem;
+}
+
+.field::placeholder {
+  color: var(--bench-muted);
+}
+
+.field:focus {
+  border-color: var(--bench-cobalt);
+}
+
+/* Drawer: a ground panel with a frame line, sliding in from the right. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(7 8 11 / 0.55);
+  z-index: var(--z-drawer-overlay, 100);
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 22rem);
+  z-index: var(--z-drawer-content, 101);
+  display: flex;
+  flex-direction: column;
+  background: var(--bench-ground);
+  border-left: 3px solid var(--bench-frame-line);
+  padding: 1rem 1.25rem 1.5rem;
+  outline: none;
+}
+
+.panelTitle {
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--bench-frame);
+  font-size: 1.0625rem;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--bench-ground);
+  border-top: 3px solid var(--bench-frame-line);
+  padding: 1.5rem 1.25rem 2rem;
+  outline: none;
+}
+
+/* Theme choices: one row each, the active one marked with a cobalt outline. */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--bench-ink);
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--bench-rail);
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--bench-cobalt);
+}
+
+.popover {
+  background: var(--bench-ground);
+  border: 3px solid var(--bench-frame-line);
+  color: var(--bench-ink);
+  padding: 1rem;
+  z-index: 50;
+}
+
+.footer {
+  border-top: 1px solid var(--bench-frame);
+  background: var(--bench-ground);
+  color: var(--bench-muted);
+  padding: 1.25rem var(--gutter, clamp(1.25rem, 4vw, 4rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .button,
+  .ghost,
+  .iconButton {
+    transition: none;
+  }
+}

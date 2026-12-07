@@ -30,7 +30,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <body className="min-h-screen">
-        <HolyLoader color="var(--bench-cobalt)" height="4px" speed={250} showSpinner />
+        <HolyLoader color="var(--bench-cobalt)" height="3px" speed={250} showSpinner={false} />
         <Providers>
           <ReactQueryDevtools initialIsOpen={false} />
           {children}

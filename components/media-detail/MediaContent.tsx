@@ -12,16 +12,16 @@ export function MediaContent({ detail }: MediaContentProps) {
     const { id, mediaType, title, tagline, overview, genres, trailer, runtime, rating } = detail;
     return (
         <div className="flex-grow">
-            <div className="bg-black/60 dark:bg-zinc-900/70 rounded-lg shadow-lg p-4 md:p-6">
+            <div className="bg-black/60 rounded-lg shadow-lg p-4 md:p-6">
                 {/* Title & Basic Info */}
                 <div className="mb-4">
                     <h1 className="text-3xl sm:text-4xl font-bold text-white drop-shadow">{title}</h1>
-                    {tagline && <p className="mt-1 italic text-base sm:text-lg text-gray-200">{tagline}</p>}
+                    {tagline && <p className="mt-1 italic text-base sm:text-lg text-muted-foreground">{tagline}</p>}
                     <div className="mt-2 flex items-center gap-2 flex-wrap">
                         {rating && (
                             <MediaRatingBadge voteAverage={rating.averageRating} votes={rating.numVotes ?? undefined} />
                         )}
-                        <span className="text-sm text-gray-300">Runtime: {runtime}</span>
+                        <span className="text-sm text-muted-foreground">Runtime: {runtime}</span>
                     </div>
                 </div>
 
@@ -31,7 +31,7 @@ export function MediaContent({ detail }: MediaContentProps) {
                         {genres.map((genre) => (
                             <span
                                 key={genre.id}
-                                className="bg-white/80 dark:bg-zinc-800/80 text-gray-900 dark:text-gray-100 px-2 py-0.5 rounded-full text-xs font-medium"
+                                className="bg-card/80 text-foreground px-2 py-0.5 rounded-full text-xs font-medium"
                             >
                                 {genre.name}
                             </span>
@@ -59,7 +59,7 @@ export function MediaContent({ detail }: MediaContentProps) {
 
                 {/* Overview */}
                 {overview && (
-                    <p className="text-sm sm:text-base leading-relaxed text-gray-100 dark:text-gray-300">
+                    <p className="text-sm sm:text-base leading-relaxed text-white/90">
                         {overview}
                     </p>
                 )}

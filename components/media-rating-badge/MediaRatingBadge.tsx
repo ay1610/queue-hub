@@ -24,21 +24,21 @@ export interface MediaRatingBadgeProps {
  * Returns the appropriate color classes for the badge based on the rating value.
  */
 export function getRatingClasses(rating: number) {
-  if (rating < 4) return { ratingColor: "bg-red-600", textColor: "text-white" };
-  if (rating < 7) return { ratingColor: "bg-yellow-400", textColor: "text-black" };
-  return { ratingColor: "bg-green-600", textColor: "text-white" };
+  if (rating < 4) return { ratingColor: "bg-destructive", textColor: "text-white" };
+  if (rating < 7) return { ratingColor: "bg-muted-foreground", textColor: "text-background" };
+  return { ratingColor: "bg-primary", textColor: "text-primary-foreground" };
 }
 
 // Helper to get size classes
 // Removed unused sizeMap
 
 const getGradient = (rating: number) => {
-  if (rating >= 9) return "bg-gradient-to-r from-emerald-400 to-emerald-700"; // Excellent
-  if (rating >= 8) return "bg-gradient-to-r from-lime-300 to-lime-600"; // Very Good
-  if (rating >= 7) return "bg-gradient-to-r from-yellow-300 to-amber-500"; // Good
-  if (rating >= 5) return "bg-gradient-to-r from-orange-400 to-orange-700"; // Average
-  if (rating > 0) return "bg-gradient-to-r from-red-400 to-red-700"; // Poor
-  return "bg-gradient-to-r from-gray-300 to-gray-500"; // No rating
+  if (rating >= 9) return "bg-primary"; // Excellent
+  if (rating >= 8) return "bg-primary"; // Very Good
+  if (rating >= 7) return "bg-primary"; // Good
+  if (rating >= 5) return "bg-muted-foreground"; // Average
+  if (rating > 0) return "bg-destructive"; // Poor
+  return "bg-muted-foreground"; // No rating
 };
 
 /**

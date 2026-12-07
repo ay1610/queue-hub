@@ -24,9 +24,9 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
     case "loading":
       return <div className="flex items-center justify-center h-64">Loading...</div>;
     case "not-found":
-      return <div className="text-gray-500 text-center py-8">{NOT_FOUND_TEXT[mediaType]}</div>;
+      return <div className="text-muted-foreground text-center py-8">{NOT_FOUND_TEXT[mediaType]}</div>;
     case "error":
-      return <div className="text-red-500 text-center py-8">Error: {state.message}</div>;
+      return <div className="text-destructive text-center py-8">Error: {state.message}</div>;
   }
 
   const { detail } = state;
@@ -48,8 +48,8 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
 
       {/* Where to Watch Section - Moved below the main content */}
       <div className="mt-8 sm:mt-12 pb-8 max-w-5xl mx-auto px-4">
-        <h2 className="text-2xl font-semibold mb-4 text-zinc-800 dark:text-gray-100">Where to Watch</h2>
-        <div className="bg-white/90 dark:bg-zinc-900/90 rounded-lg shadow-lg p-4 sm:p-6">
+        <h2 className="text-2xl font-semibold mb-4 text-foreground">Where to Watch</h2>
+        <div className="bg-card/90 rounded-lg shadow-lg p-4 sm:p-6">
           <MediaWhereToWatch providers={detail.providers} />
         </div>
       </div>

@@ -45,15 +45,15 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
         {Array.from({ length: 6 }).map((_, idx) => (
           <div key={idx} className="animate-pulse p-1 w-full max-w-[208px] h-[500px] mx-auto">
             <div className="relative w-full aspect-[2/3] mb-2">
-              <div className="absolute left-1 top-1 h-8 w-8 rounded-full bg-gray-300/80 dark:bg-zinc-700/80" />
-              <div className="absolute right-1 top-1 h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-gray-300/70 dark:bg-zinc-700/70 border border-white/20" />
-              <div className="w-full h-full rounded-lg bg-gray-200 dark:bg-zinc-800" />
+              <div className="absolute left-1 top-1 h-8 w-8 rounded-full bg-border/80" />
+              <div className="absolute right-1 top-1 h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-border/70 border border-white/20" />
+              <div className="w-full h-full rounded-lg bg-muted" />
             </div>
-            <div className="h-3 bg-gray-300 dark:bg-zinc-700 rounded mb-1 w-full" />
-            <div className="h-2.5 bg-gray-200 dark:bg-zinc-800 rounded mb-2 w-2/3" />
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-200 dark:bg-zinc-800 h-5 w-16 mb-2" />
+            <div className="h-3 bg-border rounded mb-1 w-full" />
+            <div className="h-2.5 bg-muted rounded mb-2 w-2/3" />
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted h-5 w-16 mb-2" />
             <div className="flex items-center justify-center mt-2">
-              <div className="h-8 w-8 rounded-md bg-gray-200 dark:bg-zinc-800" />
+              <div className="h-8 w-8 rounded-md bg-muted" />
             </div>
           </div>
         ))}

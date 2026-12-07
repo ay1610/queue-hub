@@ -14,7 +14,7 @@ export function SearchResultSkeleton() {
           key={index}
           // Matched classNames from MediaCard
           className={cn(
-            "bg-white dark:bg-zinc-900 rounded shadow p-2 flex flex-col items-center relative"
+            "bg-card rounded shadow p-2 flex flex-col items-center relative"
           )}
         >
           <div className="relative w-full flex justify-center">

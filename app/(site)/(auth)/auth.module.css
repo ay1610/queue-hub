@@ -1,0 +1,171 @@
+/* Sign-in and sign-up, Cutting Bench world. Tokens come from app/globals.css (--bench-*). */
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 12rem);
+  padding: clamp(2rem, 6vw, 4rem) 1.25rem;
+  background: var(--bench-ground);
+  color: var(--bench-ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+}
+
+.stage ::selection {
+  background: var(--bench-cobalt);
+  color: var(--bench-on-cobalt);
+}
+
+.stage :focus-visible {
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 3px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 26rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 4rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0.75rem 0 0;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--bench-muted);
+}
+
+/* "Try the demo" and "Create account" fill the panel's width: each is its page's one primary action. */
+.wide {
+  width: 100%;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--bench-muted);
+}
+
+/* A label printed on the film edge, with a rule either side. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bench-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--bench-frame);
+}
+
+.form {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.label {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--bench-ink);
+}
+
+/* Square Cut: no radius, a flat line, cobalt on focus. */
+.input {
+  height: 2.75rem;
+  border-radius: 0;
+  border: 1px solid var(--bench-perf);
+  background: var(--bench-ground);
+  box-shadow: none;
+  font-size: 1rem;
+  color: var(--bench-ink);
+}
+
+.input::placeholder {
+  color: var(--bench-muted);
+}
+
+.input:focus-visible {
+  border-color: var(--bench-cobalt);
+  outline: 2px solid var(--bench-cobalt);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* Secondary action: a flat ink-lined cut, quieter than the cobalt leader. */
+.secondary {
+  appearance: none;
+  width: 100%;
+  border: 2px solid var(--bench-ink);
+  border-radius: 0;
+  cursor: pointer;
+  padding: 0.85rem 1.5rem;
+  background: transparent;
+  color: var(--bench-ink);
+  font-family: inherit;
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transition:
+    background-color 160ms var(--ease-gate, ease-out),
+    color 160ms var(--ease-gate, ease-out);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--bench-ink);
+  color: var(--bench-ground);
+}
+
+.secondary:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.switch {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--bench-muted);
+}
+
+.switch a {
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--bench-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.switch a:hover {
+  color: var(--bench-cobalt);
+}

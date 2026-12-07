@@ -1,18 +1,27 @@
 "use client";
-import React, { useState } from "react";
-import { BookMarked, Menu, Film, Tv, Bookmark, User, X } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Drawer } from "vaul";
 import { authClient } from "../lib/auth-client";
-// Using window.location for client-side redirect to avoid test env router issues
 import { SettingsMenu } from "./SettingsMenu";
 import { ProfilePopover } from "./profile-drawer";
 import { SearchBar } from "@/components/search/SearchBar";
-import { Drawer } from "vaul";
+import { Wordmark } from "@/components/chrome/wordmark";
+import styles from "@/components/chrome/chrome.module.css";
 
+const NAV_LINKS = [
+  { href: "/trending/movies", label: "Trending Movies" },
+  { href: "/trending/tv-server", label: "Trending TV" },
+  { href: "/watch-list", label: "Watch List" },
+] as const;
 
 export default function Navbar() {
   const { data: session } = authClient.useSession();
+  const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const isGuest = Boolean(session?.user?.isAnonymous);
   // A Guest has only a placeholder address, so show a label instead of it.
   const profileUser = session?.user && {
@@ -20,7 +29,6 @@ export default function Navbar() {
     email: isGuest ? "Temporary demo Guest" : session.user.email || "",
     image: session.user.image || undefined,
   };
-  // no router hook needed
 
   const handleSignOut = async () => {
     await authClient.signOut();
@@ -30,143 +38,120 @@ export default function Navbar() {
     }
   };
 
+  const current = (href: string) => (pathname?.startsWith(href) ? "page" : undefined);
+
   return (
-    <div className="border-b px-4 bg-background z-30 relative">
-      <div className="flex items-center justify-between mx-auto max-w-4xl h-16">
-        {/* Left: Logo */}
-        <div className="flex items-center gap-2 flex-1">
-          <Link href="/" className="flex items-center gap-2">
-            <BookMarked className="h-6 w-6" />
-            <span className="font-bold">Queue Hub.</span>
-          </Link>
-          {isGuest && (
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-foreground">
-              Demo
-            </span>
-          )}
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center">
-            <Link href="/trending/movies" className="font-medium ml-4">
-              Trending Movies
-            </Link>
-            <Link href="/trending/tv-server" className="font-medium ml-2">
-              Trending TV
-            </Link>
-            <Link href="/watch-list" className="font-medium ml-2">
-              Watch List
-            </Link>
-          </div>
+    <header className={`${styles.scope} relative z-30 border-b border-bench-frame bg-bench-ground px-[clamp(1.25rem,4vw,4rem)]`}>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 md:flex-nowrap">
+        <div className="flex flex-1 items-center gap-3 md:flex-none">
+          <Wordmark />
+          {isGuest && <span className={styles.tape}>Demo</span>}
         </div>
-        {/* Right: SearchBar always visible, Settings/Profile/Hamburger */}
-        <div className="flex items-center gap-4">
-          <SearchBar />
-          <div className="hidden md:flex items-center gap-4">
-            <SettingsMenu />
-            {isGuest && (
-              <Link href="/sign-up" className="text-sm font-medium text-primary hover:underline">
-                Save your list
-              </Link>
-            )}
-            {profileUser ? (
-              <ProfilePopover user={profileUser} onSignOut={handleSignOut} />
-            ) : (
-              <Link
-                href="/sign-in"
-                className="inline-block rounded-md px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90"
-              >
-                Sign In
-              </Link>
-            )}
-          </div>
-          {/* Hamburger for mobile */}
+
+        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+          {NAV_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className={styles.label} aria-current={current(link.href)}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden flex-1 md:block" />
+
+        <SearchBar className="order-last w-full md:order-none md:w-56" />
+
+        <div className="hidden items-center gap-4 md:flex">
+          <SettingsMenu />
+          {isGuest && (
+            <Link href="/sign-up" className={styles.label}>
+              Save your list
+            </Link>
+          )}
+          {profileUser ? (
+            <ProfilePopover user={profileUser} onSignOut={handleSignOut} />
+          ) : (
+            <Link href="/sign-in" className={styles.button}>
+              Sign In
+            </Link>
+          )}
+        </div>
+
+        <div className="md:hidden">
           <button
-            className="md:hidden p-3 rounded-full bg-muted hover:bg-muted/80 focus:outline-none focus:ring-2 focus:ring-ring"
+            ref={menuButton}
+            type="button"
+            className={styles.iconButton}
             aria-label="Open menu"
             aria-haspopup="dialog"
+            aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen(true)}
           >
-            <Menu className="h-7 w-7" />
+            <Menu className="h-6 w-6" aria-hidden />
           </button>
         </div>
       </div>
-      {/* Mobile Drawer */}
-      {/*
-        Z-INDEX LAYERING SYSTEM:
-        --z-drawer-overlay: 100; // Drawer overlay, sits below drawer content
-        --z-drawer-content: 101; // Drawer content, must be above overlay and below select dropdown
-        See globals.css for variable definitions. Adjust as needed for global consistency.
-      */}
-      <Drawer.Root open={drawerOpen} onOpenChange={setDrawerOpen} shouldScaleBackground={false}>
-        <Drawer.Portal>
-          <Drawer.Overlay className="fixed inset-0 bg-black/40 z-[var(--z-drawer-overlay,100)]" />
-          <Drawer.Content
-            className="fixed top-0 right-0 h-full w-[75%] max-w-xs bg-background shadow-lg z-[var(--z-drawer-content,101)] p-6"
-            id="mobile-menu"
-            aria-label="Mobile navigation menu"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div className="flex flex-col gap-6 h-full">
-              {/* Drawer header with close button */}
-              <div className="flex justify-between items-center border-b pb-3">
-                <h2 className="text-lg font-semibold">Menu</h2>
-                <button
-                  className="p-2 rounded-full hover:bg-muted"
-                  onClick={() => setDrawerOpen(false)}
-                  aria-label="Close menu"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              {/* Scrollable content area */}
-              <div
-                className="flex-1 overflow-y-auto"
-                role="region"
-                aria-label="Scrollable navigation links"
-              >
-                <div className="flex flex-col gap-4 mb-4">
-                  <Link href="/trending/movies" className="flex items-center gap-2 font-medium" onClick={() => setDrawerOpen(false)}>
-                    <Film className="h-5 w-5" />
-                    Trending Movies
-                  </Link>
-                  <Link href="/trending/tv-server" className="flex items-center gap-2 font-medium" onClick={() => setDrawerOpen(false)}>
-                    <Tv className="h-5 w-5" />
-                    Trending TV
-                  </Link>
-                  <Link href="/watch-list" className="flex items-center gap-2 font-medium" onClick={() => setDrawerOpen(false)}>
-                    <Bookmark className="h-5 w-5" />
-                    Watch List
-                  </Link>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <SettingsMenu />
-                </div>
-              </div>
 
-              {isGuest && (
+      <Drawer.Root open={drawerOpen} onOpenChange={setDrawerOpen} direction="right" shouldScaleBackground={false} autoFocus>
+        <Drawer.Portal>
+          <Drawer.Overlay className={styles.overlay} />
+          <Drawer.Content className={`${styles.scope} ${styles.panel}`} id="mobile-menu"
+            onCloseAutoFocus={(e) => {
+              e.preventDefault();
+              menuButton.current?.focus();
+            }}
+          >
+            <div className="flex items-center justify-between pb-4">
+              <Drawer.Title className={styles.panelTitle}>Menu</Drawer.Title>
+              <Drawer.Close className={styles.iconButton} aria-label="Close menu">
+                <X className="h-6 w-6" aria-hidden />
+              </Drawer.Close>
+            </div>
+            <Drawer.Description className="sr-only">
+              Site navigation, settings and your account.
+            </Drawer.Description>
+
+            <nav aria-label="Mobile" className="flex flex-1 flex-col overflow-y-auto">
+              {NAV_LINKS.map((link) => (
                 <Link
-                  href="/sign-up"
-                  className="text-sm font-medium text-primary hover:underline"
+                  key={link.href}
+                  href={link.href}
+                  className={`${styles.label} ${styles.drawerLink}`}
+                  aria-current={current(link.href)}
                   onClick={() => setDrawerOpen(false)}
                 >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="py-3">
+                <SettingsMenu />
+              </div>
+            </nav>
+
+            <div className="flex flex-col gap-3 border-t border-bench-frame pt-4">
+              {isGuest && (
+                <Link href="/sign-up" className={styles.label} onClick={() => setDrawerOpen(false)}>
                   Save your list
                 </Link>
               )}
               {profileUser ? (
-                <ProfilePopover
-                  user={profileUser}
-                  onSignOut={() => {
-                    handleSignOut();
-                    setDrawerOpen(false);
-                  }}
-                />
+                <>
+                  <div className="min-w-0">
+                    <div className="truncate text-lg font-semibold">{profileUser.name}</div>
+                    <div className="truncate text-sm text-bench-muted">{profileUser.email}</div>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.ghost}
+                    onClick={() => {
+                      handleSignOut();
+                      setDrawerOpen(false);
+                    }}
+                  >
+                    Sign Out
+                  </button>
+                </>
               ) : (
-                <Link
-                  href="/sign-in"
-                  className="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90"
-                  onClick={() => setDrawerOpen(false)}
-                >
-                  <User className="h-5 w-5" />
+                <Link href="/sign-in" className={styles.button} onClick={() => setDrawerOpen(false)}>
                   Sign In
                 </Link>
               )}
@@ -174,6 +159,6 @@ export default function Navbar() {
           </Drawer.Content>
         </Drawer.Portal>
       </Drawer.Root>
-    </div>
+    </header>
   );
 }

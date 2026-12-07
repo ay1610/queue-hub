@@ -3,67 +3,62 @@ import { MediaTrailerDialog } from "../media-trailer-dialog";
 import { RecommendFeature } from "../recommend/RecommendFeature";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
 import type { TitleDetail } from "@/lib/title-detail/types";
+import styles from "./detail.module.css";
 
 interface MediaContentProps {
-    detail: TitleDetail;
+  detail: TitleDetail;
 }
 
+/** Square, flat action marks in the button type. The state fills (cobalt) come from the buttons. */
+const ACTION =
+  "h-11 w-auto rounded-none border-2 border-bench-ink px-4 py-0 shadow-none uppercase tracking-[0.1em] [font-variation-settings:'wdth'_72] [&_span]:text-sm [&_span]:font-extrabold";
+
 export function MediaContent({ detail }: MediaContentProps) {
-    const { id, mediaType, title, tagline, overview, genres, trailer, runtime, rating } = detail;
-    return (
-        <div className="flex-grow">
-            <div className="bg-black/60 rounded-lg shadow-lg p-4 md:p-6">
-                {/* Title & Basic Info */}
-                <div className="mb-4">
-                    <h1 className="text-3xl sm:text-4xl font-bold text-white drop-shadow">{title}</h1>
-                    {tagline && <p className="mt-1 italic text-base sm:text-lg text-muted-foreground">{tagline}</p>}
-                    <div className="mt-2 flex items-center gap-2 flex-wrap">
-                        {rating && (
-                            <MediaRatingBadge voteAverage={rating.averageRating} votes={rating.numVotes ?? undefined} />
-                        )}
-                        <span className="text-sm text-muted-foreground">Runtime: {runtime}</span>
-                    </div>
-                </div>
+  const { id, mediaType, title, tagline, overview, genres, trailer, runtime, rating } = detail;
+  return (
+    <div className={styles.sheetBody}>
+      <div>
+        <h1 className={styles.title}>{title}</h1>
+        {tagline && <p className={styles.tagline}>{tagline}</p>}
+      </div>
 
-                {/* Genres */}
-                {genres.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                        {genres.map((genre) => (
-                            <span
-                                key={genre.id}
-                                className="bg-card/80 text-foreground px-2 py-0.5 rounded-full text-xs font-medium"
-                            >
-                                {genre.name}
-                            </span>
-                        ))}
-                    </div>
-                )}
+      <div className={styles.details}>
+        {rating && (
+          <MediaRatingBadge voteAverage={rating.averageRating} votes={rating.numVotes ?? undefined} />
+        )}
+        <span className={styles.label}>
+          Runtime <b>{runtime}</b>
+        </span>
+        {genres.length > 0 && (
+          <ul className={`${styles.genres} ${styles.label}`} aria-label="Genres">
+            {genres.map((genre) => (
+              <li key={genre.id}>
+                <b>{genre.name}</b>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
-                {/* Action Buttons with full text for better UX */}
-                <div className="flex items-center gap-2 mb-4 flex-wrap" role="group" aria-label="Media actions">
-                    <MediaTrailerDialog trailer={trailer} />
-                    <WatchLaterButton
-                        mediaId={id}
-                        mediaType={mediaType}
-                        title={title}
-                        className="w-auto h-9 px-3" /* w-auto triggers text rendering in WatchLaterButton */
-                    />
-                    <RecommendFeature
-                        mediaId={id}
-                        mediaType={mediaType}
-                        mediaTitle={title}
-                        showText={true}
-                        className="h-9 px-3"
-                    />
-                </div>
+      <div className={styles.actions} role="group" aria-label="Media actions">
+        <MediaTrailerDialog trailer={trailer} />
+        <WatchLaterButton
+          mediaId={id}
+          mediaType={mediaType}
+          title={title}
+          showText
+          className={ACTION}
+        />
+        <RecommendFeature
+          mediaId={id}
+          mediaType={mediaType}
+          mediaTitle={title}
+          showText
+          className={ACTION}
+        />
+      </div>
 
-                {/* Overview */}
-                {overview && (
-                    <p className="text-sm sm:text-base leading-relaxed text-white/90">
-                        {overview}
-                    </p>
-                )}
-            </div>
-        </div>
-    );
+      {overview && <p className={styles.overview}>{overview}</p>}
+    </div>
+  );
 }

@@ -1,15 +1,8 @@
 import * as React from "react";
 import ReactCountryFlag from "react-country-flag";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/table";
 import type { WatchProviderOptions } from "@/lib/types/tmdb";
 import { useRegionStore } from "@/lib/stores/region-store";
+import styles from "../media-detail/detail.module.css";
 import { ProviderCard } from "./ProviderCard";
 
 export interface MediaWhereToWatchProps {
@@ -17,200 +10,72 @@ export interface MediaWhereToWatchProps {
   providers: WatchProviderOptions | null;
 }
 
+const GROUPS = [
+  { key: "flatrate", label: "Stream" },
+  { key: "rent", label: "Rent" },
+  { key: "buy", label: "Buy" },
+] as const;
+
 /**
- * Displays a table of streaming, rental, and purchase options for a media item.
- * Shows the providers it is given, labelled with the current region setting.
+ * Lists where a Title can be streamed, rented or bought in the selected region.
+ * A group with no providers is left out, so the page never says "none" beside a row of logos.
+ * Only when no group has any does it say so, once.
  * @param providers - The title's providers in the selected region
  */
-const Container = ({ children }: { children: React.ReactNode }) => (
-  <div className="w-full">{children}</div>
-);
-
 export function MediaWhereToWatch({ providers }: MediaWhereToWatchProps) {
   const { regionInfo, getRegionCode } = useRegionStore();
+  const regionName = regionInfo?.english_name || "United States";
 
-  if (!providers) {
+  const groups = GROUPS.flatMap(({ key, label }) => {
+    const list = providers?.[key] ?? [];
+    return list.length > 0 ? [{ key, label, list }] : [];
+  });
+
+  if (groups.length === 0) {
     return (
-      <Container>
-        <div className="text-muted-foreground text-sm flex items-center gap-2">
-          No watch provider information available for{" "}
-          <span className="inline-flex items-center gap-1.5">
-            <ReactCountryFlag
-              countryCode={getRegionCode()}
-              svg
-              style={{
-                width: "1em",
-                height: "1em",
-              }}
-              title={regionInfo?.english_name || "United States"}
-            />
-            {regionInfo?.english_name || "United States"}
-          </span>
-        </div>
-      </Container>
+      <div>
+        <p className={styles.empty}>No watch providers listed for {regionName}.</p>
+        {providers?.link && <MoreLink href={providers.link} />}
+      </div>
     );
   }
 
   return (
-    <Container>
-      <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-          <span>Showing providers for</span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <ReactCountryFlag
-              countryCode={getRegionCode()}
-              svg
-              style={{
-                width: "1em",
-                height: "1em",
-              }}
-              title={regionInfo?.english_name || "United States"}
-            />
-            {regionInfo?.english_name || "United States"}
-          </span>
-          <span className="text-xs whitespace-nowrap">(Change region in settings)</span>
-        </div>
-      </div>
-      <div className="space-y-6 sm:space-y-0">
-        <Table className="hidden sm:table">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-24">Type</TableHead>
-              <TableHead>Providers</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            <TableRow>
-              <TableCell>Streaming</TableCell>
-              <TableCell>
-                {providers.flatrate && providers.flatrate.length > 0 ? (
-                  <div className="flex gap-2 flex-wrap">
-                    {providers.flatrate.map((provider) => (
-                      <ProviderCard key={provider.provider_id} provider={provider} />
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-xs text-muted-foreground">
-                    No streaming providers found.
-                  </span>
-                )}
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>Rent</TableCell>
-              <TableCell>
-                {providers.rent && providers.rent.length > 0 ? (
-                  <div className="flex gap-2 flex-wrap">
-                    {providers.rent.map((provider) => (
-                      <ProviderCard key={provider.provider_id} provider={provider} />
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-xs text-muted-foreground">
-                    No rent providers found.
-                  </span>
-                )}
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>Buy</TableCell>
-              <TableCell>
-                {providers.buy && providers.buy.length > 0 ? (
-                  <div className="flex gap-2 flex-wrap">
-                    {providers.buy.map((provider) => (
-                      <ProviderCard key={provider.provider_id} provider={provider} />
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-xs text-muted-foreground">
-                    No buy providers found.
-                  </span>
-                )}
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-
-        {/* Mobile layout */}
-        <div className="sm:hidden space-y-6">
-          <div className="space-y-2">
-            <h3 className="text-sm font-medium">Streaming</h3>
-            {providers.flatrate && providers.flatrate.length > 0 ? (
-              <div className="flex gap-3 flex-wrap">
-                {providers.flatrate.map((provider) => (
-                  <ProviderCard key={provider.provider_id} provider={provider} />
-                ))}
-              </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                No streaming providers found.
-              </span>
-            )}
+    <div>
+      <p className={`${styles.label} ${styles.region}`}>
+        Providers in
+        <ReactCountryFlag
+          countryCode={getRegionCode()}
+          svg
+          style={{ width: "1em", height: "1em" }}
+          title={regionName}
+        />
+        <b>{regionName}</b>
+        (change region in settings)
+      </p>
+      <dl className={styles.groups}>
+        {groups.map(({ key, label, list }) => (
+          <div key={key} className={styles.group}>
+            <dt className={styles.label}>
+              <b>{label}</b>
+            </dt>
+            <dd>
+              {list.map((provider) => (
+                <ProviderCard key={provider.provider_id} provider={provider} />
+              ))}
+            </dd>
           </div>
+        ))}
+      </dl>
+      {providers?.link && <MoreLink href={providers.link} />}
+    </div>
+  );
+}
 
-          <div className="space-y-2">
-            <h3 className="text-sm font-medium">Rent</h3>
-            {providers.rent && providers.rent.length > 0 ? (
-              <div className="flex gap-3 flex-wrap">
-                {providers.rent.map((provider) => (
-                  <ProviderCard key={provider.provider_id} provider={provider} />
-                ))}
-              </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                No rent providers found.
-              </span>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-sm font-medium">Buy</h3>
-            {providers.buy && providers.buy.length > 0 ? (
-              <div className="flex gap-3 flex-wrap">
-                {providers.buy.map((provider) => (
-                  <ProviderCard key={provider.provider_id} provider={provider} />
-                ))}
-              </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                No buy providers found.
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-      <div className="mt-4 sm:mt-2">
-        {providers.link ? (
-          <a
-            href={providers.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-primary hover:underline text-sm font-medium"
-          >
-            More options on TMDB
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-            >
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </a>
-        ) : (
-          <span className="text-xs text-muted-foreground">
-            No additional provider options found.
-          </span>
-        )}
-      </div>
-    </Container>
+function MoreLink({ href }: { href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`${styles.label} ${styles.more}`}>
+      <b>More options on TMDB</b>
+    </a>
   );
 }

@@ -1,27 +1,35 @@
-import Image from "next/image";
+"use client";
 
-interface MediaPosterProps {
-    path: string | null;
-    alt: string;
+import Image from "next/image";
+import poster from "../title-card/poster.module.css";
+import styles from "./detail.module.css";
+import { useIsInWatchLater } from "@/lib/watch-later-hooks";
+import type { TitleRef } from "@/lib/title-enrichment/types";
+
+interface MediaPosterProps extends TitleRef {
+  path: string | null;
+  alt: string;
 }
 
-export function MediaPoster({ path, alt }: MediaPosterProps) {
-    if (!path) return null;
+/** The poster frame, with the tape band laid on it when the Title is on the Member's list. */
+export function MediaPoster({ id, mediaType, path, alt }: MediaPosterProps) {
+  const inWatchList = useIsInWatchLater(id, mediaType);
+  if (!path) return null;
 
-    return (
-        <div className="md:w-48 flex-shrink-0">
-            <div className="md:sticky md:top-8 -mt-12 sm:-mt-16 md:mt-0 mx-auto md:mx-0">
-                <div className="w-32 sm:w-40 md:w-48 shadow-xl rounded-lg overflow-hidden border-2 border-border bg-card">
-                    <Image
-                        src={`https://image.tmdb.org/t/p/w342${path}`}
-                        alt={alt}
-                        width={342}
-                        height={513}
-                        className="w-full h-auto"
-                        priority
-                    />
-                </div>
-            </div>
+  return (
+    <div className={styles.posterCell}>
+      <div className={poster.frame}>
+        {inWatchList && <span className={poster.tape}>On your list</span>}
+        <div className={poster.window}>
+          <Image
+            src={`https://image.tmdb.org/t/p/w500${path}`}
+            alt={alt}
+            fill
+            sizes="(min-width: 48rem) 14rem, 46vw"
+            priority
+          />
         </div>
-    );
+      </div>
+    </div>
+  );
 }

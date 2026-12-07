@@ -45,12 +45,14 @@ export function RecommendDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogTitle>Recommend this {mediaTitle}</DialogTitle>
+      <DialogContent className="rounded-none border-2 border-bench-frame-line shadow-none">
+        <DialogTitle className="text-xl font-extrabold uppercase leading-none tracking-[0.04em] [font-variation-settings:'wdth'_72]">
+          Recommend {mediaTitle}
+        </DialogTitle>
         <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4">
           <div>
-            <label htmlFor="toUserId" className="block text-sm font-medium mb-1">
-              To User
+            <label htmlFor="toUserId" className="mb-1 block text-xs font-bold uppercase tracking-[0.08em] text-bench-muted [font-variation-settings:'wdth'_72]">
+              To
             </label>
             <Controller
               control={form.control}
@@ -79,7 +81,7 @@ export function RecommendDialog({
             />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium mb-1">
+            <label htmlFor="message" className="mb-1 block text-xs font-bold uppercase tracking-[0.08em] text-bench-muted [font-variation-settings:'wdth'_72]">
               Message
             </label>
             <Controller
@@ -90,7 +92,7 @@ export function RecommendDialog({
                   <textarea
                     id="message"
                     {...field}
-                    className="w-full border rounded px-2 py-1"
+                    className="w-full rounded-none border-2 border-bench-frame bg-bench-ground px-3 py-2"
                     rows={3}
                   />
                   {fieldState.error && (
@@ -102,12 +104,12 @@ export function RecommendDialog({
           </div>
           <div className="flex justify-end gap-2">
             <DialogClose asChild>
-              <Button type="button" variant="ghost">
+              <Button type="button" variant="ghost" className="rounded-none uppercase tracking-[0.1em]">
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting ? "Sending..." : "Send Recommendation"}
+            <Button type="submit" disabled={form.formState.isSubmitting} className="rounded-none uppercase tracking-[0.1em] font-extrabold shadow-none">
+              {form.formState.isSubmitting ? "Sending..." : "Send recommendation"}
             </Button>
           </div>
         </form>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 
 import { RailGutter, RailPage, RailSection } from "@/components/rail/Rail";
@@ -12,7 +12,13 @@ import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 import type { MediaType } from "@/lib/tmdb/adapter";
 import { useInfiniteTrending } from "@/lib/tmdb/hooks";
 import type { TMDBMovie, TMDBTVShow } from "@/lib/types/tmdb";
-import { CARD_ROW_GAP_DESKTOP, CARD_ROW_GAP_MOBILE, estimateCardBlockSize } from "@/lib/ui/layout";
+import {
+  CARD_CELL_PADDING_DESKTOP,
+  CARD_CELL_PADDING_MOBILE,
+  CARD_ROW_GAP_DESKTOP,
+  CARD_ROW_GAP_MOBILE,
+  estimateCardHeight,
+} from "@/lib/ui/layout";
 import { getRandomItems } from "@/lib/utils";
 
 import { TRENDING } from "./trending-config";
@@ -79,14 +85,34 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
     }
   }, [data, hero]);
 
+  // The grid's width sets the column width, which sets the poster and so the row height.
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [gridWidth, setGridWidth] = useState(0);
+  const hasGrid = items.length > 0;
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const update = () => setGridWidth(grid.clientWidth);
+    update();
+    const watcher = new ResizeObserver(update);
+    watcher.observe(grid);
+    return () => watcher.disconnect();
+  }, [hasGrid]);
+  const cellWidth = gridWidth / cardsPerRow;
+
   const rowGap = isDesktop ? CARD_ROW_GAP_DESKTOP : CARD_ROW_GAP_MOBILE;
   const virtualizer = useWindowVirtualizer({
     count: items.length,
-    estimateSize: () => estimateCardBlockSize(isDesktop),
+    estimateSize: () => estimateCardHeight(cellWidth, isDesktop),
     overscan: 5,
     gap: rowGap,
     lanes: cardsPerRow,
   });
+
+  // Row height follows the column width, so drop cached sizes when it changes.
+  useEffect(() => {
+    virtualizer.measure();
+  }, [virtualizer, cellWidth, isDesktop]);
 
   const virtualItems = virtualizer.getVirtualItems();
 
@@ -132,6 +158,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
       <RailSection id={`feed-${mediaType}`} title={copy.heading}>
         <RailGutter>
           <div
+            ref={gridRef}
             style={{
               height: `${virtualizer.getTotalSize()}px`,
               width: "100%",
@@ -152,7 +179,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
                     width: `${100 / cardsPerRow}%`,
                   height: `${virtualItem.size}px`,
                     transform: `translateY(${virtualItem.start}px)`,
-                    padding: isDesktop ? "0.5rem" : "0.25rem",
+                    padding: isDesktop ? CARD_CELL_PADDING_DESKTOP : CARD_CELL_PADDING_MOBILE,
                   }}
                 >
                   <TitleCard

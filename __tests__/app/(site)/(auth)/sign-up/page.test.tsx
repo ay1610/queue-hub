@@ -27,7 +27,7 @@ function fillAndSubmit(confirmPassword = "password123") {
   fireEvent.change(screen.getByLabelText(/confirm password/i), {
     target: { value: confirmPassword },
   });
-  fireEvent.click(screen.getByRole("button", { name: /submit/i }));
+  fireEvent.click(screen.getByRole("button", { name: /create account/i }));
 }
 
 describe("SignUp Page", () => {
@@ -38,7 +38,7 @@ describe("SignUp Page", () => {
     (useRouter as unknown as Mock).mockReturnValue({ push, refresh });
   });
 
-  it("renders all form fields with autocomplete hints and a submit button", () => {
+  it("renders all form fields with autocomplete hints and a create-account button", () => {
     render(<SignUp />);
     expect(screen.getByLabelText(/name/i)).toHaveAttribute("autocomplete", "name");
     expect(screen.getByLabelText(/email/i)).toHaveAttribute("autocomplete", "email");
@@ -47,12 +47,12 @@ describe("SignUp Page", () => {
       "autocomplete",
       "new-password"
     );
-    expect(screen.getByRole("button", { name: /submit/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /create account/i })).toBeInTheDocument();
   });
 
   it("shows validation errors for empty fields", async () => {
     render(<SignUp />);
-    fireEvent.click(screen.getByRole("button", { name: /submit/i }));
+    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
     await waitFor(() => {
       expect(
         screen.getAllByText(/must be atleast|valid email address|Passwords don't match/i).length

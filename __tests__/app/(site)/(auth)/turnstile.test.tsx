@@ -113,10 +113,10 @@ describe("Turnstile on the auth forms", () => {
       signUpEmail.mockResolvedValue({ data: {}, error: null });
       render(<SignUp />);
       await waitFor(() => expect(widgets).toHaveLength(1));
-      expect(screen.getByRole("button", { name: /submit/i })).toBeDisabled();
+      expect(screen.getByRole("button", { name: /create account/i })).toBeDisabled();
 
       solveChallenge("token-2");
-      await waitFor(() => expect(screen.getByRole("button", { name: /submit/i })).toBeEnabled());
+      await waitFor(() => expect(screen.getByRole("button", { name: /create account/i })).toBeEnabled());
 
       fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "John Doe" } });
       fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "john@mail.com" } });
@@ -124,7 +124,7 @@ describe("Turnstile on the auth forms", () => {
       fireEvent.change(screen.getByLabelText(/confirm password/i), {
         target: { value: "password123" },
       });
-      fireEvent.click(screen.getByRole("button", { name: /submit/i }));
+      fireEvent.click(screen.getByRole("button", { name: /create account/i }));
 
       await waitFor(() => expect(signUpEmail).toHaveBeenCalledTimes(1));
       expect(signUpEmail.mock.calls[0][1]).toEqual({

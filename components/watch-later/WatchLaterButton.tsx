@@ -76,6 +76,7 @@ export function WatchLaterButton({
   return (
     <Button
       onClick={handleClick}
+      aria-label={isActive ? "In Watch List" : "Watch Later"}
       variant={variant ?? (isActive ? "default" : "outline")}
       size={hasTextClass ? "sm" : "icon"}
       className={cn(

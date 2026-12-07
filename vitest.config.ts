@@ -2,8 +2,6 @@ import { defineConfig } from "vitest/config";
 import { resolve } from "path";
 
 export default defineConfig({
-  // Inline PostCSS config so CSS modules load without Next's string-plugin postcss.config.mjs.
-  css: { postcss: { plugins: [] } },
   resolve: {
     alias: {
       "@": resolve(__dirname, "./"),

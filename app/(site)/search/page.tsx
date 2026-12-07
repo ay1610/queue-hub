@@ -67,7 +67,6 @@ function SearchPage() {
                 key={item.id}
                 title={patchedItem}
                 mediaType={mediaType}
-                variant="flat"
                 actions={SEARCH_ACTIONS}
               />
             );

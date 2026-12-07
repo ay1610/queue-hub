@@ -74,7 +74,6 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
               <TitleCard
                 title={detailsObj.data}
                 mediaType={rec.mediaType}
-                variant="compact"
                 enrichment={enrichment[titleKey({ id: rec.mediaId, mediaType: rec.mediaType })]}
                 recommendation={{
                   fromUsername: rec.fromUsername ?? "Unknown",

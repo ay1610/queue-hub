@@ -61,14 +61,14 @@ describe("TitleCard", () => {
     renderCard();
     expect(screen.getByText("8.4")).toBeInTheDocument();
     expect(screen.getByText("TMDb")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Runtime/ })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Runtime/)).not.toBeInTheDocument();
   });
 
   it("shows the IMDb rating and the runtime from enrichment", () => {
     renderCard({ enrichment });
     expect(screen.getByText("8.8")).toBeInTheDocument();
     expect(screen.getByText("IMDb")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Runtime: 2h 19m" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Runtime: 2h 19m")).toBeInTheDocument();
   });
 
   it("takes watch-list membership from the watch list, not from a prop", async () => {
@@ -95,14 +95,24 @@ describe("TitleCard", () => {
   });
 
   it("names who recommended it", () => {
-    renderCard({ variant: "compact", recommendation: { fromUsername: "Queue Hub", message: "Go in blind" } });
-    expect(screen.getByText("Queue Hub")).toBeInTheDocument();
-    expect(screen.getByText(/Go in blind/)).toBeInTheDocument();
+    renderCard({ recommendation: { fromUsername: "Queue Hub", message: "Go in blind" } });
+    expect(screen.getByText(/Queue Hub/)).toBeInTheDocument();
+    expect(screen.getByText("Go in blind")).toBeInTheDocument();
   });
 
-  it("draws the flat variant with the watch-later button and the runtime in minutes", () => {
-    renderCard({ variant: "flat", actions: ["watch-later"], enrichment });
-    expect(screen.getByText("139 min")).toBeInTheDocument();
-    expect(screen.getByRole("button")).toBeInTheDocument();
+  it("marks a Title on the watch list with a tape band, and only then", async () => {
+    renderCard();
+    await screen.findByRole("button", { name: "Watch Later" });
+    expect(screen.queryByText("On your list")).not.toBeInTheDocument();
+    cleanup();
+    serve([{ mediaId: 550, mediaType: "movie" }]);
+    renderCard();
+    expect(await screen.findByText("On your list")).toBeInTheDocument();
+  });
+
+  it("shows the runtime in the same frame whatever the screen", () => {
+    renderCard({ actions: ["watch-later"], enrichment });
+    expect(screen.getByLabelText("Runtime: 2h 19m")).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 });

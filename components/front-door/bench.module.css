@@ -141,18 +141,9 @@
   scroll-snap-align: start;
 }
 
-/* A window punched into the film: frame line around the picture, one corner punched. */
+/* A window punched into the film (shared with the poster frame). */
 .window {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  background: var(--bench-frame);
-  border: 3px solid var(--bench-frame-line);
-  overflow: hidden;
-  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
-}
-
-.window img {
-  object-fit: cover;
+  composes: window from "../title-card/poster.module.css";
 }
 
 .windowLabel {
@@ -167,16 +158,10 @@
 
 /* Edge print: the frame's position, as printed on the film's edge. */
 .edgeNumber {
-  font-variation-settings: "wdth" 72;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  composes: edgePrint from "../title-card/poster.module.css";
   position: absolute;
   left: 0;
   bottom: -1.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--bench-muted);
 }
 
 .railCell:first-child .edgeNumber {
@@ -193,21 +178,9 @@
   pointer-events: none;
 }
 
-/* Tape band: a mark laid across the top of a frame. */
+/* Tape band: a mark laid across the top of a frame (shared with the poster frame). */
 .tape {
-  font-variation-settings: "wdth" 72;
-  text-transform: uppercase;
-  position: absolute;
-  z-index: 2;
-  top: -0.5rem;
-  left: 0.5rem;
-  padding: 0.3rem 0.55rem 0.3rem 0.6rem;
-  background: var(--bench-cobalt);
-  color: var(--bench-on-cobalt);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  transform: rotate(-2deg);
+  composes: tape from "../title-card/poster.module.css";
 }
 
 /* ---------- lede ---------- */

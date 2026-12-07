@@ -63,7 +63,6 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
               <TitleCard
                 title={detailsObj.data}
                 mediaType={item.mediaType}
-                variant="compact"
                 enrichment={enrichment[titleKey({ id: item.mediaId, mediaType: item.mediaType })]}
               />
             </div>

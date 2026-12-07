@@ -7,6 +7,8 @@ export default defineConfig({
       "@": resolve(__dirname, "./"),
     },
   },
+  // Tailwind's PostCSS plugin is for Next's build; tests only need CSS module class names.
+  css: { postcss: { plugins: [] } },
   test: {
     environment: "jsdom",
     globals: true,

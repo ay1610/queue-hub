@@ -36,7 +36,7 @@ export function RecommendFeature({
 
   // Internal submit handler
   const handleRecommendSubmit = async (toUserId: string, message: string) => {
-    if (!mediaId || !mediaType || !message) return;
+    if (!mediaId || !mediaType) return;
     shareRecommendation.mutate(
       {
         mediaId,

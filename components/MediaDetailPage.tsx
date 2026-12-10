@@ -1,11 +1,12 @@
 "use client";
 
-import { MediaBackdrop } from "@/components/MediaBackdrop";
+import { MediaProjection } from "./media-detail/MediaProjection";
 import { useTitleDetail } from "@/lib/title-detail/hooks";
 import type { TitleRef } from "@/lib/title-enrichment/types";
 import { MediaLayout } from "./media-detail/MediaLayout";
 import { MediaPoster } from "./media-detail/MediaPoster";
 import { MediaContent } from "./media-detail/MediaContent";
+import styles from "./media-detail/detail.module.css";
 import { MediaWhereToWatch } from "./media-where-to-watch/MediaWhereToWatch";
 
 const NOT_FOUND_TEXT = {
@@ -22,11 +23,11 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
 
   switch (state.status) {
     case "loading":
-      return <div className="flex items-center justify-center h-64">Loading...</div>;
+      return <div className={styles.status}>Loading...</div>;
     case "not-found":
-      return <div className="text-muted-foreground text-center py-8">{NOT_FOUND_TEXT[mediaType]}</div>;
+      return <div className={styles.status}>{NOT_FOUND_TEXT[mediaType]}</div>;
     case "error":
-      return <div className="text-destructive text-center py-8">Error: {state.message}</div>;
+      return <div className={`${styles.status} text-destructive`}>Error: {state.message}</div>;
   }
 
   const { detail } = state;
@@ -35,24 +36,23 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
       <MediaLayout
         backdrop={
           detail.backdropPath && (
-            <MediaBackdrop
+            <MediaProjection
               src={`https://image.tmdb.org/t/p/original${detail.backdropPath}`}
-              alt={detail.title}
+              alt={`Still from ${detail.title}`}
             />
           )
         }
       >
-        <MediaPoster path={detail.posterPath} alt={detail.title} />
+        <MediaPoster id={detail.id} mediaType={detail.mediaType} path={detail.posterPath} alt={detail.title} />
         <MediaContent detail={detail} />
       </MediaLayout>
 
-      {/* Where to Watch Section - Moved below the main content */}
-      <div className="mt-8 sm:mt-12 pb-8 max-w-5xl mx-auto px-4">
-        <h2 className="text-2xl font-semibold mb-4 text-foreground">Where to Watch</h2>
-        <div className="bg-card/90 rounded-lg shadow-lg p-4 sm:p-6">
-          <MediaWhereToWatch providers={detail.providers} />
-        </div>
-      </div>
+      <section className={styles.where} aria-labelledby="where-to-watch">
+        <h2 id="where-to-watch" className={styles.whereHead}>
+          Where to watch
+        </h2>
+        <MediaWhereToWatch providers={detail.providers} />
+      </section>
     </>
   );
 }

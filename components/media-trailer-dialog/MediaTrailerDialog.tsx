@@ -4,7 +4,6 @@ import {
   DialogTrigger,
   DialogContent,
   DialogClose,
-  DialogOverlay,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
@@ -28,19 +27,26 @@ export function MediaTrailerDialog({ trailer }: MediaTrailerDialogProps) {
   return (
     <Dialog modal>
       <DialogTrigger asChild>
-        <Button size="sm" className={cn("gap-2", "self-start")}>
+        <Button
+          className={cn(
+            "h-11 gap-2 rounded-none px-5 text-sm font-extrabold uppercase tracking-[0.1em] shadow-none",
+            "[font-variation-settings:'wdth'_72]"
+          )}
+        >
           <PlayIcon size={18} />
-          Watch Trailer
+          Watch trailer
         </Button>
       </DialogTrigger>
-      <DialogOverlay className="backdrop-blur-sm" />
-      <DialogContent className="!w-[75vw] !max-w-none !sm:max-w-none p-0 bg-black rounded-lg overflow-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+      <DialogContent
+        showCloseButton={false}
+        className="!w-[92vw] md:!w-[75vw] !max-w-none gap-0 rounded-none border-2 border-bench-frame-line bg-black p-0 shadow-none"
+      >
         <VisuallyHidden>
-          <DialogTitle>Trailer</DialogTitle>
+          <DialogTitle>{trailer.name || "Trailer"}</DialogTitle>
         </VisuallyHidden>
-        <div className="flex items-center justify-end px-6 pt-6 pb-2">
-          <DialogClose className="text-white hover:text-muted-foreground focus:outline-none text-2xl px-2">
-            ×
+        <div className="flex items-center justify-end bg-bench-frame-line px-3 py-1">
+          <DialogClose className="px-2 py-1 text-sm font-extrabold uppercase tracking-[0.1em] text-white [font-variation-settings:'wdth'_72] hover:text-bench-cobalt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bench-cobalt">
+            Close
           </DialogClose>
         </div>
         <div className="relative aspect-video">
@@ -49,7 +55,7 @@ export function MediaTrailerDialog({ trailer }: MediaTrailerDialogProps) {
             title={trailer.name}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            className="absolute top-0 left-0 w-full h-full rounded-b-lg"
+            className="absolute top-0 left-0 h-full w-full"
           />
         </div>
       </DialogContent>

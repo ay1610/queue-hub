@@ -71,6 +71,15 @@ describe("TitleCard", () => {
     expect(screen.getByLabelText("Runtime: 2h 19m")).toBeInTheDocument();
   });
 
+  it.each([
+    [8.4, "good"],
+    [6.2, "average"],
+    [3.1, "poor"],
+  ])("prints a %s rating in its step of the scale (%s)", (vote_average, tier) => {
+    renderCard({ title: { ...fightClub, vote_average } });
+    expect(screen.getByText(vote_average.toFixed(1))).toHaveAttribute("data-tier", tier);
+  });
+
   it("takes watch-list membership from the watch list, not from a prop", async () => {
     serve([{ mediaId: 550, mediaType: "movie" }]);
     renderCard();

@@ -14,6 +14,10 @@
   --color-bench-perf: var(--bench-perf);
   --color-bench-frame-line: var(--bench-frame-line);
   --color-bench-on-cobalt: var(--bench-on-cobalt);
+  --color-bench-rating-poor: var(--bench-rating-poor);
+  --color-bench-rating-average: var(--bench-rating-average);
+  --color-bench-rating-good: var(--bench-rating-good);
+  --color-bench-on-rating: var(--bench-on-rating);
   --font-brand: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --ease-gate: cubic-bezier(0.16, 1, 0.3, 1);
   --color-background: var(--background);
@@ -70,6 +74,12 @@
   --bench-perf: #b4bccb;
   --bench-frame-line: #0e1220;
   --bench-on-cobalt: #ffffff;
+  /* Rating scale. Ink on the ground and the rail (>= 4.7:1) and a fill under --bench-on-rating
+     (>= 5.3:1). Rust, ochre and moss, so no step reads as a cobalt mark. */
+  --bench-rating-poor: #b42318;
+  --bench-rating-average: #8a5a00;
+  --bench-rating-good: #1d7a3a;
+  --bench-on-rating: #ffffff;
   --radius: 0px;
   --background: var(--bench-ground);
   --foreground: var(--bench-ink);
@@ -114,6 +124,11 @@
   --bench-perf: #3f4757;
   --bench-frame-line: #07080b;
   --bench-on-cobalt: #0b0d12;
+  /* Same contract in the dark bench: >= 7.3:1 on the ground and rail, >= 8.7:1 under on-rating. */
+  --bench-rating-poor: #ff8f80;
+  --bench-rating-average: #f2b93b;
+  --bench-rating-good: #62d68f;
+  --bench-on-rating: #0b0d12;
   --background: var(--bench-ground);
   --foreground: var(--bench-ink);
   --card: var(--bench-ground);

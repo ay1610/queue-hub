@@ -16,6 +16,7 @@ import {
   tmdbImageUrl,
 } from "@/lib/media-utils";
 import { useIsInWatchLater } from "@/lib/watch-later-hooks";
+import { ratingTier } from "@/lib/rating";
 import type { TitleEnrichment } from "@/lib/title-enrichment/types";
 import styles from "./poster.module.css";
 
@@ -124,7 +125,10 @@ export function TitleCard({
         <div className={styles.edgeRow}>
           {rating.value > 0 && (
             <span className={styles.edgePrint}>
-              <span className={styles.edgeSource}>{rating.value.toFixed(1)}</span> {rating.source}
+              <span className={styles.edgeSource} data-tier={ratingTier(rating.value) ?? undefined}>
+                {rating.value.toFixed(1)}
+              </span>{" "}
+              {rating.source}
             </span>
           )}
           {runtime !== "N/A" && (

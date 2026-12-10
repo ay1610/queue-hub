@@ -86,6 +86,17 @@
   color: var(--bench-ink);
 }
 
+/* The number takes its step of the rating scale; the source (IMDb, TMDb) stays muted. */
+.edgeSource[data-tier="poor"] {
+  color: var(--bench-rating-poor);
+}
+.edgeSource[data-tier="average"] {
+  color: var(--bench-rating-average);
+}
+.edgeSource[data-tier="good"] {
+  color: var(--bench-rating-good);
+}
+
 .caption {
   display: block;
   margin-top: 0.375rem;

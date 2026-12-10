@@ -28,6 +28,13 @@ describe("getProtectedUser", () => {
     expect(mockRedirect).toHaveBeenCalledWith("/sign-in");
   });
 
+  it("redirects to /sign-in with the page to come back to", async () => {
+    mockGetSession.mockResolvedValueOnce(null);
+    const { getProtectedUser } = await import("../../lib/auth-helpers");
+    await expect(getProtectedUser("/movie/550")).rejects.toThrow();
+    expect(mockRedirect).toHaveBeenCalledWith("/sign-in?next=%2Fmovie%2F550");
+  });
+
   it("returns user if session exists", async () => {
     mockGetSession.mockResolvedValueOnce({ user: { id: "1", name: "Test" } });
     const { getProtectedUser } = await import("../../lib/auth-helpers");

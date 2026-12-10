@@ -10,9 +10,10 @@ import type { useTurnstile } from "@/components/turnstile";
 /**
  * "Try the demo": creates a Guest, then sends them into the app.
  * Shared by the front door and the sign-in form, which pass in the Turnstile widget guarding them.
- * Unlike the email sign-in, the response carries no redirect, so this navigates itself.
+ * Unlike the email sign-in, the response carries no redirect, so this navigates itself, to
+ * `returnTo` (a path on this site, "/" by default).
  */
-export function useTryDemo(turnstile: ReturnType<typeof useTurnstile>) {
+export function useTryDemo(turnstile: ReturnType<typeof useTurnstile>, returnTo = "/") {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -29,7 +30,7 @@ export function useTryDemo(turnstile: ReturnType<typeof useTurnstile>) {
       }
       useRegionStore.getState().initializeFromCookie();
       toast.success("Signed in! Redirecting...", { duration: 2000 });
-      router.push("/");
+      router.push(returnTo);
       router.refresh();
     } finally {
       setPending(false);

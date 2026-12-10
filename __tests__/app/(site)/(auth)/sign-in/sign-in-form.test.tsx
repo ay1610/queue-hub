@@ -90,6 +90,27 @@ describe("SignInForm", () => {
     expect(signInEmail).not.toHaveBeenCalled();
   });
 
+  it("comes back to the page that sent the visitor here after an email sign-in", async () => {
+    signInEmail.mockResolvedValue({ data: {}, error: null });
+    render(<SignInForm signUpEnabled={false} returnTo="/tv/1396" />);
+    fillAndSubmit("john@mail.com", "password123");
+    await waitFor(() => {
+      expect(signInEmail).toHaveBeenCalledWith(
+        { email: "john@mail.com", password: "password123", callbackURL: "/tv/1396" },
+        undefined
+      );
+    });
+  });
+
+  it("comes back to the page that sent the visitor here after Try the demo", async () => {
+    signInAnonymous.mockResolvedValue({ data: {}, error: null });
+    render(<SignInForm signUpEnabled={false} returnTo="/movie/550" />);
+    fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
+    await waitFor(() => {
+      expect(router.push).toHaveBeenCalledWith("/movie/550");
+    });
+  });
+
   it("shows exactly one error toast with the server message on a failed sign-in", async () => {
     signInEmail.mockResolvedValue({ data: null, error: { message: "Invalid email or password" } });
     render(<SignInForm signUpEnabled={false} />);

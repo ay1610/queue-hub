@@ -25,7 +25,14 @@ import auth from "../auth.module.css";
 import primary from "@/components/bench/bench-primary.module.css";
 import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
-export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
+export function SignInForm({
+  signUpEnabled,
+  returnTo = "/",
+}: {
+  signUpEnabled: boolean;
+  /** Where to land after signing in, already checked to be a path on this site. */
+  returnTo?: string;
+}) {
   const form = useForm<z.infer<typeof signInFormSchema>>({
     resolver: zodResolver(signInFormSchema),
     defaultValues: {
@@ -62,11 +69,11 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
 
   async function onSubmit({ email, password }: z.infer<typeof signInFormSchema>) {
     await signIn(() =>
-      authClient.signIn.email({ email, password, callbackURL: "/" }, turnstile.fetchOptions)
+      authClient.signIn.email({ email, password, callbackURL: returnTo }, turnstile.fetchOptions)
     );
   }
 
-  const { tryDemo: onTryDemo, pending: demoPending } = useTryDemo(turnstile);
+  const { tryDemo: onTryDemo, pending: demoPending } = useTryDemo(turnstile, returnTo);
 
   const busy = demoPending || form.formState.isSubmitting || !turnstile.ready;
 

@@ -1,7 +1,7 @@
-
 import { getProtectedUser } from "@/lib/auth-helpers";
 import { Metadata } from "next";
 import { Suspense } from "react";
+import { RailPage, RailPageHead } from "@/components/rail/Rail";
 import TrendingSection, { TrendingSectionFallback } from "./TrendingSection";
 
 export const metadata: Metadata = {
@@ -15,16 +15,11 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const user = await getProtectedUser();
+  await getProtectedUser(); // Redirects to sign-in if not authenticated
 
   return (
-    <main className="container mx-auto px-4 py-8" aria-label="Home Page">
-      <header className="mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold">Welcome to Queue Hub, {user?.name || "User"}</h1>
-        <p className="mt-2 text-muted-foreground">
-          Discover trending movies and TV shows and build your watch list.
-        </p>
-      </header>
+    <RailPage label="Home Page">
+      <RailPageHead title="Trending this week" note="Save a title to your queue, or pass it to a friend." />
 
       <Suspense fallback={<TrendingSectionFallback mediaType="movie" />}>
         <TrendingSection mediaType="movie" />
@@ -33,6 +28,6 @@ export default async function Page() {
       <Suspense fallback={<TrendingSectionFallback mediaType="tv" />}>
         <TrendingSection mediaType="tv" />
       </Suspense>
-    </main>
+    </RailPage>
   );
 }

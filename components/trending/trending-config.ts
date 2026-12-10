@@ -6,12 +6,10 @@ export const TRENDING = {
     heading: "Trending Movies",
     plural: "movies",
     feedPath: "/trending/movies",
-    homeSectionMargin: "mt-8",
   },
   tv: {
     heading: "Trending TV Shows",
     plural: "TV shows",
     feedPath: "/trending/tv-server",
-    homeSectionMargin: "mt-12",
   },
 } as const satisfies Record<MediaType, object>;

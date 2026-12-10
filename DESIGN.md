@@ -93,6 +93,7 @@ spacing:
   cell: "clamp(8.25rem, 13vw, 14.5rem)"
   cell-lg: "clamp(10.5rem, 17vw, 16rem)"
   frame-gap: "clamp(0.75rem, 1.4vw, 1.5rem)"
+  cell-grid: "clamp(9rem, 15vw, 14.5rem)"
 components:
   button-primary:
     backgroundColor: "{colors.cobalt}"
@@ -129,6 +130,31 @@ components:
     rounded: "{rounded.none}"
     padding: "0.85rem 1rem"
     width: "max-content"
+  button-header:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.on-cobalt}"
+    rounded: "{rounded.none}"
+    padding: "0 1.25rem"
+    height: "2.5rem"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 1.25rem"
+    height: "2.5rem"
+  button-ghost-hover:
+    textColor: "{colors.cobalt}"
+  field:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    height: "2.5rem"
+  title-card:
+    textColor: "{colors.ink}"
+    width: "{spacing.cell}"
+  projected-frame:
+    backgroundColor: "{colors.frame}"
+    rounded: "{rounded.none}"
 ---
 
 # Design System: Queue Hub
@@ -143,7 +169,7 @@ The interface is flat and square, like film stock and a cutting table. Depth com
 
 Motion copies the machine. Frames step onto the rail in six hard steps, like film pulled through a gate. State changes use one curve, briefly.
 
-The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file until routes migrate to the bench tokens. They are not part of this system.
+The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). Every route in the app now draws from the bench tokens: the front door, the app chrome, sign-in and sign-up, home, trending, search, the title page and the watch list. Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file for the few pieces listed under "Not yet on the bench" at the end of this file. They are not part of this system.
 
 **Key Characteristics:**
 - Light-first, with a real dark theme on the same token names.
@@ -184,9 +210,11 @@ Cool, quiet neutrals on a white bench, with a single saturated cobalt kept for m
 
 ### Hierarchy
 - **Display** (800, `wdth` 62, uppercase, clamp(2.75rem, 6.6vw, 6rem), line-height 0.92, balanced wrap): the single hook on a surface.
-- **Headline** (800, `wdth` 62, uppercase, clamp(2rem, 3.8vw, 3.75rem), line-height 0.95, balanced wrap): section headings. Each phrase is a no-wrap span ("Pick it." / "Pass it on." / "Get one back."), so lines break only between phrases, never inside one.
+- **Page title** (800, `wdth` 62, uppercase, clamp(2.25rem, 5vw, 4rem), line-height 0.95, balanced wrap): the heading of an app screen ("Trending this week", "Results for …"). The title page uses clamp(2.25rem, 5vw, 4.25rem); sign-in and sign-up use clamp(2.75rem, 9vw, 4rem) at line-height 0.92.
+- **Headline** (800, `wdth` 62, uppercase, clamp(2rem, 3.8vw, 3.75rem), line-height 0.95, balanced wrap): section headings. "Watch List" and "Recommendations" use it, and "Where to watch" uses a smaller step, clamp(1.75rem, 3.2vw, 2.75rem). Each phrase is a no-wrap span ("Pick it." / "Pass it on." / "Get one back."), so lines break only between phrases, never inside one.
 - **Wordmark** (800, `wdth` 62, uppercase, 1.375rem, tracking 0.02em): "QUEUE HUB" beside the mark.
-- **Title** (800, `wdth` 72, uppercase, 1.125rem, tracking 0.04em): the verb that leads a frame's caption ("Pick it"), in ink above muted text.
+- **Title** (800, `wdth` 72, uppercase, 1.125rem, tracking 0.04em): the verb that leads a frame's caption ("Pick it"), in ink above muted text. A rail's own heading ("Trending movies") uses the same cut at 1.375rem.
+- **Card name** (700, `wdth` 100, 1rem, line-height 1.25, two lines at most): a Title's name under its frame, in ink. The genre under it is 0.8125rem in muted.
 - **Body** (400, `wdth` 100, clamp(1rem, 1.15vw, 1.1875rem), line-height 1.5, max 42ch): pitch and running text, in muted. Captions use 1rem at the same line-height.
 - **Note** (600, `wdth` 100, 1.0625rem, line-height 1.3): the quoted text of a Recommendation note.
 - **Label** (700, `wdth` 72, uppercase, 0.9375-1rem, tracking 0.08em): text links and secondary actions.
@@ -208,6 +236,14 @@ Under 40rem a large-frame strip turns and runs as a vertical film. The band beco
 
 Below the rail, the lede is one column. From 64rem it becomes two columns (1.55fr / minmax(20rem, 1fr)), bottom-aligned, with the display hook on the left and the pitch and actions on the right. Under 40rem the action row stacks, the primary button runs full width, and the secondary link centers below it. The page is at least 100dvh tall and the footer is pushed to the bottom.
 
+### App screens
+Every app screen sits between the header and the footer on the bench ground and starts with a page title on the gutter (clamp(1.5rem, 3vw, 2.5rem) above, clamp(1.25rem, 2.5vw, 2rem) below), with an optional muted note under it at 52ch.
+- **Home:** one titled rail per media type. Each rail section has a heading line (rail title on the left, a "See all" secondary link on the right) above a rail band, with clamp(2rem, 4vw, 3.5rem) between sections.
+- **Trending and search:** a result grid on the gutter, not on a band, because it is a long list rather than a strip. Trending loads more as you scroll.
+- **Watch list:** the saved Titles sit on one rail band, laid out as a wrapping grid of `cell-grid` frames (1.75rem between rows) rather than a single scrolling strip, each numbered with its edge print above the frame. Recommendations follow in their own section on the ground, 3rem below, with a second rail.
+- **Title page:** the backdrop in a projected frame on the gutter (16:9, at most 34rem tall), then a sheet with the poster beside the title block. From 48rem the sheet is two columns (14rem / the rest) and the poster sticks 1.5rem from the top as the text scrolls; under 48rem the poster sits above the text at min(11rem, 46vw). "Where to watch" closes the page as a rail band of its own.
+- **Sign-in and sign-up:** one centred panel, at most 26rem wide, on the ground.
+
 ### Named Rules
 **The Same Frame Rule.** Every frame in a strip is the same size. Rank and order come from position and edge-print numbers, never from making a frame bigger.
 
@@ -225,7 +261,7 @@ The system is flat. Depth is tonal: ground, rail and frame are three steps of on
 
 Square cuts everywhere: zero radius on frames, buttons, tape, notes and bands. The only rounded geometry is the sprocket hole (2px corners), in the perforation rows, the primary button's punched ends and the mark.
 
-Frame windows are 2:3 and have one corner punched: a 0.875rem diagonal clip at the top right. The selected-frame outline is drawn on the cell, 7px outside the window, so the punched corner does not clip it. Marks laid on the film sit slightly off square: the tape band at -2deg and the note at -1.5deg. A note that folds back from a strip's last frame tilts the other way (+1.5deg); in the vertical film it sits at -1deg.
+Frame windows are 2:3 and have one corner punched: a 0.875rem diagonal clip at the top right. The projected frame on the title page punches the same corner at 1.5rem, in proportion to its size. The selected-frame outline is drawn on the cell, 7px outside the window, so the punched corner does not clip it. Marks laid on the film sit slightly off square: the tape band at -2deg and the note at -1.5deg. A note that folds back from a strip's last frame tilts the other way (+1.5deg); in the vertical film it sits at -1deg.
 
 ### Named Rules
 **The Square Cut Rule.** No border radius on any surface. If a corner needs character, punch it (diagonal clip), don't round it.
@@ -253,7 +289,7 @@ A 2:3 window in frame grey with a 3px frame line, the top-right corner punched, 
 - **Selected frame:** a 3px cobalt outline around the cell, 7px outside the window. The selected frame's edge number turns cobalt.
 
 ### Tape band (signature)
-The state mark laid across the top of a frame: a cobalt strip with on-cobalt tape type, rotated -2deg, overlapping the frame's top edge by 0.5rem at 0.5rem from the left. Its text names the state in a few words: "In your queue", "Sent with a note", "No. 1 this week".
+The state mark laid across the top of a frame: a cobalt strip with on-cobalt tape type, rotated -2deg, overlapping the frame's top edge by 0.5rem at 0.5rem from the left. Its text names the state in a few words: "On your list" on a Title card, "Demo" on the wordmark for a Demo Guest, "Sent with a note" or "No. 1 this week" on the front door.
 
 ### Recommendation note (signature)
 The note that travels with a Recommendation: a ground-colored slip with a 1px frame-grey border, padding 0.85rem 1rem, max 12.5rem wide. It is rotated -1.5deg, lifted with the note shadow, and overlaps the frame's lower right (from 62% across, 1.25rem above the bottom). It holds the quote in note type and a cobalt small-label caption naming the sender.
@@ -262,6 +298,40 @@ The note that travels with a Recommendation: a ground-colored slip with a 1px fr
 
 ### Wordmark and mark
 The mark is one film frame: an ink square with four sprocket holes down each side, a ground-colored picture area with its top-right corner punched, and a cobalt tape flag across the top. It is drawn from bench tokens, so it follows the theme. The wordmark pairs the mark at 1.75rem with "QUEUE HUB" in wordmark type, 0.625rem apart. `app/icon.svg` is the same drawing with light-theme colors fixed.
+
+### App chrome
+- **Header:** a ground band with a 1px frame-grey line under it, on the gutter. The wordmark leads; a Demo Guest gets a "Demo" tape mark beside it. Primary navigation is condensed-caps labels (0.9375rem, ink, cobalt on hover). The current page is underlined in cobalt (2px, offset 0.5em). The search field sits at the right on wide screens and drops to a full-width row under 48rem (`md`).
+- **Header button:** the signed-out "Sign in" action. A square cobalt strip 2.5rem tall in button type at 0.9375rem, with the same hover and active mixes as the primary button but no sprocket holes, because it is small.
+- **Ghost button:** a secondary action that has to be a button ("Sign out"). Square, 2px ink line, transparent fill, button type at 0.9375rem. On hover the text and line turn cobalt.
+- **Icon button:** a square 2.5rem hit area with no line (menu, settings, profile). On hover or while its menu is open it takes a rail-grey fill and the icon turns cobalt.
+- **Field:** the search box. 2.5rem tall, ground fill, a 1px frame-grey line that turns cobalt on focus, muted placeholder.
+- **Drawer (under 48rem):** the menu slides in from the right as a ground panel, min(86vw, 22rem) wide, edged with a 3px frame line, over a 55% black scrim. Its links are full-width label rows 3rem tall, split by 1px frame-grey lines.
+- **Theme sheet and popovers:** ground panels edged with a 3px frame line. A theme choice is a full-width label row; the chosen one carries a 2px cobalt outline, which is a selection mark under the Cobalt Marks Rule.
+- **Footer:** ground, a 1px frame-grey line above, small muted text with the TMDB credit, on the gutter.
+
+### Title card
+The frame as it appears on every list in the app: home rails, trending, search, the watch list and Recommendations. It is a frame window with the poster filling it (or "No image" in small label, ink, at the bottom left), and under it:
+- **Edge row:** one line, always one line tall so cards line up, printed in small label. The rating sits on the left (the number in ink, its source in muted) and the runtime on the right, in muted.
+- **Caption:** the card name and genre, linking to the title page like the frame does. The name underlines on hover.
+- **Tape:** "On your list" across the frame's top left when the Title is on the watch list, inside the frame's box so it never covers the row above.
+- **Note:** on a Recommendation, the note sits under the caption, not on the frame. It is the Recommendation note at a smaller size (padding 0.6rem 0.75rem, a 0.9375rem quote clamped to four lines, -1deg rotation) and without the note shadow, because on a dense grid it reads as part of the card. Reduced motion takes the rotation off.
+- **Actions:** square 2.75rem icon buttons under the card: add to or remove from the watch list, and recommend to a friend.
+
+### Rail section
+The home screen's unit: a heading line on the gutter (rail title, plus a "See all" secondary link when there is a fuller list) above a rail band. A loading rail shows empty punched frame windows on the band and is marked busy for assistive tech. The watch list's loading state uses the same empty windows at 60% opacity, stepping between 60% and 30% (1.2s, `steps(4, end)`), still under reduced motion.
+
+### Sign-in and sign-up
+- **Panel:** page title, a muted lede at 42ch, then the page's one primary action at full width ("Try the demo" on sign-in, "Create account" on sign-up).
+- **Divider:** a small label in muted ("or sign in with email") with a 1px frame-grey rule either side, like a label printed on the film edge.
+- **Input:** square, 2.75rem tall, ground fill, a 1px sprocket-grey line, label above it in condensed caps (0.8125rem, ink). Focus turns the line cobalt and adds a 2px cobalt outline at 0 offset.
+- **Secondary button:** the form's own submit when the primary action is the demo. Full width, square, a 2px ink line on transparent, button type at 1rem. On hover it fills with ink and the text turns ground. It is quieter than the cobalt leader on purpose.
+- **Switch line:** "No account yet? Sign up" (or "Already have an account? Sign in") in muted, with the link in label type and the secondary-link underline.
+
+### Title page
+- **Projected frame:** the backdrop held in a frame line like a poster, with a 1.5rem punched corner.
+- **Title block:** page title, tagline in note type and muted, then the details line: the rating badge (the score in bold ink on a frame-grey chip, followed by "/ 10"), the runtime as a small label in muted with its value in bold ink, and the genres as a row of the same labels split by sprocket-grey slashes. The overview is body text in ink at 65ch.
+- **Actions:** trailer, watch list and recommend, 0.75rem apart, under the overview.
+- **Where to watch:** a rail band with a 1px frame-grey line above. Its region line comes first, then the provider groups (stream, rent, buy) as small-label headings over rows of provider tiles. A tile is the provider's logo on ground with a 2px frame line, and its name under it at 0.75rem in muted. A muted line says so when a title has no providers in the region.
 
 ## Do's and Don'ts
 
@@ -283,3 +353,13 @@ The mark is one film frame: an ink square with four sprocket holes down each sid
 - **Don't** put muted text on frame grey. It falls below 4.5:1 in both themes (4.25:1 light, 4.39:1 dark). Text on a frame window uses ink.
 - **Don't** put a small uppercase label above a heading as a kicker. Labels belong on frames (tape, edge print, caption), not above headings.
 - **Don't** hard-code hex colors in components. The fixed-color `app/icon.svg` is the only exception.
+
+## Not yet on the bench
+
+These pieces still draw from the legacy shadcn tokens or fixed colours. Each is a known gap, not a pattern to copy.
+- **Trending hero** (`components/shared/MediaHero.tsx`): the backdrop banner at the top of /trending uses black, white, a gradient scrim, drop shadows and a shadcn button.
+- **Card and title-page action buttons** (`WatchLaterButton`, `RecommendFeature`): built on the shadcn `Button`. The card squares them off with class overrides, but the filled state still reads `--primary`, not `--bench-cobalt`.
+- **Status messages:** the empty, error and "Loading more" lines on search and trending, and the error line on the title page, use `text-muted-foreground` and `text-destructive`.
+- **Rating badge on the title page:** its "/ 10" is muted on frame grey, which the Don'ts above rule out (4.25:1 in light). The rating colour scale in YAT-41 replaces this chip.
+- **Error colour:** there is no bench error token yet, so an invalid sign-in field borrows `--destructive` for its line.
+

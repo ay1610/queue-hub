@@ -82,8 +82,15 @@
   min-height: 1.125rem;
 }
 
-.edgeSource {
-  color: var(--bench-ink);
+/* Mark, number and source on one line. The mark and number take the tier colour (lib/rating.ts). */
+.edgeRating {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0 0.375rem;
+}
+
+.edgeValue {
+  font-weight: 800;
 }
 
 .caption {

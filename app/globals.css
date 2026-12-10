@@ -14,6 +14,9 @@
   --color-bench-perf: var(--bench-perf);
   --color-bench-frame-line: var(--bench-frame-line);
   --color-bench-on-cobalt: var(--bench-on-cobalt);
+  --color-bench-rating-poor: var(--bench-rating-poor);
+  --color-bench-rating-average: var(--bench-rating-average);
+  --color-bench-rating-good: var(--bench-rating-good);
   --font-brand: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --ease-gate: cubic-bezier(0.16, 1, 0.3, 1);
   --color-background: var(--background);
@@ -70,6 +73,10 @@
   --bench-perf: #b4bccb;
   --bench-frame-line: #0e1220;
   --bench-on-cobalt: #ffffff;
+  /* Rating scale. Each is >= 4.5:1 on ground, rail and frame. A mark shape backs the hue (RatingMark). */
+  --bench-rating-poor: #a8231c;
+  --bench-rating-average: #7a5200;
+  --bench-rating-good: #14663a;
   --radius: 0px;
   --background: var(--bench-ground);
   --foreground: var(--bench-ink);
@@ -114,6 +121,9 @@
   --bench-perf: #3f4757;
   --bench-frame-line: #07080b;
   --bench-on-cobalt: #0b0d12;
+  --bench-rating-poor: #ff8a80;
+  --bench-rating-average: #f2a33a;
+  --bench-rating-good: #5fd08a;
   --background: var(--bench-ground);
   --foreground: var(--bench-ink);
   --card: var(--bench-ground);

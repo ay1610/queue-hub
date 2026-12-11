@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Plus, Check } from "lucide-react";
+import { Check, Loader2, Plus } from "lucide-react";
 import { useIsInWatchLater, useToggleWatchLater } from "@/lib/watch-later-hooks";
 import { WatchLaterMediaType } from "@/lib/types/watch-later";
 import { toast } from "sonner";
@@ -31,6 +31,8 @@ export function WatchLaterButton({
   variant,
 }: WatchLaterButtonProps) {
   const isActive = useIsInWatchLater(mediaId, mediaType);
+  // Until the list loads, "Watch Later" would be a guess, and a click could remove a saved title.
+  const checking = isActive === undefined;
   const toggle = useToggleWatchLater();
 
   const handleClick = async (e: React.MouseEvent) => {
@@ -76,7 +78,9 @@ export function WatchLaterButton({
   return (
     <Button
       onClick={handleClick}
-      aria-label={isActive ? "In Watch List" : "Watch Later"}
+      disabled={checking}
+      aria-busy={checking || undefined}
+      aria-label={checking ? "Checking watch list" : isActive ? "In Watch List" : "Watch Later"}
       variant={variant ?? (isActive ? "default" : "outline")}
       size={hasTextClass ? "sm" : "icon"}
       className={cn(
@@ -86,7 +90,12 @@ export function WatchLaterButton({
         className
       )}
     >
-      {isActive ? (
+      {checking ? (
+        <Loader2
+          aria-hidden
+          className={cn("h-4 w-4 motion-safe:animate-spin", hasTextClass ? "mr-1" : "")}
+        />
+      ) : isActive ? (
         <Check className={cn(
           "h-4 w-4 transition-all duration-300 ease-out group-hover:scale-110",
           hasTextClass ? "mr-1" : ""
@@ -99,7 +108,7 @@ export function WatchLaterButton({
       )}
       {hasTextClass && (
         <span className="text-xs font-medium whitespace-nowrap overflow-visible">
-          {isActive ? "In Watch List" : "Watch Later"}
+          {checking ? "Checking" : isActive ? "In Watch List" : "Watch Later"}
         </span>
       )}
     </Button>

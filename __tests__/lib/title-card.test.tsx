@@ -94,9 +94,9 @@ describe("TitleCard", () => {
     expect(await screen.findByRole("button", { name: /Watch Later/ })).toBeInTheDocument();
   });
 
-  it("offers only the actions it is given", () => {
+  it("offers only the actions it is given", async () => {
     renderCard({ actions: ["watch-later"] });
-    expect(screen.getByRole("button", { name: /Watch Later/ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Watch Later/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Recommend/ })).not.toBeInTheDocument();
   });
 

@@ -65,11 +65,18 @@ const isTitle =
   (item: WatchLaterItem): boolean =>
     item.mediaId === mediaId && item.mediaType === mediaType;
 
-/** Membership: true when the cached list holds the title. False until the list has loaded. */
-export function useIsInWatchLater(mediaId: number, mediaType: WatchLaterMediaType): boolean {
-  const { data } = useWatchLaterList({
+/**
+ * Membership: true when the cached list holds the title, undefined while the first load is
+ * pending. A failed load reads as false, so a click still reaches toggle() and reports the error.
+ */
+export function useIsInWatchLater(
+  mediaId: number,
+  mediaType: WatchLaterMediaType
+): boolean | undefined {
+  const { data, isPending } = useWatchLaterList({
     select: (response) => response.data.some(isTitle(mediaId, mediaType)),
   });
+  if (isPending) return undefined;
   return data ?? false;
 }
 

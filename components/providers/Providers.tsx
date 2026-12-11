@@ -36,7 +36,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem={true}>
         {children}
         {process.env.NODE_ENV === "development" && <ReactQueryDevtools initialIsOpen={false} />}
       </ThemeProvider>

@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { headers } from "next/headers";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
 import { enrichTitles } from "@/lib/title-enrichment/enrich";
 import { MAX_TITLES_PER_REQUEST } from "@/lib/title-enrichment/types";
 
@@ -20,12 +18,17 @@ const BodySchema = z.object({
 const fail = (status: number, code: string, error: string) =>
   NextResponse.json({ error, code, timestamp: new Date().toISOString() }, { status });
 
-/** Thin adapter over `enrichTitles`: auth, body validation, JSON. Returns `{ data: EnrichmentByTitle }`. */
+/**
+ * Thin adapter over `enrichTitles`: body validation, JSON. Returns `{ data: EnrichmentByTitle }`.
+ *
+ * Open to signed-out callers on purpose. It reads public IMDb facts (runtime, rating), and a
+ * shared Title link must render for someone with no session. The sibling `/api/tmdb` proxy is
+ * open the same way. The cost per call is bounded by the schema: at most
+ * `MAX_TITLES_PER_REQUEST` Titles, each one TMDB id lookup plus two indexed reads. Every
+ * endpoint that writes or reads a user's data still checks the session.
+ */
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session) return fail(401, "AUTH_REQUIRED", "Unauthorized access. Please authenticate.");
-
     const body = BodySchema.safeParse(await request.json().catch(() => null));
     if (!body.success) {
       return fail(

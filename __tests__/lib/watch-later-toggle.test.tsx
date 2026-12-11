@@ -166,7 +166,8 @@ describe("watch-list membership and toggle", () => {
     api.rows.add("603-movie");
     api.hold = true;
     const app = mount();
-    expect(app.shown).toEqual([false]);
+    // Unknown until the list loads, so no button guesses "not saved" (YAT-58).
+    expect(app.shown).toEqual([undefined]);
     await api.drain();
     expect(app.shown).toEqual([true]);
 

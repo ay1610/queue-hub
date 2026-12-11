@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { RatingMark, ratingColour } from "../rating-mark/RatingMark";
 import { WatchLaterButton } from "../watch-later/WatchLaterButton";
 import { RecommendFeature } from "../recommend/RecommendFeature";
 import { PrefetchMediaDetailsOnHover } from "./PrefetchMediaDetailsOnHover";
@@ -123,8 +124,10 @@ export function TitleCard({
 
         <div className={styles.edgeRow}>
           {rating.value > 0 && (
-            <span className={styles.edgePrint}>
-              <span className={styles.edgeSource}>{rating.value.toFixed(1)}</span> {rating.source}
+            <span className={cn(styles.edgePrint, styles.edgeRating)}>
+              <RatingMark rating={rating.value} className={ratingColour(rating.value)} />
+              <span className={cn(styles.edgeValue, ratingColour(rating.value))}>{rating.value.toFixed(1)}</span>{" "}
+              {rating.source}
             </span>
           )}
           {runtime !== "N/A" && (

@@ -174,6 +174,8 @@ Cool, quiet neutrals on a white bench, with a single saturated cobalt kept for m
 
 **The Two Benches Rule.** Every bench color has a light value and a dark value under the same token name. Components read `var(--bench-*)` and never hard-code a hex. The one exception is `app/icon.svg`, which is the light-theme drawing of the mark with fixed colors.
 
+**The Rating Scale Rule.** A rating is poor (under 5.5), average (5.5 to 6.9) or good (7 and up), shown as a small punched mark (down triangle, bar, up triangle) in `rating-poor`, `rating-average` or `rating-good`, never in cobalt. Hue alone never carries the tier; the mark and the screen-reader name do. Each tier color passes 4.5:1 on ground, rail and frame in both themes.
+
 ## Typography
 
 **Display Font:** Archivo (variable, `wdth` axis), with ui-sans-serif, system-ui, sans-serif

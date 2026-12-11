@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { deleteStaleGuests } from "@/lib/guest-cleanup";
+import { deleteStaleApiLimits } from "@/lib/api-rate-limit";
 
 function isAuthorized(request: NextRequest, secret: string): boolean {
   const expected = Buffer.from(`Bearer ${secret}`);
@@ -21,7 +22,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const deleted = await deleteStaleGuests(prisma);
-    return NextResponse.json({ deleted });
+    const rateLimitRows = await deleteStaleApiLimits(prisma);
+    return NextResponse.json({ deleted, rateLimitRows });
   } catch (error) {
     console.error("cleanup-guests failed", error);
     return NextResponse.json({ error: "Cleanup failed" }, { status: 500 });

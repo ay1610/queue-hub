@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { limitByIp } from "@/lib/api-rate-limit";
 
 // Read-only TMDB proxy so the browser never holds the TMDB credential.
 const ALLOWED_ROOTS = new Set(["movie", "tv", "search", "trending", "genre", "watch", "person"]);
@@ -13,6 +14,10 @@ export async function GET(
   if (!ALLOWED_ROOTS.has(path[0]) || !path.every((s) => SEGMENT.test(s))) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
+
+  // Open to signed-out visitors, so each IP gets a budget for the TMDB key.
+  const limited = await limitByIp(request, "tmdb");
+  if (limited) return limited;
 
   const apiKey = process.env.TMDB_API_KEY;
   if (!apiKey) {

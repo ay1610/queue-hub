@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
-const { deleteMany } = vi.hoisted(() => ({ deleteMany: vi.fn() }));
+const { deleteMany, deleteLimits } = vi.hoisted(() => ({ deleteMany: vi.fn(), deleteLimits: vi.fn() }));
 
-vi.mock("@/lib/prisma", () => ({ default: { user: { deleteMany } } }));
+vi.mock("@/lib/prisma", () => ({
+  default: { user: { deleteMany }, rateLimit: { deleteMany: deleteLimits } },
+}));
 
 const call = async (authorization?: string) => {
   const { GET } = await import("@/app/api/cron/cleanup-guests/route");
@@ -15,6 +17,8 @@ describe("GET /api/cron/cleanup-guests", () => {
   beforeEach(() => {
     deleteMany.mockReset();
     deleteMany.mockResolvedValue({ count: 3 });
+    deleteLimits.mockReset();
+    deleteLimits.mockResolvedValue({ count: 2 });
     vi.stubEnv("CRON_SECRET", "s3cret");
   });
   afterEach(() => vi.unstubAllEnvs());
@@ -48,7 +52,7 @@ describe("GET /api/cron/cleanup-guests", () => {
   it("returns the deleted count for the right secret", async () => {
     const res = await call("Bearer s3cret");
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ deleted: 3 });
+    expect(await res.json()).toEqual({ deleted: 3, rateLimitRows: 2 });
   });
 
   it("deletes only anonymous, non-House users with no session since 7 days ago", async () => {
@@ -63,6 +67,15 @@ describe("GET /api/cron/cleanup-guests", () => {
     const ageDays = (Date.now() - cutoff.getTime()) / 86_400_000;
     expect(ageDays).toBeGreaterThan(6.99);
     expect(ageDays).toBeLessThan(7.01);
+  });
+
+  it("deletes only API rate-limit windows idle for a day, never better-auth's rows", async () => {
+    await call("Bearer s3cret");
+    const where = deleteLimits.mock.calls[0][0].where;
+    expect(where.key).toEqual({ startsWith: "api:" });
+    const ageHours = (Date.now() - Number(where.lastRequest.lt)) / 3_600_000;
+    expect(ageHours).toBeGreaterThan(23.99);
+    expect(ageHours).toBeLessThan(24.01);
   });
 
   it("returns 500 when the delete fails", async () => {

@@ -52,7 +52,7 @@ export function PrefetchMediaDetailsOnHover({
   }, []);
 
   return (
-    <div onMouseEnter={debouncedPrefetch} onTouchStart={debouncedPrefetch}>
+    <div className="h-full" onMouseEnter={debouncedPrefetch} onTouchStart={debouncedPrefetch}>
       {children}
     </div>
   );

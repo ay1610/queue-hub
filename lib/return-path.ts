@@ -29,10 +29,14 @@ export function parseReturnPath(raw: unknown): ReturnPath {
   }
   // An encoded slash, backslash or control character must not decode into a host or an auth page.
   if (!isSafe(decoded)) return DEFAULT_RETURN_PATH;
-  // Last guard: the path must still resolve to this origin.
+  // Last guard: the path must still resolve to this origin, and after dot segments resolve
+  // ("/..//evil.com" becomes "//evil.com") it must not start with "//", which a later redirect
+  // would send as a protocol-relative URL to another host. Return the resolved form.
   const base = "http://return-path.invalid";
-  if (new URL(raw, base).origin !== base) return DEFAULT_RETURN_PATH;
-  return raw as ReturnPath;
+  const url = new URL(raw, base);
+  const resolved = `${url.pathname}${url.search}${url.hash}`;
+  if (url.origin !== base || !isSafe(resolved)) return DEFAULT_RETURN_PATH;
+  return resolved as ReturnPath;
 }
 
 /** `/sign-in` or `/sign-up` link that returns to `from`. Leaves `next` off when there is nowhere to return to. */

@@ -37,8 +37,16 @@ describe("parseReturnPath", () => {
     ["sign-up", "/sign-up"],
     ["sign-up subpath", "/sign-up/x"],
     ["too long", `/${"a".repeat(3000)}`],
+    ["dot segments to a host", "/..//evil.com"],
+    ["nested dot segments to a host", "/a/../..//evil.com"],
+    ["encoded dot segments to a host", "/%2e%2e//evil.com"],
+    ["dot segments to sign-in", "/movie/../sign-in"],
   ])("rejects %s", (_name, raw) => {
     expect(parseReturnPath(raw)).toBe("/home");
+  });
+
+  it("returns the path with dot segments resolved", () => {
+    expect(parseReturnPath("/movie/./550")).toBe("/movie/550");
   });
 
   it.each([undefined, null, 42, ["/movie/550"], {}])("rejects non-string %j", (raw) => {

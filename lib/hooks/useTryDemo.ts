@@ -6,13 +6,17 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useRegionStore } from "@/lib/stores/region-store";
 import type { useTurnstile } from "@/components/turnstile";
+import { DEFAULT_RETURN_PATH, type ReturnPath } from "@/lib/return-path";
 
 /**
  * "Try the demo": creates a Guest, then sends them into the app.
  * Shared by the front door and the sign-in form, which pass in the Turnstile widget guarding them.
- * Unlike the email sign-in, the response carries no redirect, so this navigates itself.
+ * Lands on `next`, the page they came from. Unlike the email sign-in, the response carries no redirect, so this navigates itself.
  */
-export function useTryDemo(turnstile: ReturnType<typeof useTurnstile>) {
+export function useTryDemo(
+  turnstile: ReturnType<typeof useTurnstile>,
+  next: ReturnPath = DEFAULT_RETURN_PATH
+) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -29,7 +33,7 @@ export function useTryDemo(turnstile: ReturnType<typeof useTurnstile>) {
       }
       useRegionStore.getState().initializeFromCookie();
       toast.success("Signed in! Redirecting...", { duration: 2000 });
-      router.push("/");
+      router.push(next);
       router.refresh();
     } finally {
       setPending(false);

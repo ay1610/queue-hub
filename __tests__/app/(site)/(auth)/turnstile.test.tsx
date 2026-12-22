@@ -6,7 +6,10 @@ import { SignInForm } from "@/app/(site)/(auth)/sign-in/sign-in-form";
 import SignUp from "@/app/(site)/(auth)/sign-up/page";
 import { authClient } from "@/lib/auth-client";
 
-vi.mock("next/navigation", () => ({ useRouter: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("sonner", () => ({
   toast: { loading: vi.fn(), dismiss: vi.fn(), success: vi.fn(), error: vi.fn() },
 }));
@@ -116,7 +119,9 @@ describe("Turnstile on the auth forms", () => {
       expect(screen.getByRole("button", { name: /create account/i })).toBeDisabled();
 
       solveChallenge("token-2");
-      await waitFor(() => expect(screen.getByRole("button", { name: /create account/i })).toBeEnabled());
+      await waitFor(() =>
+        expect(screen.getByRole("button", { name: /create account/i })).toBeEnabled()
+      );
 
       fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "John Doe" } });
       fireEvent.change(screen.getByLabelText(/email/i), { target: { value: "john@mail.com" } });

@@ -56,7 +56,7 @@
       { "name": "chrome", "value": "48rem", "purpose": "Below: the header's nav and account actions move into a drawer from the right and the search field drops to a full-width row. From: the title page sheet becomes two columns (14rem poster / text) with a sticky poster." },
       { "name": "lede-split", "value": "64rem", "purpose": "From: lede becomes two columns (1.55fr / minmax(20rem, 1fr))." }
     ],
-    "legacy": "Every route now draws from the bench tokens. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for the pieces DESIGN.md lists under 'Not yet on the bench': the recommend dialog and the home error page. They are not part of this system."
+    "legacy": "Every screen draws from the bench tokens except two, the recommend dialog and the home error page. DESIGN.md lists them under 'Not yet on the bench'. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for those two. They are not part of this system."
   },
   "components": [
     {

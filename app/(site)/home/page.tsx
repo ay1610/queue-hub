@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  await getProtectedUser(); // Redirects to sign-in if not authenticated
+  await getProtectedUser("/home"); // Redirects to sign-in if not authenticated
 
   return (
     <RailPage label="Home Page">

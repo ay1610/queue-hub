@@ -1,12 +1,13 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi, type Mock } from "vitest";
 import SignUp from "@/app/(site)/(auth)/sign-up/page";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
-vi.mock("next/navigation", () => ({ useRouter: vi.fn() }));
+const search = vi.hoisted(() => ({ params: new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ useRouter: vi.fn(), useSearchParams: () => search.params }));
 vi.mock("sonner", () => ({
   toast: { loading: vi.fn(), dismiss: vi.fn(), success: vi.fn(), error: vi.fn() },
 }));
@@ -35,6 +36,7 @@ describe("SignUp Page", () => {
   const refresh = vi.fn();
   beforeEach(() => {
     vi.clearAllMocks();
+    search.params = new URLSearchParams();
     (useRouter as unknown as Mock).mockReturnValue({ push, refresh });
   });
 
@@ -80,7 +82,7 @@ describe("SignUp Page", () => {
           email: "john@mail.com",
           password: "password123",
           name: "John Doe",
-          callbackURL: "/",
+          callbackURL: "/home",
         }),
         undefined
       );
@@ -88,9 +90,33 @@ describe("SignUp Page", () => {
         "Account created! Welcome to Queue Hub.",
         expect.any(Object)
       );
-      expect(push).toHaveBeenCalledWith("/");
+      expect(push).toHaveBeenCalledWith("/home");
     });
     expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it("returns to the page they came from, and ignores an unsafe next", async () => {
+    signUpEmail.mockResolvedValue({ data: {}, error: null });
+    search.params = new URLSearchParams({ next: "/movie/550" });
+    render(<SignUp />);
+    expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute(
+      "href",
+      "/sign-in?next=%2Fmovie%2F550"
+    );
+    fillAndSubmit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/movie/550"));
+    expect(signUpEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ callbackURL: "/movie/550" }),
+      undefined
+    );
+
+    push.mockClear();
+    signUpEmail.mockClear();
+    search.params = new URLSearchParams({ next: "//evil.com" });
+    cleanup();
+    render(<SignUp />);
+    fillAndSubmit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/home"));
   });
 
   it("shows exactly one error toast with the server message on failure", async () => {

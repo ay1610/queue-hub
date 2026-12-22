@@ -115,7 +115,7 @@
 }
 
 .input[aria-invalid="true"] {
-  border-color: var(--destructive);
+  border-color: var(--bench-error);
 }
 
 /* Secondary action: a flat ink-lined cut, quieter than the cobalt leader. */

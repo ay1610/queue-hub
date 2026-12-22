@@ -10,6 +10,7 @@
   --color-bench-frame: var(--bench-frame);
   --color-bench-ink: var(--bench-ink);
   --color-bench-muted: var(--bench-muted);
+  --color-bench-error: var(--bench-error);
   --color-bench-cobalt: var(--bench-cobalt);
   --color-bench-perf: var(--bench-perf);
   --color-bench-frame-line: var(--bench-frame-line);
@@ -73,6 +74,8 @@
   --bench-perf: #b4bccb;
   --bench-frame-line: #0e1220;
   --bench-on-cobalt: #ffffff;
+  /* Error. Magenta-leaning, so a failed request never reads as a "poor" rating. >= 4.5:1 on ground, rail and frame. */
+  --bench-error: #a40d62;
   /* Rating scale. Each is >= 4.5:1 on ground, rail and frame. A mark shape backs the hue (RatingMark). */
   --bench-rating-poor: #a8231c;
   --bench-rating-average: #7a5200;
@@ -121,6 +124,7 @@
   --bench-perf: #3f4757;
   --bench-frame-line: #07080b;
   --bench-on-cobalt: #0b0d12;
+  --bench-error: #ff85b8;
   --bench-rating-poor: #ff8a80;
   --bench-rating-average: #f2a33a;
   --bench-rating-good: #5fd08a;

@@ -130,7 +130,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
   if (error) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="text-lg text-destructive">Failed to load trending {copy.plural}</div>
+        <div className="text-lg text-bench-error">Failed to load trending {copy.plural}</div>
       </div>
     );
   }
@@ -138,7 +138,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
   if (!items.length) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="text-lg">No trending {copy.plural} found</div>
+        <div className="text-lg text-bench-muted">No trending {copy.plural} found</div>
       </div>
     );
   }
@@ -192,7 +192,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
             })}
           </div>
           {isFetchingNextPage && (
-            <div className="text-center col-span-full py-4">Loading more...</div>
+            <div className="text-center col-span-full py-4 text-bench-muted">Loading more...</div>
           )}
         </RailGutter>
       </RailSection>

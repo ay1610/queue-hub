@@ -76,15 +76,15 @@ function SearchPage() {
           <div className="py-12">
             {query.length > 0 ? (
               <>
-                <p className="text-muted-foreground text-lg">
+                <p className="text-bench-muted text-lg">
                   No results found for &ldquo;{query}&rdquo;
                 </p>
-                <p className="text-muted-foreground text-sm mt-2">
+                <p className="text-bench-muted text-sm mt-2">
                   Try searching with different keywords
                 </p>
               </>
             ) : (
-              <p className="text-muted-foreground text-lg">Start searching to see results.</p>
+              <p className="text-bench-muted text-lg">Start searching to see results.</p>
             )}
           </div>
         )}

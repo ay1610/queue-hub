@@ -22,7 +22,7 @@ export function MediaRatingBadge({ voteAverage, votes = 0 }: MediaRatingBadgePro
         <div className="inline-flex items-baseline gap-1.5 bg-bench-frame px-2.5 py-1 text-sm font-bold tabular-nums text-bench-ink">
           <RatingMark rating={rating} className={ratingColour(rating)} />
           <span className={`font-extrabold ${ratingColour(rating)}`}>{rating.toFixed(1)}</span>
-          <span className="text-xs font-bold uppercase tracking-[0.08em] text-bench-muted">/ 10</span>
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-bench-ink">/ 10</span>
         </div>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Plus, SendIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { benchAction } from "@/components/ui/bench-action";
 import { authHref } from "@/lib/return-path";
 
 /**
@@ -12,21 +12,18 @@ import { authHref } from "@/lib/return-path";
  * on a request.
  */
 export function SignedOutActions({ className }: { className?: string }) {
+  const action = benchAction({ size: "text", className });
   const signIn = authHref("/sign-in", usePathname());
   return (
     <>
-      <Button asChild variant="outline" size="sm" className={className}>
-        <Link href={signIn} aria-label="Sign in to add to Watch Later">
-          <Plus className="mr-1 h-4 w-4" aria-hidden />
-          <span>Watch Later</span>
-        </Link>
-      </Button>
-      <Button asChild variant="outline" size="sm" className={className}>
-        <Link href={signIn} aria-label="Sign in to recommend to a friend">
-          <SendIcon className="mr-1 h-4 w-4" aria-hidden />
-          <span>Recommend</span>
-        </Link>
-      </Button>
+      <Link href={signIn} aria-label="Sign in to add to Watch Later" className={action}>
+        <Plus aria-hidden />
+        <span>Watch Later</span>
+      </Link>
+      <Link href={signIn} aria-label="Sign in to recommend to a friend" className={action}>
+        <SendIcon aria-hidden />
+        <span>Recommend</span>
+      </Link>
     </>
   );
 }

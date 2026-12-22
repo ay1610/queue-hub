@@ -11,10 +11,6 @@ interface MediaContentProps {
   detail: TitleDetail;
 }
 
-/** Square, flat action marks in the button type. The state fills (cobalt) come from the buttons. */
-const ACTION =
-  "h-11 w-auto rounded-none border-2 border-bench-ink px-4 py-0 shadow-none uppercase tracking-[0.1em] [font-variation-settings:'wdth'_72] [&_span]:text-sm [&_span]:font-extrabold";
-
 export function MediaContent({ detail }: MediaContentProps) {
   const { id, mediaType, title, tagline, overview, genres, trailer, runtime, rating } = detail;
   // A Guest has a session, so only a visitor with none is sent to sign in. While the session
@@ -57,18 +53,16 @@ export function MediaContent({ detail }: MediaContentProps) {
               mediaType={mediaType}
               title={title}
               showText
-              className={ACTION}
             />
             <RecommendFeature
               mediaId={id}
               mediaType={mediaType}
               mediaTitle={title}
               showText
-              className={ACTION}
             />
           </>
         ) : (
-          !isPending && <SignedOutActions className={ACTION} />
+          !isPending && <SignedOutActions />
         )}
       </div>
 

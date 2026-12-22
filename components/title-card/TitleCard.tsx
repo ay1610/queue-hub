@@ -62,9 +62,6 @@ function shownRating(title: CardTitle, enrichment?: TitleEnrichment) {
   };
 }
 
-/** Action buttons are square, 44px, and sit outside the poster link. */
-const ACTION_BUTTON = "size-11 sm:size-11 shrink-0 rounded-none p-0 shadow-none";
-
 /**
  * One poster frame for every screen: a punched window, the rating printed on the edge,
  * the title below, a tape band when the Title is on the watch list, and the note when
@@ -157,7 +154,6 @@ export function TitleCard({
                 mediaType={mediaType}
                 title={name}
                 showText={false}
-                className={ACTION_BUTTON}
               />
             )}
             {canRecommend && (
@@ -166,7 +162,6 @@ export function TitleCard({
                 mediaType={mediaType}
                 mediaTitle={name}
                 showText={false}
-                className={cn(ACTION_BUTTON, "p-3 sm:p-3")}
               />
             )}
           </div>

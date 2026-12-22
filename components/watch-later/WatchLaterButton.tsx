@@ -1,25 +1,19 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/ui/button";
+import { benchAction } from "@/components/ui/bench-action";
 import { Check, Loader2, Plus } from "lucide-react";
 import { useIsInWatchLater, useToggleWatchLater } from "@/lib/watch-later-hooks";
 import { WatchLaterMediaType } from "@/lib/types/watch-later";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 
 interface WatchLaterButtonProps {
   mediaId: number;
   mediaType: WatchLaterMediaType;
   className?: string;
   title?: string; // Optional title for the media item to display in toast
-  /**
-   * Force showing text label next to the icon. If undefined, we'll infer based on width classes
-   * (w-auto or w-full). This avoids accidental text rendering for tiny icon buttons like w-8/w-9.
-   */
+  /** Text strip (title page) instead of the 2.75rem icon square (card). */
   showText?: boolean;
-  /** Optional override for the underlying button variant (default/outline/ghost/secondary) */
-  variant?: "default" | "outline" | "ghost" | "secondary" | "destructive" | "link";
 }
 
 export function WatchLaterButton({
@@ -27,8 +21,7 @@ export function WatchLaterButton({
   mediaType,
   className,
   title,
-  showText,
-  variant,
+  showText = false,
 }: WatchLaterButtonProps) {
   const isActive = useIsInWatchLater(mediaId, mediaType);
   // Until the list loads, "Watch Later" would be a guess, and a click could remove a saved title.
@@ -68,49 +61,29 @@ export function WatchLaterButton({
     }
   };
 
-  // Determine whether text is shown
-  // Prefer explicit prop; otherwise only enable for wide buttons (w-auto or w-full)
-  const hasTextClass =
-    typeof showText === "boolean"
-      ? showText
-      : Boolean(className?.includes("w-auto") || className?.includes("w-full"));
-
   return (
-    <Button
+    <button
+      type="button"
       onClick={handleClick}
       disabled={checking}
       aria-busy={checking || undefined}
       aria-label={checking ? "Checking watch list" : isActive ? "In Watch List" : "Watch Later"}
-      variant={variant ?? (isActive ? "default" : "outline")}
-      size={hasTextClass ? "sm" : "icon"}
-      className={cn(
-        "relative transition-all duration-200 group whitespace-nowrap",
-        // Only apply filled active style if caller didn't supply a custom variant
-        (!variant && isActive) && "bg-primary/90 text-primary-foreground hover:bg-primary",
-        className
-      )}
+      className={benchAction({
+        size: showText ? "text" : "icon",
+        marked: isActive === true,
+        className,
+      })}
     >
       {checking ? (
-        <Loader2
-          aria-hidden
-          className={cn("h-4 w-4 motion-safe:animate-spin", hasTextClass ? "mr-1" : "")}
-        />
+        <Loader2 aria-hidden className="motion-safe:animate-spin" />
       ) : isActive ? (
-        <Check className={cn(
-          "h-4 w-4 transition-all duration-300 ease-out group-hover:scale-110",
-          hasTextClass ? "mr-1" : ""
-        )} />
+        <Check aria-hidden />
       ) : (
-        <Plus className={cn(
-          "h-4 w-4 transition-all duration-300 ease-out group-hover:scale-110",
-          hasTextClass ? "mr-1" : ""
-        )} />
+        <Plus aria-hidden />
       )}
-      {hasTextClass && (
-        <span className="text-xs font-medium whitespace-nowrap overflow-visible">
-          {checking ? "Checking" : isActive ? "In Watch List" : "Watch Later"}
-        </span>
+      {showText && (
+        <span>{checking ? "Checking" : isActive ? "In Watch List" : "Watch Later"}</span>
       )}
-    </Button>
+    </button>
   );
 }

@@ -1,0 +1,109 @@
+/* Trending hero, Cutting Bench world. Tokens come from app/globals.css (--bench-*).
+   The backdrop is held in the same punched frame as the title page's projection. The text sits on a
+   solid ground slip, never straight on the picture, so its contrast does not depend on the still. */
+
+.hero {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  margin: 0 var(--gutter);
+  color: var(--bench-ink);
+  background: var(--bench-ground);
+  border: 3px solid var(--bench-frame-line);
+  clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%);
+  font-variation-settings: "wdth" 100;
+}
+
+/* The still. Empty (no backdrop) it stays a frame-grey window. */
+.still {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bench-frame);
+  overflow: hidden;
+}
+
+.still img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.slip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-top: 3px solid var(--bench-frame-line);
+  background: var(--bench-ground);
+}
+
+.title {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--bench-ink);
+}
+
+.overview {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--bench-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+/* The primary action is bench-primary's cobalt leader; this only sets the link box. */
+.action {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.25rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  /* The slip is laid over the lower left of the still. */
+  .hero {
+    position: relative;
+    height: min(34rem, calc((100vw - 2 * var(--gutter)) * 9 / 16));
+  }
+
+  .still {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .slip {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(32rem, 62%);
+    max-height: 100%;
+    padding: 1.75rem 2rem 2rem;
+    border-top: 3px solid var(--bench-frame-line);
+    border-right: 3px solid var(--bench-frame-line);
+    overflow: hidden;
+  }
+
+  .title {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+  }
+
+  .overview {
+    -webkit-line-clamp: 5;
+  }
+
+  .action {
+    width: auto;
+  }
+}

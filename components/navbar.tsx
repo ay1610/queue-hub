@@ -10,6 +10,7 @@ import { ProfilePopover } from "./profile-drawer";
 import { SearchBar } from "@/components/search/SearchBar";
 import { Wordmark } from "@/components/chrome/wordmark";
 import styles from "@/components/chrome/chrome.module.css";
+import { authHref } from "@/lib/return-path";
 
 const NAV_LINKS = [
   { href: "/trending/movies", label: "Trending Movies" },
@@ -38,10 +39,15 @@ export default function Navbar() {
     }
   };
 
+  const signInHref = authHref("/sign-in", pathname);
+  const signUpHref = authHref("/sign-up", pathname);
+
   const current = (href: string) => (pathname?.startsWith(href) ? "page" : undefined);
 
   return (
-    <header className={`${styles.scope} relative z-30 border-b border-bench-frame bg-bench-ground px-[clamp(1.25rem,4vw,4rem)]`}>
+    <header
+      className={`${styles.scope} relative z-30 border-b border-bench-frame bg-bench-ground px-[clamp(1.25rem,4vw,4rem)]`}
+    >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 md:flex-nowrap">
         <div className="flex flex-1 items-center gap-3 md:flex-none">
           <Wordmark />
@@ -50,7 +56,12 @@ export default function Navbar() {
 
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.label} aria-current={current(link.href)}>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={styles.label}
+              aria-current={current(link.href)}
+            >
               {link.label}
             </Link>
           ))}
@@ -63,14 +74,14 @@ export default function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           <SettingsMenu />
           {isGuest && (
-            <Link href="/sign-up" className={styles.label}>
+            <Link href={signUpHref} className={styles.label}>
               Save your list
             </Link>
           )}
           {profileUser ? (
             <ProfilePopover user={profileUser} onSignOut={handleSignOut} />
           ) : (
-            <Link href="/sign-in" className={styles.button}>
+            <Link href={signInHref} className={styles.button}>
               Sign In
             </Link>
           )}
@@ -91,10 +102,18 @@ export default function Navbar() {
         </div>
       </div>
 
-      <Drawer.Root open={drawerOpen} onOpenChange={setDrawerOpen} direction="right" shouldScaleBackground={false} autoFocus>
+      <Drawer.Root
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        direction="right"
+        shouldScaleBackground={false}
+        autoFocus
+      >
         <Drawer.Portal>
           <Drawer.Overlay className={styles.overlay} />
-          <Drawer.Content className={`${styles.scope} ${styles.panel}`} id="mobile-menu"
+          <Drawer.Content
+            className={`${styles.scope} ${styles.panel}`}
+            id="mobile-menu"
             onCloseAutoFocus={(e) => {
               e.preventDefault();
               menuButton.current?.focus();
@@ -129,7 +148,11 @@ export default function Navbar() {
 
             <div className="flex flex-col gap-3 border-t border-bench-frame pt-4">
               {isGuest && (
-                <Link href="/sign-up" className={styles.label} onClick={() => setDrawerOpen(false)}>
+                <Link
+                  href={signUpHref}
+                  className={styles.label}
+                  onClick={() => setDrawerOpen(false)}
+                >
                   Save your list
                 </Link>
               )}
@@ -151,7 +174,11 @@ export default function Navbar() {
                   </button>
                 </>
               ) : (
-                <Link href="/sign-in" className={styles.button} onClick={() => setDrawerOpen(false)}>
+                <Link
+                  href={signInHref}
+                  className={styles.button}
+                  onClick={() => setDrawerOpen(false)}
+                >
                   Sign In
                 </Link>
               )}

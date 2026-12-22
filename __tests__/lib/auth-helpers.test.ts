@@ -24,14 +24,14 @@ describe("getProtectedUser", () => {
   it("redirects to /sign-in if no session", async () => {
     mockGetSession.mockResolvedValueOnce(null);
     const { getProtectedUser } = await import("../../lib/auth-helpers");
-    await expect(getProtectedUser()).rejects.toThrow();
-    expect(mockRedirect).toHaveBeenCalledWith("/sign-in");
+    await expect(getProtectedUser("/watch-list")).rejects.toThrow();
+    expect(mockRedirect).toHaveBeenCalledWith("/sign-in?next=%2Fwatch-list");
   });
 
   it("returns user if session exists", async () => {
     mockGetSession.mockResolvedValueOnce({ user: { id: "1", name: "Test" } });
     const { getProtectedUser } = await import("../../lib/auth-helpers");
-    const user = await getProtectedUser();
+    const user = await getProtectedUser("/watch-list");
     expect(user).toEqual({ id: "1", name: "Test" });
   });
 });

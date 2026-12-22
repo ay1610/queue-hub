@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { z } from "zod";
 import { useTryDemo } from "@/lib/hooks/useTryDemo";
+import { authHref, DEFAULT_RETURN_PATH, type ReturnPath } from "@/lib/return-path";
 import { useRegionStore } from "@/lib/stores/region-store";
 
 import React, { useEffect, useState } from "react";
@@ -25,7 +26,13 @@ import auth from "../auth.module.css";
 import primary from "@/components/bench/bench-primary.module.css";
 import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
-export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
+export function SignInForm({
+  signUpEnabled,
+  next = DEFAULT_RETURN_PATH,
+}: {
+  signUpEnabled: boolean;
+  next?: ReturnPath;
+}) {
   const form = useForm<z.infer<typeof signInFormSchema>>({
     resolver: zodResolver(signInFormSchema),
     defaultValues: {
@@ -62,11 +69,11 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
 
   async function onSubmit({ email, password }: z.infer<typeof signInFormSchema>) {
     await signIn(() =>
-      authClient.signIn.email({ email, password, callbackURL: "/" }, turnstile.fetchOptions)
+      authClient.signIn.email({ email, password, callbackURL: next }, turnstile.fetchOptions)
     );
   }
 
-  const { tryDemo: onTryDemo, pending: demoPending } = useTryDemo(turnstile);
+  const { tryDemo: onTryDemo, pending: demoPending } = useTryDemo(turnstile, next);
 
   const busy = demoPending || form.formState.isSubmitting || !turnstile.ready;
 
@@ -139,7 +146,7 @@ export function SignInForm({ signUpEnabled }: { signUpEnabled: boolean }) {
         <TurnstileWidget {...turnstile.widgetProps} />
         {signUpEnabled && (
           <p className={auth.switch}>
-            No account yet? <Link href="/sign-up">Sign up</Link>
+            No account yet? <Link href={authHref("/sign-up", next)}>Sign up</Link>
           </p>
         )}
       </div>

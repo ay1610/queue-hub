@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { parseReturnPath } from "@/lib/return-path";
 import { SignInForm } from "@/app/(site)/(auth)/sign-in/sign-in-form";
 import { vi, type Mock } from "vitest";
 
@@ -70,7 +71,7 @@ describe("SignInForm", () => {
     fillAndSubmit("john@mail.com", "password123");
     await waitFor(() => {
       expect(signInEmail).toHaveBeenCalledWith(
-        { email: "john@mail.com", password: "password123", callbackURL: "/" },
+        { email: "john@mail.com", password: "password123", callbackURL: "/home" },
         undefined
       );
       expect(toast.success).toHaveBeenCalledWith("Signed in! Redirecting...", expect.any(Object));
@@ -85,9 +86,29 @@ describe("SignInForm", () => {
     await waitFor(() => {
       expect(signInAnonymous).toHaveBeenCalledTimes(1);
       expect(toast.success).toHaveBeenCalledWith("Signed in! Redirecting...", expect.any(Object));
-      expect(router.push).toHaveBeenCalledWith("/");
+      expect(router.push).toHaveBeenCalledWith("/home");
     });
     expect(signInEmail).not.toHaveBeenCalled();
+  });
+
+  it("returns to the page they came from after email sign-in and the demo", async () => {
+    const next = parseReturnPath("/movie/550");
+    signInEmail.mockResolvedValue({ data: {}, error: null });
+    signInAnonymous.mockResolvedValue({ data: {}, error: null });
+    render(<SignInForm signUpEnabled next={next} />);
+    expect(screen.getByRole("link", { name: /sign up/i })).toHaveAttribute(
+      "href",
+      "/sign-up?next=%2Fmovie%2F550"
+    );
+    fillAndSubmit("john@mail.com", "password123");
+    await waitFor(() => {
+      expect(signInEmail).toHaveBeenCalledWith(
+        { email: "john@mail.com", password: "password123", callbackURL: "/movie/550" },
+        undefined
+      );
+    });
+    fireEvent.click(screen.getByRole("button", { name: /try the demo/i }));
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/movie/550"));
   });
 
   it("shows exactly one error toast with the server message on a failed sign-in", async () => {

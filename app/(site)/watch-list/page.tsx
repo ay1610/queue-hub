@@ -3,6 +3,6 @@ import { getProtectedUser } from "@/lib/auth-helpers";
 import WatchLater from "@/components/watch-later/WatchLater";
 
 export default async function Page() {
-  await getProtectedUser(); // Redirects to sign-in if not authenticated
+  await getProtectedUser("/watch-list"); // Redirects to sign-in if not authenticated
   return <WatchLater></WatchLater>;
 }

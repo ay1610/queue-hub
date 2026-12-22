@@ -18,7 +18,9 @@ import { Input } from "@/components/ui/input";
 import { formSchema } from "@/lib/auth-schema";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { authHref, parseReturnPath } from "@/lib/return-path";
 import { cn } from "@/lib/utils";
 import auth from "../auth.module.css";
 import primary from "@/components/bench/bench-primary.module.css";
@@ -26,6 +28,7 @@ import { TurnstileWidget, useTurnstile } from "@/components/turnstile";
 
 function Page() {
   const router = useRouter();
+  const next = parseReturnPath(useSearchParams().get("next"));
   const turnstile = useTurnstile();
   // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
@@ -52,7 +55,7 @@ function Page() {
 
     toast.loading("Creating your account...", { id: "signup", duration: Infinity });
     const { error } = await authClient.signUp.email(
-      { email, password, name, image: avatarSvg, callbackURL: "/" },
+      { email, password, name, image: avatarSvg, callbackURL: next },
       turnstile.fetchOptions
     );
     // The token is spent whatever the outcome.
@@ -66,7 +69,7 @@ function Page() {
     }
     form.reset();
     toast.success("Account created! Welcome to Queue Hub.", { duration: 2000 });
-    router.push("/");
+    router.push(next);
     router.refresh();
   }
 
@@ -164,11 +167,18 @@ function Page() {
           </form>
         </Form>
         <p className={auth.switch}>
-          Already have an account? <Link href="/sign-in">Sign in</Link>
+          Already have an account? <Link href={authHref("/sign-in", next)}>Sign in</Link>
         </p>
       </div>
     </div>
   );
 }
 
-export default Page;
+export default function SignUpPage() {
+  // useSearchParams needs a Suspense boundary to keep the page prerenderable.
+  return (
+    <Suspense>
+      <Page />
+    </Suspense>
+  );
+}

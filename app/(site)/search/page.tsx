@@ -21,7 +21,7 @@ function SearchPage() {
 
   if (isLoading) {
     return (
-      <RailPage label="Search">
+      <RailPage label="Search" loading>
         <RailPageHead title={<>Results for &ldquo;{query}&rdquo;</>} />
         <RailGutter>
           <SearchResultSkeleton />

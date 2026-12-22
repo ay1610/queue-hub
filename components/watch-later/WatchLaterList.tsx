@@ -9,6 +9,7 @@ import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
 import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
 import { cn } from "@/lib/utils";
 import poster from "../title-card/poster.module.css";
+import { GhostFrame } from "@/components/ghost/Ghost";
 import styles from "./watch-list.module.css";
 
 export interface WatchLaterListProps {
@@ -36,7 +37,9 @@ export const WatchLaterList: React.FC<WatchLaterListProps> = ({
       <div className={styles.rail} aria-busy="true">
         <ul className={styles.strip} aria-label="Loading watch list">
           {Array.from({ length: 8 }).map((_, idx) => (
-            <li key={idx} className={styles.skeleton} />
+            <li key={idx}>
+              <GhostFrame pulse />
+            </li>
           ))}
         </ul>
       </div>

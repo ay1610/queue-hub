@@ -1,4 +1,5 @@
-import { RailBand, RailGhosts, RailSection } from "@/components/rail/Rail";
+import { GhostRow } from "@/components/ghost/Ghost";
+import { RailBand, RailSection } from "@/components/rail/Rail";
 import {
   TrendingCarousel,
   type TrendingCarouselItem,
@@ -15,7 +16,7 @@ export function TrendingSectionFallback({ mediaType }: { mediaType: MediaType })
   return (
     <RailSection id={`trending-${mediaType}`} title={copy.heading} href={copy.feedPath} loading>
       <RailBand>
-        <RailGhosts />
+        <GhostRow />
       </RailBand>
     </RailSection>
   );

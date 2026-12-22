@@ -125,7 +125,7 @@ export function TrendingFeed({ mediaType }: { mediaType: MediaType }) {
     }
   }, [hasNextPage, fetchNextPage, items.length, isFetchingNextPage, virtualItems, cardsPerRow]);
 
-  if (isLoading) return <TrendingSkeleton />;
+  if (isLoading) return <TrendingSkeleton mediaType={mediaType} />;
 
   if (error) {
     return (

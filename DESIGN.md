@@ -335,7 +335,16 @@ The frame as it appears on every list in the app: home rails, trending, search, 
 - **On the watch list:** the cell is a flex column, and the card fills the height the position label leaves. Its action row stays clear of the bottom sprocket row.
 
 ### Rail section
-The home screen's unit: a heading line on the gutter (rail title, plus a "See all" secondary link when there is a fuller list) above a rail band. A loading rail shows empty punched frame windows on the band and is marked busy for assistive tech. The watch list's loading state uses the same empty windows at 60% opacity, stepping between 60% and 30% (1.2s, `steps(4, end)`), still under reduced motion.
+The home screen's unit: a heading line on the gutter (rail title, plus a "See all" secondary link when there is a fuller list) above a rail band. A loading rail shows empty punched frame windows on the band and is marked busy for assistive tech. The watch list and the feeds step their empty windows as described under Loading.
+
+### Loading
+Every screen that waits for data shows empty bench shapes in the place of the real ones. One module, `components/ghost/Ghost.tsx`, owns them. A page composes the pieces inside the wrappers it already uses, which are the rail page, page head, rail section, band and gutter. A component does not get a loading mode of its own.
+- **Ghost frame window:** the Frame window with nothing in it. It comes in three sizes. The cell and the large cell are fixed rail widths, and the grid size fills its parent.
+- **Ghost text line:** a flat bar in frame grey, in a title, label or text width. Title is 83% of the width and 1.25rem tall, label is 33% and 0.75rem, and text is the full width and 1rem.
+- **Ghost projected frame:** the Projected frame with nothing in it. It is 16:9, limited to 34rem tall, with the 1.5rem punched corner.
+- **Motion:** a rail on the home screen holds still. The watch list, the trending feeds, search and the region select step between 60% and 30% opacity, at 1.2s in `steps(4, end)`. Under `prefers-reduced-motion` the step stops and the shape holds at 60%.
+- **Assistive tech:** each piece is `aria-hidden`. The region around the pieces sets `aria-busy` and has an accessible name, such as "Loading search results".
+- **Colour:** ghosts use frame grey and the frame line. They add no colour.
 
 ### Sign-in and sign-up
 - **Panel:** page title, a muted lede at 42ch, then the page's one primary action at full width ("Try the demo" on sign-in, "Create account" on sign-up).

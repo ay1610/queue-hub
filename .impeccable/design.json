@@ -56,7 +56,7 @@
       { "name": "chrome", "value": "48rem", "purpose": "Below: the header's nav and account actions move into a drawer from the right and the search field drops to a full-width row. From: the title page sheet becomes two columns (14rem poster / text) with a sticky poster." },
       { "name": "lede-split", "value": "64rem", "purpose": "From: lede becomes two columns (1.55fr / minmax(20rem, 1fr))." }
     ],
-    "legacy": "Every screen draws from the bench tokens except two, the recommend dialog and the home error page. DESIGN.md lists them under 'Not yet on the bench'. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for those two. They are not part of this system."
+    "legacy": "Every screen draws from the bench tokens. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for the shadcn primitives in components/ui, such as the dialog panel and the friend picker. They are not part of this system."
   },
   "components": [
     {
@@ -192,8 +192,7 @@
       "**Don't** add a second typeface or set running text in condensed caps.",
       "**Don't** put muted text on frame grey. It falls below 4.5:1 in both themes (4.25:1 light, 4.39:1 dark). Text on a frame window uses ink.",
       "**Don't** put a small uppercase label above a heading as a kicker. Labels belong on frames (tape, edge print, caption), not above headings.",
-      "**Don't** hard-code hex colors in components. The fixed-color `app/icon.svg` is the only exception.",
-      "**Don't** copy a piece listed under 'Not yet on the bench' in DESIGN.md. Those still read legacy shadcn tokens or fixed colours and are known gaps."
+      "**Don't** hard-code hex colors in components. The fixed-color `app/icon.svg` is the only exception."
     ]
   }
 }

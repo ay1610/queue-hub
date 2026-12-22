@@ -177,7 +177,7 @@ The interface is flat and square, like film stock and a cutting table. Depth com
 
 Motion copies the machine. Frames step onto the rail in six hard steps, like film pulled through a gate. State changes use one curve, briefly.
 
-The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). These screens draw from the bench tokens: the front door, the app chrome, sign-in and sign-up, home, trending, search, the title page and the watch list. Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file for the two pieces listed under "Not yet on the bench" at the end of this file. They are not part of this system.
+The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). These screens draw from the bench tokens: the front door, the app chrome, sign-in and sign-up, home and its error page, trending, search, the title page, the recommend dialog and the watch list. Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file only for the shadcn primitives in `components/ui/`, such as the dialog panel and the friend picker. They are not part of this system.
 
 **Key Characteristics:**
 - Light-first, with a real dark theme on the same token names.
@@ -373,9 +373,3 @@ The hero is the top of /trending. Its backdrop sits in the same punched frame as
 - **Don't** put muted text on frame grey. It falls below 4.5:1 in both themes (4.25:1 light, 4.39:1 dark). Text on a frame window uses ink.
 - **Don't** put a small uppercase label above a heading as a kicker. Labels belong on frames (tape, edge print, caption), not above headings.
 - **Don't** hard-code hex colors in components. The fixed-color `app/icon.svg` is the only exception.
-
-## Not yet on the bench
-
-These pieces still draw from the legacy shadcn tokens. Each is a known gap, not a pattern to copy.
-- **Recommend dialog** in `components/recommend/RecommendDialog.tsx`. Its frame line and labels use bench tokens. Its panel is the shadcn `Dialog` panel, and its friend picker is the shadcn popover. Its buttons are the shadcn `Button`, and its error lines use `text-destructive`.
-- **Home error page** in `app/(site)/home/error.tsx`. It uses shadcn buttons and `text-muted-foreground`.

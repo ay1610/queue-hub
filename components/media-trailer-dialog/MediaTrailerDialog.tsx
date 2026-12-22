@@ -8,8 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { PlayIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { benchAction } from "@/components/ui/bench-action";
 
 export interface MediaTrailerDialogProps {
   trailer?: {
@@ -27,15 +26,10 @@ export function MediaTrailerDialog({ trailer }: MediaTrailerDialogProps) {
   return (
     <Dialog modal>
       <DialogTrigger asChild>
-        <Button
-          className={cn(
-            "h-11 gap-2 rounded-none px-5 text-sm font-extrabold uppercase tracking-[0.1em] shadow-none",
-            "[font-variation-settings:'wdth'_72]"
-          )}
-        >
+        <button type="button" className={benchAction({ size: "text", marked: true })}>
           <PlayIcon size={18} />
           Watch trailer
-        </Button>
+        </button>
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}

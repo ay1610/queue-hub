@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogTitle, DialogClose } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { benchAction } from "@/components/ui/bench-action";
+import primary from "@/components/bench/bench-primary.module.css";
 import { useUsers } from "@/lib/hooks/useUsers";
 import { Combobox } from "@/components/ui/combobox";
 import { useForm, Controller } from "react-hook-form";
@@ -73,9 +74,9 @@ export function RecommendDialog({
                     disabled={isLoading}
                   />
                   {fieldState.error && (
-                    <div className="text-xs text-destructive mt-1">{fieldState.error.message}</div>
+                    <div className="text-xs text-bench-error mt-1">{fieldState.error.message}</div>
                   )}
-                  {error && <div className="text-xs text-destructive mt-1">Error loading users</div>}
+                  {error && <div className="text-xs text-bench-error mt-1">Error loading users</div>}
                 </>
               )}
             />
@@ -96,21 +97,21 @@ export function RecommendDialog({
                     rows={3}
                   />
                   {fieldState.error && (
-                    <div className="text-xs text-destructive mt-1">{fieldState.error.message}</div>
+                    <div className="text-xs text-bench-error mt-1">{fieldState.error.message}</div>
                   )}
                 </>
               )}
             />
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex items-center justify-end gap-3">
             <DialogClose asChild>
-              <Button type="button" variant="ghost" className="rounded-none uppercase tracking-[0.1em]">
+              <button type="button" className={benchAction({ size: "text" })}>
                 Cancel
-              </Button>
+              </button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting} className="rounded-none uppercase tracking-[0.1em] font-extrabold shadow-none">
+            <button type="submit" disabled={form.formState.isSubmitting} className={primary.primary}>
               {form.formState.isSubmitting ? "Sending..." : "Send recommendation"}
-            </Button>
+            </button>
           </div>
         </form>
       </DialogContent>

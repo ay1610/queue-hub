@@ -82,7 +82,17 @@
 
 .cell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+
+/* The card fills what the position label leaves. `height: 100%` on top of the label overflowed the
+   cell by the label's height, and the action row ran into the bottom sprocket row. */
+.cell > :not(.position) {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
 
 .position {

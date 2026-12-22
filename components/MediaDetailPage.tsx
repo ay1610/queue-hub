@@ -27,7 +27,7 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
     case "not-found":
       return <div className={styles.status}>{NOT_FOUND_TEXT[mediaType]}</div>;
     case "error":
-      return <div className={`${styles.status} text-destructive`}>Error: {state.message}</div>;
+      return <div className={`${styles.status} text-bench-error`}>Error: {state.message}</div>;
   }
 
   const { detail } = state;

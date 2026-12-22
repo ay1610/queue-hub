@@ -27,7 +27,9 @@
       "dark-muted": { "role": "neutral", "theme": "dark", "displayName": "Edge Muted (dark)", "canonical": "#9aa2b6", "cssVar": "--bench-muted" },
       "dark-rating-poor": { "role": "semantic", "theme": "dark", "displayName": "Poor Red (dark)", "canonical": "#ff8a80", "cssVar": "--bench-rating-poor" },
       "dark-rating-average": { "role": "semantic", "theme": "dark", "displayName": "Average Amber (dark)", "canonical": "#f2a33a", "cssVar": "--bench-rating-average" },
-      "dark-rating-good": { "role": "semantic", "theme": "dark", "displayName": "Good Green (dark)", "canonical": "#5fd08a", "cssVar": "--bench-rating-good" }
+      "dark-rating-good": { "role": "semantic", "theme": "dark", "displayName": "Good Green (dark)", "canonical": "#5fd08a", "cssVar": "--bench-rating-good" },
+      "error": { "role": "semantic", "displayName": "Error Magenta", "canonical": "#a40d62", "cssVar": "--bench-error" },
+      "dark-error": { "role": "semantic", "theme": "dark", "displayName": "Error Magenta (dark)", "canonical": "#ff85b8", "cssVar": "--bench-error" }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "The single hook on a surface. Condensed caps, balanced wrap." },
@@ -54,7 +56,7 @@
       { "name": "chrome", "value": "48rem", "purpose": "Below: the header's nav and account actions move into a drawer from the right and the search field drops to a full-width row. From: the title page sheet becomes two columns (14rem poster / text) with a sticky poster." },
       { "name": "lede-split", "value": "64rem", "purpose": "From: lede becomes two columns (1.55fr / minmax(20rem, 1fr))." }
     ],
-    "legacy": "Every route now draws from the bench tokens. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for the pieces DESIGN.md lists under 'Not yet on the bench': the trending hero, the shadcn-based watch-list and recommend buttons, status messages on search, trending and the title page, and the invalid-field line on sign-in. They are not part of this system."
+    "legacy": "Every route now draws from the bench tokens. Legacy shadcn tokens (--background, --primary, etc.) remain in app/globals.css only for the pieces DESIGN.md lists under 'Not yet on the bench': the recommend dialog and the home error page. They are not part of this system."
   },
   "components": [
     {

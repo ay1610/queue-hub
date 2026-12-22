@@ -26,6 +26,8 @@ colors:
   dark-rating-poor: "#ff8a80"
   dark-rating-average: "#f2a33a"
   dark-rating-good: "#5fd08a"
+  error: "#a40d62"
+  dark-error: "#ff85b8"
 typography:
   display:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
@@ -175,7 +177,7 @@ The interface is flat and square, like film stock and a cutting table. Depth com
 
 Motion copies the machine. Frames step onto the rail in six hard steps, like film pulled through a gate. State changes use one curve, briefly.
 
-The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). Every route in the app now draws from the bench tokens: the front door, the app chrome, sign-in and sign-up, home, trending, search, the title page and the watch list. Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file for the few pieces listed under "Not yet on the bench" at the end of this file. They are not part of this system.
+The brand system lives in the `--bench-*` tokens in `app/globals.css` (exposed to Tailwind as `--color-bench-*`, `--font-brand`, `--ease-gate`). Every route in the app now draws from the bench tokens: the front door, the app chrome, sign-in and sign-up, home, trending, search, the title page and the watch list. Legacy shadcn tokens (`--background`, `--primary`, etc.) stay in the same file for the two pieces listed under "Not yet on the bench" at the end of this file. They are not part of this system.
 
 **Key Characteristics:**
 - Light-first, with a real dark theme on the same token names.
@@ -203,6 +205,9 @@ Cool, quiet neutrals on a white bench, with a single saturated cobalt kept for m
 
 ### Rating
 - **Poor Red** (`rating-poor`, `dark-rating-poor`), **Average Amber** (`rating-average`, `dark-rating-average`) and **Good Green** (`rating-good`, `dark-rating-good`): the three tiers of a rating, and nothing else. They colour a rating's number and its tier mark on a Title card's edge row and in the title page's rating badge.
+
+### Error
+- **Error Magenta** (`error`, `dark-error`): a failed request or an invalid field, and nothing else. It colours the error line on trending and the title page, and an invalid sign-in field's line and message. It leans magenta so an error never reads as a poor rating. It passes 4.5:1 on ground, rail and frame in both themes (light 7.47, 6.60, 5.27; dark 8.23, 7.22, 4.97). Neutral status lines (empty results, "Loading more") are muted, not error.
 
 ### Named Rules
 **The Cobalt Marks Rule.** Cobalt appears only as a mark on a frame, on the primary action, or as interaction feedback (hover, focus, selection). It is never a section background or a decorative fill. Its rarity is how a mark reads as state.
@@ -326,7 +331,8 @@ The frame as it appears on every list in the app: home rails, trending, search, 
 - **Caption:** the card name and genre, linking to the title page like the frame does. The name underlines on hover.
 - **Tape:** "On your list" across the frame's top left when the Title is on the watch list, inside the frame's box so it never covers the row above.
 - **Note:** on a Recommendation, the note sits under the caption, not on the frame. It is the Recommendation note at a smaller size (padding 0.6rem 0.75rem, a 0.9375rem quote clamped to four lines, -1deg rotation) and without the note shadow, because on a dense grid it reads as part of the card. Reduced motion takes the rotation off.
-- **Actions:** square 2.75rem icon buttons under the card: add to or remove from the watch list, and recommend to a friend.
+- **Actions:** square 2.75rem icon buttons under the card: add to or remove from the watch list, and recommend to a friend. Both come from `benchAction` (`components/ui/bench-action.ts`): a 2px ink line on transparent, the text and line cobalt on hover. A saved or sent state is cobalt tape, a cobalt fill with on-cobalt text that mixes toward ink on hover (82%) and active (70%).
+- **On the watch list:** the card fills what the position label leaves (the cell is a flex column), so its action row never runs into the bottom sprocket row.
 
 ### Rail section
 The home screen's unit: a heading line on the gutter (rail title, plus a "See all" secondary link when there is a fuller list) above a rail band. A loading rail shows empty punched frame windows on the band and is marked busy for assistive tech. The watch list's loading state uses the same empty windows at 60% opacity, stepping between 60% and 30% (1.2s, `steps(4, end)`), still under reduced motion.
@@ -338,10 +344,13 @@ The home screen's unit: a heading line on the gutter (rail title, plus a "See al
 - **Secondary button:** the form's own submit when the primary action is the demo. Full width, square, a 2px ink line on transparent, button type at 1rem. On hover it fills with ink and the text turns ground. It is quieter than the cobalt leader on purpose.
 - **Switch line:** "No account yet? Sign up" (or "Already have an account? Sign in") in muted, with the link in label type and the secondary-link underline.
 
+### Trending hero
+The top of /trending. The backdrop sits in the same punched frame as the title page's projection (3px frame line, 1.5rem punched corner, 16:9, at most 34rem tall). The text never sits on the picture: the title, a four-line overview in muted and the primary button sit on a ground slip edged with a 3px frame line, so contrast never depends on the still. From 48rem the slip lies over the still's lower left, min(32rem, 62%) wide; under 48rem it sits under the still. With no backdrop the still stays a frame-grey window.
+
 ### Title page
 - **Projected frame:** the backdrop held in a frame line like a poster, with a 1.5rem punched corner.
 - **Title block:** page title, tagline in note type and muted, then the details line: the rating badge (a frame-grey chip holding the tier mark, the score in extra-bold tier colour, and "/ 10" in small label), the runtime as a small label in muted with its value in bold ink, and the genres as a row of the same labels split by sprocket-grey slashes. The overview is body text in ink at 65ch.
-- **Actions:** trailer, watch list and recommend, 0.75rem apart, under the overview. A signed-out visitor sees the same "Watch Later" and "Recommend" labels as links to sign-in, which offers the demo, so neither action fails on a request.
+- **Actions:** trailer, watch list and recommend, 0.75rem apart, under the overview. Watch list and recommend are `benchAction` text strips (2.75rem tall, icon plus label), with the same rest, hover and saved states as the card's. A signed-out visitor sees the same "Watch Later" and "Recommend" labels as links to sign-in, which offers the demo, so neither action fails on a request.
 - **Where to watch:** a rail band with a 1px frame-grey line above. Its region line comes first, then the provider groups (stream, rent, buy) as small-label headings over rows of provider tiles. A tile is the provider's logo on ground with a 2px frame line, and its name under it at 0.75rem in muted. A muted line says so when a title has no providers in the region.
 
 ## Do's and Don'ts
@@ -367,10 +376,6 @@ The home screen's unit: a heading line on the gutter (rail title, plus a "See al
 
 ## Not yet on the bench
 
-These pieces still draw from the legacy shadcn tokens or fixed colours. Each is a known gap, not a pattern to copy.
-- **Trending hero** (`components/shared/MediaHero.tsx`): the backdrop banner at the top of /trending uses black, white, a gradient scrim, drop shadows and a shadcn button.
-- **Card and title-page action buttons** (`WatchLaterButton`, `RecommendFeature`, `SignedOutActions`): built on the shadcn `Button`. The card squares them off with class overrides, but the filled state still reads `--primary`, not `--bench-cobalt`.
-- **Status messages:** the empty, error and "Loading more" lines on search and trending, and the error line on the title page, use `text-muted-foreground` and `text-destructive`.
-- **Rating badge on the title page:** its "/ 10" is muted on frame grey, which the Don'ts above rule out (4.25:1 in light). The score and tier mark beside it pass.
-- **Error colour:** there is no bench error token yet, so an invalid sign-in field borrows `--destructive` for its line.
-
+These pieces still draw from the legacy shadcn tokens. Each is a known gap, not a pattern to copy.
+- **Recommend dialog** (`components/recommend/RecommendDialog.tsx`): the frame and labels are on the bench, but the panel is the shadcn `Dialog` surface, the friend picker is the shadcn popover, the buttons are the shadcn `Button` and its error lines use `text-destructive`.
+- **Home error page** (`app/(site)/home/error.tsx`): shadcn buttons and `text-muted-foreground`.

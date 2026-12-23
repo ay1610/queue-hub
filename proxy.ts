@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { geolocation } from "@vercel/functions";
 
-// Explicitly list allowed origins and allow any Vercel preview domain
+// Exact origins only. Anyone can deploy to *.vercel.app, and preview deployments call their own API
+// same-origin, so they need no entry here.
 const allowedOrigins = ["http://localhost:3000", "https://queue-hub-tau.vercel.app"];
-const isVercelPreview = (origin: string): boolean =>
-  /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin);
 
 const corsOptions = {
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
@@ -14,7 +13,7 @@ const corsOptions = {
 
 export function proxy(request: NextRequest) {
   const origin = request.headers.get("origin") ?? "";
-  const isAllowedOrigin = allowedOrigins.includes(origin) || isVercelPreview(origin);
+  const isAllowedOrigin = allowedOrigins.includes(origin);
   const isPreflight = request.method === "OPTIONS";
 
   // Handle CORS preflight requests

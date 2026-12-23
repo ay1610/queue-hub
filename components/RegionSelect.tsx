@@ -14,7 +14,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Skeleton } from "@/components/ui/skeleton";
+import { GhostLine, GhostRegion } from "@/components/ghost/Ghost";
 
 export function RegionSelect({
     onValueChange,
@@ -40,7 +40,11 @@ export function RegionSelect({
     };
 
     if (isLoading) {
-        return <Skeleton className="h-10 w-full" />;
+        return (
+            <GhostRegion label="Loading regions">
+                <GhostLine pulse className="h-10" />
+            </GhostRegion>
+        );
     }
 
     const regions: TMDBRegion[] = data?.results ?? [];

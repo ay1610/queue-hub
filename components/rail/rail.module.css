@@ -112,18 +112,3 @@
   outline: 2px solid var(--bench-cobalt);
   outline-offset: 3px;
 }
-
-/* Loading frames: the same punched window as the poster frame, empty. */
-.ghostRow {
-  display: flex;
-  gap: clamp(0.75rem, 1.4vw, 1.5rem);
-  overflow: hidden;
-}
-
-.ghost {
-  flex: 0 0 clamp(8.25rem, 13vw, 14.5rem);
-  aspect-ratio: 2 / 3;
-  background: var(--bench-frame);
-  border: 3px solid var(--bench-frame-line);
-  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
-}

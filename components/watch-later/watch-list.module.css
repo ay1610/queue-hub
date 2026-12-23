@@ -128,24 +128,3 @@
   outline: 2px solid var(--bench-cobalt);
   outline-offset: 3px;
 }
-
-/* Loading: empty frame windows, flat. */
-.skeleton {
-  aspect-ratio: 2 / 3;
-  background: var(--bench-frame);
-  border: 3px solid var(--bench-frame-line);
-  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .skeleton {
-    animation: pulse 1.2s steps(4, end) infinite alternate;
-  }
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.3;
-  }
-}

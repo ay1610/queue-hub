@@ -1,4 +1,5 @@
-import { RailBand, RailGhosts, RailPage, RailPageHead, RailSection } from "@/components/rail/Rail";
+import { GhostRow } from "@/components/ghost/Ghost";
+import { RailBand, RailPage, RailPageHead, RailSection } from "@/components/rail/Rail";
 import { TRENDING } from "@/components/trending/trending-config";
 
 export default function HomeLoading() {
@@ -13,7 +14,7 @@ export default function HomeLoading() {
           loading
         >
           <RailBand>
-            <RailGhosts />
+            <GhostRow />
           </RailBand>
         </RailSection>
       ))}

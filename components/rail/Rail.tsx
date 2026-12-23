@@ -4,9 +4,18 @@ import type { ReactNode } from "react";
 import styles from "./rail.module.css";
 
 /** A screen that leads with rails: it owns the gutter and the spacing between sections. */
-export function RailPage({ children, label }: { children: ReactNode; label: string }) {
+export function RailPage({
+  children,
+  label,
+  loading = false,
+}: {
+  children: ReactNode;
+  label: string;
+  /** Marks the screen as loading for assistive tech. */
+  loading?: boolean;
+}) {
   return (
-    <main className={styles.root} aria-label={label}>
+    <main className={styles.root} aria-label={label} aria-busy={loading || undefined}>
       {children}
     </main>
   );
@@ -56,17 +65,6 @@ export function RailSection({
 /** The film band frames sit on, with a sprocket row along each edge. */
 export function RailBand({ children }: { children: ReactNode }) {
   return <div className={styles.band}>{children}</div>;
-}
-
-/** Empty punched windows, shown while a rail loads. */
-export function RailGhosts({ count = 8 }: { count?: number }) {
-  return (
-    <div className={styles.ghostRow} aria-hidden>
-      {Array.from({ length: count }, (_, i) => (
-        <div key={i} className={styles.ghost} />
-      ))}
-    </div>
-  );
 }
 
 /** Gutter for content that sits under a rail heading but is not on a band, such as a result grid. */

@@ -4,6 +4,7 @@ import type { MediaDetails } from "@/lib/types/tmdb";
 import type { WatchLaterMediaType } from "@/lib/types/watch-later";
 import { useTitleEnrichment } from "@/lib/title-enrichment/hooks";
 import { titleKey, type TitleRef } from "@/lib/title-enrichment/types";
+import { GhostFrame } from "@/components/ghost/Ghost";
 import styles from "./watch-list.module.css";
 
 const isCardType = (mediaType: string): mediaType is WatchLaterMediaType =>
@@ -45,7 +46,9 @@ export const RecommendationsList: React.FC<RecommendationsListProps> = ({
       <div className={styles.rail} aria-busy="true">
         <ul className={styles.strip} aria-label="Loading Recommendations">
           {Array.from({ length: 4 }).map((_, idx) => (
-            <li key={idx} className={styles.skeleton} />
+            <li key={idx}>
+              <GhostFrame pulse />
+            </li>
           ))}
         </ul>
       </div>

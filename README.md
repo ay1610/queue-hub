@@ -187,4 +187,4 @@ Titles, images, and streaming providers come from [TMDB](https://www.themoviedb.
 
 ---
 
-> ⚡️This README was conjured by AI (GitHub Copilot). Humans are safe, bugs may be mildly offended, and semicolons are living their best lives. Tested on caffeine, approved by coffee, and guaranteed to compile in your imagination. Thanks for reading to the end. You’ve earned a virtual high-five! ✋
+> ⚡️This README was conjured by AI. Humans are safe, bugs may be mildly offended, and semicolons are living their best lives. Tested on caffeine, approved by coffee, and guaranteed to compile in your imagination. Thanks for reading to the end. You’ve earned a virtual high-five! ✋

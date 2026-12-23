@@ -3,6 +3,7 @@
 import { MediaProjection } from "./media-detail/MediaProjection";
 import { useTitleDetail } from "@/lib/title-detail/hooks";
 import type { TitleRef } from "@/lib/title-enrichment/types";
+import { MediaDetailSkeleton } from "./media-detail/MediaDetailSkeleton";
 import { MediaLayout } from "./media-detail/MediaLayout";
 import { MediaPoster } from "./media-detail/MediaPoster";
 import { MediaContent } from "./media-detail/MediaContent";
@@ -23,7 +24,7 @@ export function MediaDetailPage({ id, mediaType }: TitleRef) {
 
   switch (state.status) {
     case "loading":
-      return <div className={styles.status}>Loading...</div>;
+      return <MediaDetailSkeleton mediaType={mediaType} />;
     case "not-found":
       return <div className={styles.status}>{NOT_FOUND_TEXT[mediaType]}</div>;
     case "error":

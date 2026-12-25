@@ -56,3 +56,9 @@ next-env.d.ts
 # Impeccable design context: product truth and the design system
 !/PRODUCT.md
 !/DESIGN.md
+# Claude setup shared through git. Any other markdown under .claude/ stays local.
+!/.claude/rules/queue-hub.md
+!/.claude/skills/verify-cloud/**/*.md
+
+# Evidence from the verify skills
+/.verify/
